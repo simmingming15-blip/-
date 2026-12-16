@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>장바구니</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#EDE3D0;color:#1E2633}
+.hd{font-family:'여기어때 잘난체','Jalnan Gothic','Noto Sans KR',system-ui,sans-serif}
+.navlink{color:#1E2633;text-decoration:none;font-size:15px;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.navlink:hover{color:#1F3350;text-decoration:underline}
+.qbtn,.rm,.buy{cursor:pointer;font-family:inherit}
+.rm{border:0;background:transparent;color:#4F4A3E;font-size:14px;text-decoration:underline;min-height:44px;padding:0 4px}
+.flink{color:#E6EAF0;text-decoration:none;font-size:14px}
+.flink:hover{text-decoration:underline}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;min-height:100%">
+
+<header style="border-bottom:1px solid #CBBB9E;background:#EDE3D0">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px">
+<a class="hd" href="Main.dc.html" style="font-size:24px;font-weight:700;color:{{accent}};text-decoration:none">단정</a>
+<nav aria-label="주요 메뉴" style="display:flex;flex-wrap:wrap;gap:0 28px">
+<a class="navlink" href="Products.dc.html">아우터</a>
+<a class="navlink" href="Products.dc.html">상의</a>
+<a class="navlink" href="Products.dc.html">하의</a>
+<a class="navlink" href="Products.dc.html">액세서리</a>
+<a class="navlink" href="Cart.dc.html">장바구니 ({{ countText }})</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width:1200px;margin:0 auto;padding:48px 24px 72px;display:flex;flex-direction:column;gap:32px;box-sizing:border-box;width:100%">
+<h1 class="hd" style="margin:0;font-size:36px;font-weight:700;color:{{accent}}">장바구니</h1>
+
+<sc-if value="{{ ordered }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display:flex;flex-direction:column;gap:16px;padding:48px 32px;background:#E0D3BA;border-radius:4px;max-width:640px">
+<h2 class="hd" style="margin:0;font-size:26px;font-weight:700;color:{{accent}}">주문이 접수됐어요 (프로토타입)</h2>
+<p style="margin:0;font-size:16px;line-height:1.7;color:#3D3A33">실제 결제는 이어지지 않는 화면이에요.</p>
+<a href="Main.dc.html" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:{{accent}};color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:700;border-radius:4px">홈으로</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px;padding:48px 32px;background:#E0D3BA;border-radius:4px;max-width:640px">
+<h2 style="margin:0;font-size:20px;font-weight:700">장바구니가 비어 있어요</h2>
+<a href="Products.dc.html" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:{{accent}};color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:700;border-radius:4px">상품 둘러보기</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ filled }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+
+<section aria-label="담긴 상품" style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+<div style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding:24px 0;border-top:1px solid #CBBB9E">
+<div aria-hidden="true" style="width:88px;height:110px;border-radius:4px;background:{{ it.tint }};flex:0 0 auto"></div>
+<div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:16px;font-weight:500">{{ it.name }}</span>
+<span style="font-size:14px;color:#4F4A3E">{{ it.opt }}</span>
+<span style="font-size:14px;color:#4F4A3E">{{ it.unitText }}</span>
+</div>
+<div style="display:flex;align-items:center;border:1px solid #A89877;border-radius:4px">
+<button class="qbtn" type="button" aria-label="수량 줄이기" onClick="{{ it.dec }}" style="width:44px;height:44px;border:0;background:transparent;font-size:20px;color:#1E2633">−</button>
+<span style="min-width:36px;text-align:center;font-size:16px;font-weight:500">{{ it.qty }}</span>
+<button class="qbtn" type="button" aria-label="수량 늘리기" onClick="{{ it.inc }}" style="width:44px;height:44px;border:0;background:transparent;font-size:20px;color:#1E2633">+</button>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:0;min-width:100px">
+<span style="font-size:17px;font-weight:700">{{ it.lineText }}</span>
+<button class="rm" type="button" onClick="{{ it.remove }}" aria-label="{{ it.name }} 삭제">삭제</button>
+</div>
+</div>
+</sc-for>
+<div style="border-top:1px solid #CBBB9E"></div>
+</section>
+
+<aside aria-label="주문 요약" style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px;padding:28px;background:#E0D3BA;border-radius:4px;box-sizing:border-box">
+<h2 style="margin:0;font-size:18px;font-weight:700">주문 요약</h2>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="height:8px;background:#EDE3D0;border-radius:4px;overflow:hidden"><div style="height:100%;width:{{ barWidth }};background:{{accent}}"></div></div>
+<span style="font-size:14px;color:#3D3A33">{{ shipNote }}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:15px">
+<div style="display:flex;justify-content:space-between;gap:16px"><span>상품 금액</span><span>{{ subtotalText }}</span></div>
+<div style="display:flex;justify-content:space-between;gap:16px"><span>배송비</span><span>{{ shipText }}</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:16px;border-top:1px solid #BCAC8C"><span style="font-size:16px;font-weight:500">결제 예정 금액</span><span style="font-size:24px;font-weight:700">{{ totalText }}</span></div>
+<button class="buy" type="button" onClick="{{ order }}" style="min-height:56px;border:0;border-radius:4px;background:{{accent}};color:#FFFFFF;font-size:16px;font-weight:700">주문하기</button>
+<a href="Products.dc.html" style="align-self:center;color:#1E2633;font-size:14px;min-height:44px;display:inline-flex;align-items:center">쇼핑 계속하기</a>
+</aside>
+
+</div>
+</sc-if>
+</main>
+
+<footer style="background:#1E2633;color:#E6EAF0;margin-top:auto">
+<div style="max-width:1200px;margin:0 auto;padding:48px 24px;display:flex;flex-wrap:wrap;gap:32px 64px;box-sizing:border-box">
+<div style="display:flex;flex-direction:column;gap:8px;flex:1 1 280px">
+<span class="hd" style="font-size:22px;font-weight:700">단정</span>
+<span style="font-size:14px;line-height:1.7">[YOUR 상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 · 주소]</span>
+</div>
+<nav aria-label="하단 메뉴" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start">
+<a class="flink" href="Products.dc.html">상품</a>
+<a class="flink" href="Cart.dc.html">장바구니</a>
+<a class="flink" href="Main.dc.html">이용약관</a>
+<a class="flink" href="Main.dc.html">개인정보처리방침</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F3350","options":["#1F3350","#2F4A3A","#5A2E2E","#1E2633"]},"$preview":{"width":1280,"height":1050}}'>
+class Component extends DCLogic {
+  state = {
+    ordered: false,
+    items: [
+      { id: 'a', name: '울 블렌드 싱글 코트', opt: '카멜 / M', price: 189000, qty: 1, tint: '#B08D5B' },
+      { id: 'b', name: '코튼 크루넥 니트', opt: '아이보리 / L', price: 69000, qty: 1, tint: '#E8E0CF' },
+    ],
+  };
+  renderVals() {
+    const accent = this.props.accent ?? '#1F3350';
+    const fmt = (n) => n.toLocaleString('ko-KR') + '원';
+    const { items, ordered } = this.state;
+    const FREE = 50000;
+    const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+    const ship = subtotal === 0 || subtotal >= FREE ? 0 : 3000;
+    const left = Math.max(0, FREE - subtotal);
+    const count = items.reduce((s, i) => s + i.qty, 0);
+    const rows = items.map((i) => ({
+      name: i.name,
+      opt: i.opt,
+      tint: i.tint,
+      qty: i.qty,
+      unitText: fmt(i.price),
+      lineText: fmt(i.price * i.qty),
+      dec: () => this.setState({ items: items.map((x) => (x.id === i.id ? { ...x, qty: Math.max(1, x.qty - 1) } : x)) }),
+      inc: () => this.setState({ items: items.map((x) => (x.id === i.id ? { ...x, qty: Math.min(20, x.qty + 1) } : x)) }),
+      remove: () => this.setState({ items: items.filter((x) => x.id !== i.id) }),
+    }));
+    return {
+      accent,
+      items: rows,
+      ordered,
+      empty: !ordered && items.length === 0,
+      filled: !ordered && items.length > 0,
+      countText: String(count),
+      subtotalText: fmt(subtotal),
+      shipText: ship === 0 ? '무료' : fmt(ship),
+      totalText: fmt(subtotal + ship),
+      barWidth: Math.min(100, Math.round((subtotal / FREE) * 100)) + '%',
+      shipNote: left === 0 ? '무료배송이 적용돼요' : fmt(left) + ' 더 담으면 무료배송',
+      order: () => this.setState({ ordered: true }),
+    };
+  }
+}
+</script>
+</body>
+</html>

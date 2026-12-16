@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>하의 상품</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#FFFFFF;color:#000000}
+.hd{font-family:'여기어때 잘난체','Jalnan Gothic','Noto Sans KR',system-ui,sans-serif}
+.navlink{color:#000000;text-decoration:none;font-size:15px;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.navlink:hover{color:#000000;text-decoration:underline}
+.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#000000;border:1px solid #000000;border-radius:4px;padding:12px;box-sizing:border-box;background:#FFFFFF}
+.card:hover .pname{text-decoration:underline}
+.chip{cursor:pointer;font-family:inherit}
+.flink{color:#E6EAF0;text-decoration:none;font-size:14px}
+.flink:hover{text-decoration:underline}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;min-height:100%">
+
+<header style="border-bottom:1px solid #000000;background:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px">
+<a class="hd" href="Main.dc.html" aria-label="윤님 홈" style="display:flex;flex-direction:column;font-size:34px;line-height:1;font-weight:900;letter-spacing:0.04em;color:{{accent}};text-decoration:none;padding:10px 0"><span>YUN</span><span>NIM</span></a>
+<nav aria-label="주요 메뉴" style="display:flex;flex-wrap:wrap;gap:0 28px">
+<a class="navlink" href="Products.dc.html">전체 상품</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width:1200px;margin:0 auto;padding:48px 24px 72px;display:flex;flex-direction:column;gap:28px;box-sizing:border-box;width:100%">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 class="hd" style="margin:0;font-size:36px;font-weight:700;color:{{accent}}">하의 상품</h1>
+<p style="margin:0;font-size:15px;color:#000000">{{count}}개 상품 · 누르면 판매처가 새 탭으로 열려요</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div role="group" aria-label="성별 필터" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<span style="font-size:14px;font-weight:700;min-width:56px">성별</span>
+<sc-for list="{{genders}}" as="g" hint-placeholder-count="3">
+<button class="chip" type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.pressed }}" style="min-height:44px;padding:0 20px;border-radius:22px;font-size:15px;font-weight:700;border:1px solid {{ g.border }};background:{{ g.bg }};color:{{ g.fg }}">{{ g.label }}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="카테고리 필터" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<span style="font-size:14px;font-weight:700;min-width:56px">카테고리</span>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+<button class="chip" type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="min-height:44px;padding:0 20px;border-radius:22px;font-size:15px;font-weight:700;border:1px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="브랜드 필터" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<span style="font-size:14px;font-weight:700;min-width:56px">브랜드</span>
+<sc-for list="{{brands}}" as="b" hint-placeholder-count="5">
+<button class="chip" type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="min-height:44px;padding:0 20px;border-radius:22px;font-size:15px;font-weight:700;border:1px solid {{ b.border }};background:{{ b.bg }};color:{{ b.fg }}">{{ b.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;padding:48px 0;font-size:16px;color:#000000">조건에 맞는 상품이 없어요.</p>
+</sc-if>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:40px 24px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="8">
+<a class="card" href="{{ it.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ it.aria }}">
+<div aria-hidden="true" style="width:100%;aspect-ratio:4 / 5;background:{{ it.tint }};border-radius:4px;display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;color:#000000;font-size:14px;font-weight:700">{{ it.brand }}</div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#000000">{{ it.gender }} · {{ it.cat }} · {{ it.brand }}</span><span class="pname" style="font-size:16px;font-weight:500">{{ it.name }}</span><span style="font-size:16px;font-weight:700">{{ it.priceText }}</span><span style="font-size:14px;color:{{accent}};font-weight:700">구매처로 이동 →</span></div>
+</a>
+</sc-for>
+</div>
+</main>
+
+<footer style="background:#000000;color:#E6EAF0;margin-top:auto">
+<div style="max-width:1200px;margin:0 auto;padding:48px 24px;display:flex;flex-wrap:wrap;gap:32px 64px;box-sizing:border-box">
+<div style="display:flex;flex-direction:column;gap:8px;flex:1 1 280px">
+<span class="hd" aria-label="윤님" style="display:flex;flex-direction:column;font-size:28px;line-height:1;font-weight:900;letter-spacing:0.04em"><span>YUN</span><span>NIM</span></span>
+<span style="font-size:14px;line-height:1.7">[YOUR 운영자 정보 · 문의 이메일]</span>
+</div>
+<nav aria-label="하단 메뉴" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start">
+<a class="flink" href="Products.dc.html">전체 상품</a>
+<a class="flink" href="Main.dc.html">이용약관</a>
+<a class="flink" href="Main.dc.html">개인정보처리방침</a>
+<a class="flink" href="Admin.dc.html">운영자 페이지</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#000000","options":["#000000","#1F3350","#2F4A3A","#5A2E2E"]},"$preview":{"width":1280,"height":1800}}'>
+class Component extends DCLogic {
+  state = { cat: '하의', brand: '전체', gender: '전체' };
+  loadItems() {
+    try {
+      const raw = localStorage.getItem('danjeong_items_v2');
+      if (raw) {
+        const a = JSON.parse(raw);
+        if (Array.isArray(a)) return a;
+      }
+    } catch (e) {}
+    return [
+      { id: 's1', name: '울 블렌드 싱글 코트', brand: '모노웍스', cat: '아우터', gender: '남성', price: 189000, url: 'https://example.com/shop/1' },
+      { id: 's2', name: '오버핏 옥스포드 셔츠', brand: '라인앤코', cat: '상의', gender: '남성', price: 59000, url: 'https://example.com/shop/2' },
+      { id: 's3', name: '코튼 크루넥 니트', brand: '온결', cat: '상의', gender: '여성', price: 69000, url: 'https://example.com/shop/3' },
+      { id: 's4', name: '와이드 치노 팬츠', brand: '페어데이', cat: '하의', gender: '남성', price: 62000, url: 'https://example.com/shop/4' },
+      { id: 's5', name: '스트레이트 데님 팬츠', brand: '모노웍스', cat: '하의', gender: '여성', price: 68000, url: 'https://example.com/shop/5' },
+      { id: 's6', name: '경량 패딩 베스트', brand: '라인앤코', cat: '아우터', gender: '여성', price: 99000, url: 'https://example.com/shop/6' },
+      { id: 's7', name: '램스울 머플러', brand: '온결', cat: '액세서리', gender: '공용', price: 39000, url: 'https://example.com/shop/7' },
+      { id: 's8', name: '레더 벨트', brand: '페어데이', cat: '액세서리', gender: '공용', price: 45000, url: 'https://example.com/shop/8' },
+      { id: 's9', name: '더블 브레스티드 트렌치', brand: '모노웍스', cat: '아우터', gender: '여성', price: 159000, url: 'https://example.com/shop/9' },
+      { id: 's10', name: '코튼 러닝 3팩', brand: '온결', cat: '이너웨어', gender: '남성', price: 29000, url: 'https://example.com/shop/10' },
+      { id: 's11', name: '소프트 모달 캐미솔', brand: '라인앤코', cat: '이너웨어', gender: '여성', price: 25000, url: 'https://example.com/shop/11' },
+      { id: 's12', name: '무봉제 드로즈 2팩', brand: '페어데이', cat: '이너웨어', gender: '남성', price: 27000, url: 'https://example.com/shop/12' },
+    ];
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#000000';
+    const { cat, brand, gender } = this.state;
+    const all = this.loadItems();
+    const tints = ['#F0F0F0', '#E8E8E8', '#EDEDED', '#E4E4E4'];
+    const tintFor = (b) => tints[Array.from(String(b)).reduce((s, ch) => s + ch.charCodeAt(0), 0) % tints.length];
+    const chip = (label, cur, set) => {
+      const on = label === cur;
+      return {
+        label,
+        pressed: on,
+        bg: on ? accent : 'transparent',
+        fg: on ? '#FFFFFF' : '#000000',
+        border: on ? accent : '#000000',
+        pick: set,
+      };
+    };
+    const cats = ['전체', '아우터', '상의', '하의', '이너웨어', '액세서리'].map((l) => chip(l, cat, () => this.setState({ cat: l })));
+    const genders = ['전체', '남성', '여성'].map((l) => chip(l, gender, () => this.setState({ gender: l })));
+    const brandNames = ['전체'].concat(Array.from(new Set(all.map((i) => i.brand))));
+    const brands = brandNames.map((l) => chip(l, brand, () => this.setState({ brand: l })));
+    const gOf = (i) => i.gender || '공용';
+    const shown = all.filter((i) => (cat === '전체' || i.cat === cat) && (brand === '전체' || i.brand === brand) && (gender === '전체' || gOf(i) === '공용' || gOf(i) === gender));
+    const items = shown.map((i) => ({
+      name: i.name,
+      brand: i.brand,
+      cat: i.cat,
+      gender: gOf(i),
+      url: i.url,
+      tint: tintFor(i.brand),
+      priceText: i.price ? Number(i.price).toLocaleString('ko-KR') + '원' : '가격은 구매처에서 확인',
+      aria: i.name + ', ' + i.brand + ' 판매 페이지로 이동 (새 탭)',
+    }));
+    return { accent, genders, cats, brands, items, count: items.length, isEmpty: items.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

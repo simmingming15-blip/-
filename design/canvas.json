@@ -1,0 +1,118 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-16T14:58:00Z"
+  },
+  "title": "윤님 의류 모음 사이트 프로토타입",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 6200,
+      "title": "홈",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Products.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 2200,
+      "title": "상품 목록",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Admin.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1600,
+      "title": "운영자 페이지",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Men.dc.html": {
+      "x": 1360,
+      "y": 2320,
+      "w": 1280,
+      "h": 1800,
+      "title": "남성",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Women.dc.html": {
+      "x": 2720,
+      "y": 2320,
+      "w": 1280,
+      "h": 1800,
+      "title": "여성",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Outer.dc.html": {
+      "x": 4080,
+      "y": 2320,
+      "w": 1280,
+      "h": 1800,
+      "title": "아우터",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Inner.dc.html": {
+      "x": 5440,
+      "y": 2320,
+      "w": 1280,
+      "h": 1800,
+      "title": "이너웨어",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Tops.dc.html": {
+      "x": 1360,
+      "y": 4240,
+      "w": 1280,
+      "h": 1800,
+      "title": "상의",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Bottoms.dc.html": {
+      "x": 2720,
+      "y": 4240,
+      "w": 1280,
+      "h": 1800,
+      "title": "하의",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Accessories.dc.html": {
+      "x": 4080,
+      "y": 4240,
+      "w": 1280,
+      "h": 1800,
+      "title": "액세서리",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Products.dc.html",
+    "Admin.dc.html",
+    "Men.dc.html",
+    "Women.dc.html",
+    "Outer.dc.html",
+    "Inner.dc.html",
+    "Tops.dc.html",
+    "Bottoms.dc.html",
+    "Accessories.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}

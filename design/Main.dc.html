@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>윤님 홈</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#FFFFFF;color:#000000}
+.hd{font-family:'여기어때 잘난체','Jalnan Gothic','Noto Sans KR',system-ui,sans-serif}
+.navlink{color:#000000;text-decoration:none;font-size:15px;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.navlink:hover{color:#000000;text-decoration:underline}
+.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#000000;border:1px solid #000000;border-radius:4px;padding:12px;box-sizing:border-box;background:#FFFFFF}
+.card:hover .pname{text-decoration:underline}
+.thumb{cursor:pointer;font-family:inherit;padding:0}
+.flink{color:#E6EAF0;text-decoration:none;font-size:14px}
+.flink:hover{text-decoration:underline}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;min-height:100%">
+
+<header style="border-bottom: 1px solid #000000; background-color: transparent; background-image: none">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px">
+<a class="hd" href="Main.dc.html" aria-label="윤님 홈" style="display: flex; flex-direction: column; font-size: 36px; font-weight: 700; color: #000000; text-decoration: none; padding: 10px 0; width: 248px; height: 127px; font-family: 'Noto Sans KR',system-ui,sans-serif"><span>YUN</span><span>NIM</span></a>
+<nav aria-label="주요 메뉴" style="display:flex;flex-wrap:wrap;gap:0 28px">
+<a class="navlink" href="Products.dc.html">전체 상품</a>
+</nav>
+</div>
+</header>
+
+<section style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center;box-sizing:border-box;width:100%">
+<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:24px;min-width:0">
+
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="margin: 0; font-size: 18px; font-weight: 700; color: #000000; width: 552px; max-width: 100%">"Make Your Own Mood."</p><h1 class="hd" style="margin: 0; font-size: 48px; line-height: 1.3; font-weight: 700; color: {{accent}}; text-wrap: pretty; width: 339px">나만의 분위기를 만들어가다.</h1>
+</div>
+<p style="margin:0;font-size:18px;line-height:1.7;color:#000000;max-width:480px;text-wrap:pretty">이 곳에서 나의 세상을 펼쳐 보세요.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="Products.dc.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:{{accent}};color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:700;border-radius:4px">전체 상품 보기</a>
+</div>
+</div>
+
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<a class="card" href="{{ hero.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ hero.aria }}">
+<div aria-hidden="true" style="width:100%;aspect-ratio:1 / 1;background:{{ hero.tint }};border-radius:4px;display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;color:#000000;font-size:16px;font-weight:700">{{ hero.brand }}</div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#000000">추천 · {{ hero.gender }} · {{ hero.cat }}</span><span class="pname" style="font-size:20px;font-weight:700">{{ hero.name }}</span><span style="font-size:16px;font-weight:700">{{ hero.priceText }}</span><span style="font-size:14px;color:{{accent}};font-weight:700">구매처로 이동 →</span></div>
+</a>
+<div role="group" aria-label="추천 상품 고르기" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="6">
+<button class="thumb" type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" aria-label="{{ t.label }}" style="width:56px;height:56px;border-radius:4px;border:{{ t.borderW }} solid #000000;background:{{ t.tint }};color:#000000;font-size:14px;font-weight:700">{{ t.initial }}</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:0 24px 72px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px">
+<h2 class="hd" style="margin:0;font-size:28px;font-weight:700;color:{{accent}}">새로 올라온 상품</h2>
+<a href="Products.dc.html" style="color:{{accent}};font-size:15px;font-weight:700">전체 보기</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px">
+<sc-for list="{{latest}}" as="it" hint-placeholder-count="4">
+<a class="card" href="{{ it.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ it.aria }}">
+<div aria-hidden="true" style="width:100%;aspect-ratio:4 / 5;background:{{ it.tint }};border-radius:4px;display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;color:#000000;font-size:14px;font-weight:700">{{ it.brand }}</div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#000000">{{ it.cat }} · {{ it.brand }}</span><span class="pname" style="font-size:16px;font-weight:500">{{ it.name }}</span><span style="font-size:16px;font-weight:700">{{ it.priceText }}</span><span style="font-size:14px;color:{{accent}};font-weight:700">구매처로 이동 →</span></div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<sc-for list="{{sections}}" as="sec" hint-placeholder-count="3">
+<section aria-label="{{ sec.title }}" style="max-width:1200px;margin:0 auto;padding:0 24px 72px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;width:100%">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-top:32px;border-top:1px solid #000000">
+<h2 class="hd" style="margin:0;font-size:28px;font-weight:700;color:{{accent}}">{{ sec.title }} 인기 상품</h2>
+<a href="{{ sec.href }}" aria-label="{{ sec.title }} 더보기" style="display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:{{accent}};font-size:14px;font-weight:700;text-decoration:underline">더보기 →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px">
+<sc-for list="{{ sec.items }}" as="p" hint-placeholder-count="4">
+<a class="card" href="{{ p.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ p.aria }}">
+<div aria-hidden="true" style="width:100%;aspect-ratio:4 / 5;background:{{ p.tint }};border-radius:4px;display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;color:#000000;font-size:14px;font-weight:700">{{ p.brand }}</div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#000000">{{ p.gender }} · {{ p.cat }} · {{ p.brand }}</span><span class="pname" style="font-size:16px;font-weight:500">{{ p.name }}</span><span style="font-size:16px;font-weight:700">{{ p.priceText }}</span><span style="font-size:14px;color:{{accent}};font-weight:700">구매처로 이동 →</span></div>
+</a>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<section style="background:#F2F2F2">
+<div style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:32px;box-sizing:border-box">
+<h2 class="hd" style="margin:0;font-size:28px;font-weight:700;color:{{accent}}">이용 방법</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;color:#000000">01</span><h3 style="margin:0;font-size:18px;font-weight:700;color:{{accent}}">마음에 드는 옷 고르기</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#000000">카테고리와 브랜드로 걸러서 여러 쇼핑몰의 옷을 한눈에 볼 수 있어요.</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;color:#000000">02</span><h3 style="margin:0;font-size:18px;font-weight:700;color:{{accent}}">누르면 판매 페이지로</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#000000">상품을 누르면 해당 브랜드 쇼핑몰의 판매 페이지가 새 탭으로 열려요.</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;color:#000000">03</span><h3 style="margin:0;font-size:18px;font-weight:700;color:{{accent}}">결제는 해당 쇼핑몰에서</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#000000">결제, 배송, 교환·환불은 각 쇼핑몰에서 진행돼요. [YOUR 제휴·수수료 고지 문구 입력]</p></div>
+</div>
+</div>
+</section>
+
+<footer style="background:#000000;color:#E6EAF0;margin-top:auto">
+<div style="max-width:1200px;margin:0 auto;padding:48px 24px;display:flex;flex-wrap:wrap;gap:32px 64px;box-sizing:border-box">
+<div style="display:flex;flex-direction:column;gap:8px;flex:1 1 280px">
+<span class="hd" aria-label="윤님" style="display:flex;flex-direction:column;font-size:28px;line-height:1;font-weight:900;letter-spacing:0.04em"><span>YUN</span><span>NIM</span></span>
+<span style="font-size:14px;line-height:1.7">[YOUR 운영자 정보 · 문의 이메일]</span>
+</div>
+<nav aria-label="하단 메뉴" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start">
+<a class="flink" href="Products.dc.html">전체 상품</a>
+<a class="flink" href="Main.dc.html">이용약관</a>
+<a class="flink" href="Main.dc.html">개인정보처리방침</a>
+<a class="flink" href="Admin.dc.html">운영자 페이지</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#000000","options":["#000000","#1F3350","#2F4A3A","#5A2E2E"]},"$preview":{"width":1280,"height":6200}}'>
+class Component extends DCLogic {
+  state = { idx: 0 };
+  loadItems() {
+    try {
+      const raw = localStorage.getItem('danjeong_items_v2');
+      if (raw) {
+        const a = JSON.parse(raw);
+        if (Array.isArray(a) && a.length > 0) return a;
+      }
+    } catch (e) {}
+    return [
+      { id: 's1', name: '울 블렌드 싱글 코트', brand: '모노웍스', cat: '아우터', gender: '남성', price: 189000, url: 'https://example.com/shop/1' },
+      { id: 's2', name: '오버핏 옥스포드 셔츠', brand: '라인앤코', cat: '상의', gender: '남성', price: 59000, url: 'https://example.com/shop/2' },
+      { id: 's3', name: '코튼 크루넥 니트', brand: '온결', cat: '상의', gender: '여성', price: 69000, url: 'https://example.com/shop/3' },
+      { id: 's4', name: '와이드 치노 팬츠', brand: '페어데이', cat: '하의', gender: '남성', price: 62000, url: 'https://example.com/shop/4' },
+      { id: 's5', name: '스트레이트 데님 팬츠', brand: '모노웍스', cat: '하의', gender: '여성', price: 68000, url: 'https://example.com/shop/5' },
+      { id: 's6', name: '경량 패딩 베스트', brand: '라인앤코', cat: '아우터', gender: '여성', price: 99000, url: 'https://example.com/shop/6' },
+      { id: 's7', name: '램스울 머플러', brand: '온결', cat: '액세서리', gender: '공용', price: 39000, url: 'https://example.com/shop/7' },
+      { id: 's8', name: '레더 벨트', brand: '페어데이', cat: '액세서리', gender: '공용', price: 45000, url: 'https://example.com/shop/8' },
+      { id: 's9', name: '더블 브레스티드 트렌치', brand: '모노웍스', cat: '아우터', gender: '여성', price: 159000, url: 'https://example.com/shop/9' },
+      { id: 's10', name: '코튼 러닝 3팩', brand: '온결', cat: '이너웨어', gender: '남성', price: 29000, url: 'https://example.com/shop/10' },
+      { id: 's11', name: '소프트 모달 캐미솔', brand: '라인앤코', cat: '이너웨어', gender: '여성', price: 25000, url: 'https://example.com/shop/11' },
+      { id: 's12', name: '무봉제 드로즈 2팩', brand: '페어데이', cat: '이너웨어', gender: '남성', price: 27000, url: 'https://example.com/shop/12' },
+    ];
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#000000';
+    const tints = ['#F0F0F0', '#E8E8E8', '#EDEDED', '#E4E4E4'];
+    const tintFor = (b) => tints[Array.from(String(b)).reduce((s, ch) => s + ch.charCodeAt(0), 0) % tints.length];
+    const all = this.loadItems();
+    const gOf = (i) => i.gender || '공용';
+    const card = (i) => ({
+      name: i.name,
+      brand: i.brand,
+      cat: i.cat,
+      gender: gOf(i),
+      url: i.url,
+      tint: tintFor(i.brand),
+      priceText: i.price ? Number(i.price).toLocaleString('ko-KR') + '원' : '가격은 구매처에서 확인',
+      aria: i.name + ', ' + i.brand + ' 판매 페이지로 이동 (새 탭)',
+    });
+    const latest = all.slice(0, 4).map(card);
+    const defs = [
+      { title: '남성', href: 'Men.dc.html', f: (i) => gOf(i) === '남성' || gOf(i) === '공용' },
+      { title: '여성', href: 'Women.dc.html', f: (i) => gOf(i) === '여성' || gOf(i) === '공용' },
+      { title: '아우터', href: 'Outer.dc.html', f: (i) => i.cat === '아우터' },
+      { title: '이너웨어', href: 'Inner.dc.html', f: (i) => i.cat === '이너웨어' },
+      { title: '상의', href: 'Tops.dc.html', f: (i) => i.cat === '상의' },
+      { title: '하의', href: 'Bottoms.dc.html', f: (i) => i.cat === '하의' },
+      { title: '액세서리', href: 'Accessories.dc.html', f: (i) => i.cat === '액세서리' },
+    ];
+    const sections = defs
+      .map((d) => ({ title: d.title, href: d.href, items: all.filter(d.f).slice(0, 4).map(card) }))
+      .filter((s) => s.items.length > 0);
+    const spot = all.slice(0, 6);
+    const cur = spot.length ? Math.min(this.state.idx, spot.length - 1) : 0;
+    const hero = spot.length ? card(spot[cur]) : { name: '', brand: '', cat: '', gender: '', url: '#', tint: '#EDEDED', priceText: '', aria: '' };
+    const thumbs = spot.map((i, n) => ({
+      initial: String(i.brand).charAt(0),
+      tint: tintFor(i.brand),
+      pressed: n === cur,
+      borderW: n === cur ? '3px' : '1px',
+      label: i.name + ' 보기',
+      pick: () => this.setState({ idx: n }),
+    }));
+    return { accent, latest, sections, hero, thumbs };
+  }
+}
+</script>
+</body>
+</html>
