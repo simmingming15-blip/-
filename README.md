@@ -4,3 +4,8 @@
 
 - index.html: 배포용 사이트(단일 파일)
 - design/: 디자인 프로토타입 파일
+
+## 상품 데이터
+
+상품은 운영자 모드(`yun-nim-admin`)에서 등록하고 구글 시트에 저장돼요.
+이 사이트는 Apps Script 공개 주소(`index.html`의 `API`)에서 목록을 읽기만 해요.
