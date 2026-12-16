@@ -56,7 +56,7 @@ nav.main a:hover,.flink:hover{text-decoration:underline}
 .tb img{display:block;width:100%;height:100%;object-fit:cover}
 .page-title{padding-top:48px;display:flex;flex-direction:column;gap:8px}
 .page-title h1{margin:0;font-size:36px;font-weight:700}
-.filters{display:flex;flex-direction:column;gap:12px;padding-block:24px 8px}
+.filters{display:flex;flex-direction:column;gap:12px;padding-block:24px 28px}
 .frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .frow .lab{font-size:14px;font-weight:700;min-width:64px}
 .chip{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:transparent;font-size:15px;font-weight:700;cursor:pointer}
@@ -74,11 +74,42 @@ footer.bottom .fl{flex:1 1 280px;display:flex;flex-direction:column;gap:8px}
 .flogo{display:flex;flex-direction:column;font-size:28px;font-weight:900;line-height:1;letter-spacing:.04em}
 .flink{color:var(--inv);font-size:14px;text-decoration:none}
 footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
+.menubtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:transparent;font-size:15px;font-weight:700;cursor:pointer}
+.menu-open{overflow:hidden}
+.mwrap{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-end}
+.mdim{flex:1 1 0;background:rgba(0,0,0,.25);cursor:pointer}
+.mpanel{width:max(50vw,min(86vw,340px));height:100%;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 16px clamp(16px,2vw,28px)}
+.mhead h2{margin:0;font-size:24px;font-weight:700}
+.mx{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#mbody{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.mgs{display:flex;gap:4px;padding:0 clamp(8px,1.4vw,20px);border-bottom:1px solid var(--line)}
+.mg{min-height:48px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:transparent;color:#595959;font-size:15px;font-weight:500;cursor:pointer}
+.mg[aria-pressed="true"]{color:var(--fg);border-color:var(--fg);font-weight:700}
+.mcols{flex:1 1 0;min-height:0;display:flex}
+.mrail{flex:0 0 clamp(92px,11vw,148px);background:var(--soft);overflow-y:auto;display:flex;flex-direction:column}
+.mr{flex:none;min-height:52px;padding:0 8px 0 clamp(12px,2vw,28px);border:0;background:transparent;color:#595959;text-align:left;font-size:15px;font-weight:500;cursor:pointer}
+.mr[aria-pressed="true"]{background:var(--bg);color:var(--fg);font-weight:700}
+.mg:hover,.mr:hover{color:var(--fg)}
+.mg:focus-visible,.mr:focus-visible{outline-offset:-3px}
+.mlist{flex:1 1 0;min-width:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:40px;padding:24px clamp(14px,2vw,28px) 48px}
+.mlist section{display:flex;flex-direction:column;gap:16px}
+.mlist h3{margin:0;font-size:18px;font-weight:700}
+.mtwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mline{flex:none;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:4px;font-size:14px;font-weight:700;text-decoration:none}
+.mline:hover{background:var(--fg);color:var(--bg)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(64px,7vw,92px),1fr));gap:16px 8px}
+.msub{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none}
+.mic{width:100%;max-width:84px;aspect-ratio:1/1;border-radius:4px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.mic svg{width:62%;height:62%}
+.msub:hover .mic{background:var(--fg);color:var(--bg)}
+@media (prefers-reduced-motion:no-preference){.mpanel{animation:mslide .2s ease-out}.mdim{animation:mfade .2s ease-out}@keyframes mslide{from{transform:translateX(100%)}}@keyframes mfade{from{opacity:0}}}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .12s ease}.card:hover{transform:translateY(-2px)}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="drawer"></div>
 <script id="app-code">
 (function () {
   'use strict';
@@ -94,7 +125,48 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     acc: { t: '액세서리', c: '액세서리' }
   };
   var SECTIONS = ['men', 'women', 'outer', 'inner', 'tops', 'bottoms', 'acc'];
+  var GENDERS = ['전체', '남성', '여성'];
   var CATS = ['아우터', '상의', '하의', '이너웨어', '액세서리'];
+  /* 메뉴에 나오는 세부 카테고리와 아이콘. 이름은 Code.gs의 SUBS와 같아야 해요. g가 있으면 그 성별에서만 보여요. */
+  var MENU = [
+    { name: '아우터', key: 'outer', subs: [
+      { name: '코트', g: '', d: 'M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6M18 6L24 20L30 6M24 20V44M18 6H30M20 27h.01M20 33h.01' },
+      { name: '패딩', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8H30M24 8V41M14 18H34M14 25H34M14 32H34' },
+      { name: '자켓', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8L24 21L30 8M18 8H30M24 21V41M17 31H21M27 31H31' },
+      { name: '가디건', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8L24 25L30 8M24 25V41M27 30h.01M27 35h.01' },
+      { name: '집업', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8V5H30V8M24 5V41M17 30L20 35M31 30L28 35' },
+      { name: '조끼', g: '', d: 'M18 8L12 11C15 17 15 20 12 23V41H36V23C33 20 33 17 36 11L30 8L24 18ZM24 18V41M28 26h.01M28 32h.01' }
+    ] },
+    { name: '상의', key: 'tops', subs: [
+      { name: '티셔츠', g: '', d: 'M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8M18 8C20 13 28 13 30 8' },
+      { name: '셔츠', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8L21 15L24 11L27 15L30 8M18 8H30M24 11V41M28 20H32V25H28Z' },
+      { name: '니트', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8C20 13 28 13 30 8M14 37H34M19 19V33M24 19V33M29 19V33' },
+      { name: '맨투맨', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8C20 13 28 13 30 8M14 37H34M21.5 12L24 17L26.5 12' },
+      { name: '후드', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8C16 2 32 2 30 8C30 13 26 16 24 17C22 16 18 13 18 8M19 29H29L32 36H16Z' }
+    ] },
+    { name: '하의', key: 'bottoms', subs: [
+      { name: '데님', g: '', d: 'M14 6H34L38 42H28L24 18L20 42H10ZM14 11H34M24 11V18M14 11C15 16 18 17 21 16M34 11C33 16 30 17 27 16' },
+      { name: '슬랙스', g: '', d: 'M14 6H34L38 42H28L24 18L20 42H10ZM14 11H34M18 15L15 38M30 15L33 38' },
+      { name: '치노', g: '', d: 'M14 6H34L41 42H27L24 18L21 42H7ZM14 11H34M18 11L16 17M30 11L32 17' },
+      { name: '트레이닝', g: '', d: 'M14 6H34L38 42H28L24 18L20 42H10ZM14 11H34M22 11V16M26 11V16M10.5 38H20.5M27.5 38H37.5' },
+      { name: '반바지', g: '', d: 'M13 10H35L39 34H27L24 22L21 34H9ZM13 15H35' },
+      { name: '스커트', g: '여성', d: 'M16 8H32L40 40H8ZM15 13H33M22 13L19 40M27 13L30 40' }
+    ] },
+    { name: '이너웨어', key: 'inner', subs: [
+      { name: '러닝', g: '남성', d: 'M17 7V15C17 19 14 20 13 21V41H35V21C34 20 31 19 31 15V7M17 7C17 20 31 20 31 7' },
+      { name: '드로즈', g: '남성', d: 'M10 12H38L40 34L28 35L24 28L20 35L8 34ZM10 17H38M24 17V28' },
+      { name: '캐미솔', g: '여성', d: 'M17 6V16M31 6V16M13 20L17 16C20 20 28 20 31 16L35 20L37 41H11Z' },
+      { name: '홈웨어', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8L24 16L30 8M18 8H30M24 16V41M27 22H32V28H27Z' }
+    ] },
+    { name: '액세서리', key: 'acc', subs: [
+      { name: '모자', g: '', d: 'M9 30C9 18 16 12 24 12C32 12 37 18 37 28C42 29 45 31 45 34C36 30 22 29 9 30ZM23 12C20 17 19 22 19 29' },
+      { name: '머플러', g: '', d: 'M13 11C18 7 30 7 35 11C38 15 35 20 30 21C26 22 20 22 17 20C11 18 10 15 13 11M20 21L22 40H32L29 21M24 40V44M27 40V44M30 40V44' },
+      { name: '벨트', g: '', d: 'M4 19H26V29H4ZM22 15H35V33H22ZM35 20H44V28H35M28 24H35M9 24h.01M15 24h.01' },
+      { name: '가방', g: '', d: 'M10 17H38L41 41H7ZM17 23V13C17 5 31 5 31 13V23' },
+      { name: '양말', g: '', d: 'M17 6H30V24L40 32C44 36 40 43 35 41L19 33C17 31 17 29 17 27ZM17 12H30' }
+    ] }
+  ];
+
   /* 상품 목록 공개 주소 (Apps Script 웹 앱, 액세스 권한: 모든 사용자) */
   var API = 'https://script.google.com/macros/s/AKfycbz1p8tw0yGObFwlGUkkN2fDAyJ3LKtoE_D3hgMQDGQNnOdx-XIj1hL967Rr-morTxc/exec?api=products';
   var CACHE = 'yunnim-products';
@@ -102,7 +174,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   var S = { products: [] };
 
   var app = document.getElementById('app');
-  var ctx = { status: 'loading', routeKey: '', f: { gender: '전체', cat: '전체', brand: '전체' }, hero: 0 };
+  var ctx = { status: 'loading', routeKey: '', f: { gender: '전체', cat: '전체', sub: '전체', brand: '전체', sort: '인기순' }, hero: 0, menu: { open: false, cat: '전체', gender: '전체' } };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -142,12 +214,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 
   function header() {
     return '<header class="top"><div class="wrap"><a class="logo hd" href="#home" aria-label="윤님 홈"><span>YUN</span><span>NIM</span></a>' +
-      '<nav class="main" aria-label="주요 메뉴"><a href="#all">전체 상품</a></nav></div></header>';
+      '<nav class="main" aria-label="주요 메뉴"><button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg>메뉴</button><a href="#browse">전체 둘러보기</a><a href="#all">전체 상품</a></nav></div></header>';
   }
   function footer() {
     return '<footer class="bottom"><div class="wrap"><div class="fl"><span class="flogo hd" aria-label="윤님"><span>YUN</span><span>NIM</span></span>' +
       '<span style="font-size:14px;line-height:1.7">[YOUR 운영자 정보 · 문의 이메일]</span></div>' +
-      '<nav aria-label="하단 메뉴"><a class="flink" href="#all">전체 상품</a><a class="flink" href="#home">이용약관</a><a class="flink" href="#home">개인정보처리방침</a></nav></div></footer>';
+      '<nav aria-label="하단 메뉴"><a class="flink" href="#browse">전체 둘러보기</a><a class="flink" href="#all">전체 상품</a><a class="flink" href="#home">이용약관</a><a class="flink" href="#home">개인정보처리방침</a></nav></div></footer>';
   }
 
   function emptyText(none) {
@@ -185,7 +257,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     if (!all.length) {
       html += '<section class="wrap sec"><p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p></section>';
     } else {
-      html += '<section class="wrap sec"><div class="sec-head"><h2 class="hd">새로 올라온 상품</h2><a class="more" href="#all">전체 보기 →</a></div><div class="grid">' +
+      html += '<section class="wrap sec"><div class="sec-head"><h2 class="hd">새로 올라온 상품</h2><a class="more" href="#browse">전체 보기 →</a></div><div class="grid">' +
         newest(all).slice(0, 4).map(function (p) { return card(p, false); }).join('') + '</div></section>';
       SECTIONS.forEach(function (key) {
         var items = popFirst(forRoute(key)).slice(0, 4);
@@ -208,18 +280,33 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   function chip(label, on, attrs) {
     return '<button type="button" class="chip" aria-pressed="' + (on ? 'true' : 'false') + '" ' + attrs + '>' + esc(label) + '</button>';
   }
-  function viewList(key) {
+  function viewBrowse() {
+    var list = newest(S.products);
+    return '<main class="wrap"><div class="page-title"><h1 class="hd">전체 둘러보기</h1>' +
+      '<p style="margin:0;font-size:15px">' + (list.length ? list.length + '개 상품 · 최신순' : '최신순') + '</p></div>' +
+      '<div style="padding-top:24px">' + (list.length ? '<div class="grid">' + list.map(function (p) { return card(p, true); }).join('') + '</div>' : '<p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p>') + '</div></main>';
+  }
+  function subsOf(cat) {
+    var m = MENU.filter(function (c) { return c.name === cat; })[0];
+    return m ? m.subs.map(function (b) { return b.name; }) : [];
+  }
+  function viewList(key, query) {
     var R = ROUTES[key];
-    if (ctx.routeKey !== key) {
-      ctx.routeKey = key;
-      ctx.f = { gender: R.g || '전체', cat: R.c || '전체', brand: '전체' };
+    if (ctx.routeKey !== key + '?' + query) {
+      ctx.routeKey = key + '?' + query;
+      var q = new URLSearchParams(query);
+      var sub = q.get('sub'), g = q.get('g');
+      ctx.f = {
+        gender: R.g || (GENDERS.indexOf(g) > 0 ? g : '전체'), cat: R.c || '전체', brand: '전체',
+        sub: subsOf(R.c).indexOf(sub) > -1 ? sub : '전체', sort: q.get('sort') === 'new' ? '최신순' : '인기순'
+      };
     }
     var f = ctx.f;
     var brands = ['전체'];
     S.products.forEach(function (p) { if (brands.indexOf(p.brand) < 0) brands.push(p.brand); });
-    var shown = popFirst(S.products.filter(function (p) {
+    var shown = (f.sort === '최신순' ? newest : popFirst)(S.products.filter(function (p) {
       return (f.gender === '전체' || gOf(p) === '공용' || gOf(p) === f.gender) &&
-        (f.cat === '전체' || p.cat === f.cat) && (f.brand === '전체' || p.brand === f.brand);
+        (f.cat === '전체' || p.cat === f.cat) && (f.sub === '전체' || p.sub === f.sub) && (f.brand === '전체' || p.brand === f.brand);
     }));
     function row(label, k, values) {
       return '<div class="frow" role="group" aria-label="' + esc(label) + ' 필터"><span class="lab">' + esc(label) + '</span>' +
@@ -227,27 +314,88 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     }
     return '<main class="wrap"><div class="page-title"><h1 class="hd">' + esc(R.t) + (key === 'all' ? '' : ' 상품') + '</h1>' +
       '<p style="margin:0;font-size:15px">' + shown.length + '개 상품 · 누르면 판매처가 새 탭으로 열려요</p></div>' +
-      '<div class="filters">' + row('성별', 'gender', ['전체', '남성', '여성']) + row('카테고리', 'cat', ['전체'].concat(CATS)) + row('브랜드', 'brand', brands) + '</div>' +
+      '<div class="filters">' + row('성별', 'gender', GENDERS) + row('카테고리', 'cat', ['전체'].concat(CATS)) + (f.cat === '전체' ? '' : row('세부', 'sub', ['전체'].concat(subsOf(f.cat)))) + row('브랜드', 'brand', brands) + row('정렬', 'sort', ['인기순', '최신순']) + '</div>' +
       (shown.length ? '<div class="grid">' + shown.map(function (p) { return card(p, true); }).join('') + '</div>' : '<p class="empty" role="status">' + emptyText('조건에 맞는 상품이 없어요.') + '</p>') +
       '</main>';
   }
 
   function render() {
-    var route = (location.hash || '#home').slice(1) || 'home';
+    var parts = location.hash.slice(1).split('?');
+    var route = parts[0] || 'home';
     var body;
-    if (ROUTES[route]) body = viewList(route);
+    if (route === 'browse') body = viewBrowse();
+    else if (ROUTES[route]) body = viewList(route, parts[1] || '');
     else body = viewHome();
     app.innerHTML = header() + body + footer();
   }
+
+  /* ---- 메뉴: 오른쪽 절반에 열리고 나머지는 어둡게 보여요 ---- */
+  var drawer = document.getElementById('drawer');
+  function menuHref(key, extra) {
+    var q = new URLSearchParams(extra);
+    if (ctx.menu.gender !== '전체') q.set('g', ctx.menu.gender);
+    var s = q.toString();
+    return '#' + key + (s ? '?' + s : '');
+  }
+  function menuBody() {
+    var m = ctx.menu;
+    function tab(k, v) { return '<button type="button" class="' + (k === 'gender' ? 'mg' : 'mr') + '" data-act="mset" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (m[k] === v) + '">' + v + '</button>'; }
+    return '<div class="mgs" role="group" aria-label="성별">' + GENDERS.map(function (v) { return tab('gender', v); }).join('') + '</div>' +
+      '<div class="mcols"><nav class="mrail" aria-label="카테고리 목록">' + ['전체'].concat(MENU.map(function (c) { return c.name; })).map(function (v) { return tab('cat', v); }).join('') + '</nav><div class="mlist">' +
+      (m.cat === '전체' ? '<a class="mline" href="#browse">전체 둘러보기 (최신순)</a>' : '') +
+      MENU.filter(function (c) { return m.cat === '전체' || c.name === m.cat; }).map(function (c) {
+        return '<section aria-label="' + c.name + '"><h3>' + c.name + '</h3><div class="mtwo">' +
+          '<a class="mline" href="' + esc(menuHref(c.key, { sort: 'new' })) + '" aria-label="' + c.name + ' 신상품 보기">신상품 보기</a>' +
+          '<a class="mline" href="' + esc(menuHref(c.key, {})) + '" aria-label="' + c.name + ' 전체 보기">전체 보기</a></div><div class="mgrid">' +
+          c.subs.filter(function (b) { return m.gender === '전체' || !b.g || b.g === m.gender; }).map(function (b) {
+            return '<a class="msub" href="' + esc(menuHref(c.key, { sub: b.name })) + '"><span class="mic"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="' + b.d + '"/></svg></span>' + b.name + '</a>';
+          }).join('') + '</div></section>';
+      }).join('') + '</div></div>';
+  }
+  function openMenu() {
+    ctx.menu.open = true;
+    drawer.innerHTML = '<div class="mwrap" role="dialog" aria-modal="true" aria-label="카테고리 메뉴"><div class="mdim" data-act="mclose"></div><div class="mpanel">' +
+      '<div class="mhead"><h2 class="hd">카테고리</h2><button type="button" class="mx" data-act="mclose" aria-label="메뉴 닫기"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3L19 19M19 3L3 19"/></svg></button></div>' +
+      '<div id="mbody">' + menuBody() + '</div></div></div>';
+    app.inert = true;
+    document.documentElement.classList.add('menu-open');
+    drawer.querySelector('.mx').focus();
+  }
+  function closeMenu(refocus) {
+    if (!ctx.menu.open) return;
+    ctx.menu.open = false;
+    drawer.innerHTML = '';
+    app.inert = false;
+    document.documentElement.classList.remove('menu-open');
+    var b = refocus && app.querySelector('[data-act="menu"]');
+    if (b) b.focus();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(true); });
+  drawer.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
 
   document.addEventListener('click', function (e) {
     var el = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!el) return;
     var act = el.getAttribute('data-act');
     if (act === 'hero') { ctx.hero = Number(el.getAttribute('data-i')) || 0; render(); return; }
-    if (act === 'f') { ctx.f[el.getAttribute('data-k')] = el.getAttribute('data-v'); render(); return; }
+    if (act === 'menu') { openMenu(); return; }
+    if (act === 'mclose') { closeMenu(true); return; }
+    if (act === 'mset') {
+      var mk = el.getAttribute('data-k'), mv = el.getAttribute('data-v');
+      ctx.menu[mk] = mv;
+      document.getElementById('mbody').innerHTML = menuBody();
+      drawer.querySelector('[data-k="' + mk + '"][data-v="' + mv + '"]').focus();
+      return;
+    }
+    if (act === 'f') {
+      var k = el.getAttribute('data-k');
+      ctx.f[k] = el.getAttribute('data-v');
+      if (k === 'cat') ctx.f.sub = '전체';
+      render();
+      return;
+    }
   });
-  window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () { closeMenu(false); render(); window.scrollTo(0, 0); });
 
   /* 지난번 목록을 먼저 보여주고, 시트의 최신 목록이 오면 바꿔요 */
   var last = '';
