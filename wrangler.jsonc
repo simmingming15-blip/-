@@ -1,0 +1,6 @@
+{
+  // Cloudflare 배포 설정: 빌드 없이 이 폴더의 파일을 그대로 올려요. 제외할 파일은 .assetsignore에 있어요.
+  "name": "yun-nim",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}
