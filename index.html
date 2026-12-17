@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title id="app-title">윤님</title>
-<meta name="description" content="여러 쇼핑몰의 상품을 모아 보여주고, 누르면 각 쇼핑몰의 판매 페이지로 연결해 주는 쇼핑 모음 사이트입니다. 윤님 패션 매장이 열려 있어요.">
+<meta name="description" content="여러 쇼핑몰의 상품을 모아 보여주고, 누르면 각 쇼핑몰의 판매 페이지로 연결해 주는 쇼핑 모음 사이트입니다. 윤님 패션과 윤님 뷰티 매장이 열려 있어요.">
 <link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style id="app-style">
 /* Layout: header with stacked YUN/NIM logo, hero (text + spotlight card), product rows by category, how-to band, black footer.
    Look: white ground, black type, 1px black borders on every product card. Single light theme by design. */
-:root{--bg:#FFFFFF;--fg:#000000;--line:#000000;--soft:#F2F2F2;--inv:#E6EAF0;--err:#8A2B2B;--font:'Noto Sans KR',system-ui,sans-serif;--display:'여기어때 잘난체','Jalnan Gothic','Noto Sans KR',system-ui,sans-serif;color-scheme:light}
+:root{--bg:#FFFFFF;--fg:#000000;--line:#000000;--soft:#F2F2F2;--inv:#E6EAF0;--err:#8A2B2B;--accent:var(--fg);--foot:#000000;--q1:#FFFFFF;--q2:#FFFFFF;--rail:var(--soft);--font:'Noto Sans KR',system-ui,sans-serif;--display:'여기어때 잘난체','Jalnan Gothic','Noto Sans KR',system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5}
 a{color:inherit}
@@ -18,7 +18,7 @@ button,input,select{font-family:inherit;font-size:16px;color:var(--fg)}
 footer :focus-visible{outline-color:var(--inv)}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .hd{font-family:var(--display)}
-header.top{border-bottom:1px solid var(--line)}
+header.top{border-bottom:1px solid var(--line);background:var(--bg)}
 header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;min-height:72px}
 .logo{display:flex;flex-direction:column;font-size:36px;font-weight:700;line-height:1.3;text-decoration:none;padding:10px 0}
 nav.main{display:flex;flex-wrap:wrap;gap:0 28px;margin-left:auto}
@@ -36,7 +36,7 @@ nav.main a:hover,.flink:hover{text-decoration:underline}
 .hero p.sub{margin:0;font-size:18px;line-height:1.7;max-width:480px}
 .stack-tight{display:flex;flex-direction:column;gap:4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:700;border:1px solid var(--fg);border-radius:4px;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--fg)}
+.btn.ghost{background:var(--bg);color:var(--fg)}
 .btn.small{min-height:44px;padding:0 16px;font-size:14px}
 .sec{padding-bottom:64px;display:flex;flex-direction:column;gap:24px}
 .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
@@ -68,12 +68,12 @@ nav.main a:hover,.flink:hover{text-decoration:underline}
 .tb[aria-pressed="true"]{border-width:3px}
 .tb img{display:block;width:100%;height:100%;object-fit:cover}
 .page-title{padding-top:48px;display:flex;flex-direction:column;gap:8px}
-.page-title h1{margin:0;font-size:36px;font-weight:700}
+.page-title h1{color:var(--accent);margin:0;font-size:36px;font-weight:700}
 .filters{display:flex;flex-direction:column;gap:12px;padding-block:24px 28px}
 .frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .frow .lab{font-size:14px;font-weight:700;min-width:64px}
-.chip{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:transparent;font-size:15px;font-weight:700;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.chip{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .empty{padding:48px 0;font-size:16px}
 .how{background:var(--soft)}
 .how .wrap{padding-block:56px;display:flex;flex-direction:column;gap:32px}
@@ -81,7 +81,8 @@ nav.main a:hover,.flink:hover{text-decoration:underline}
 .how .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px}
 .how h3{margin:0 0 8px;font-size:18px;font-weight:700}
 .how p{margin:0;font-size:15px;line-height:1.7}
-footer.bottom{background:var(--fg);color:var(--inv);margin-top:64px}
+footer.bottom{background:var(--foot);color:var(--inv);margin-top:auto}
+.how+footer.bottom{margin-top:0}
 footer.bottom .wrap{padding-block:48px;display:flex;flex-wrap:wrap;gap:32px 64px}
 footer.bottom .fl{flex:1 1 280px;display:flex;flex-direction:column;gap:8px}
 .flogo{display:flex;flex-direction:column;font-size:28px;font-weight:900;line-height:1;letter-spacing:.04em}
@@ -102,7 +103,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .mg{min-height:48px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:transparent;color:#595959;font-size:15px;font-weight:500;cursor:pointer}
 .mg[aria-pressed="true"]{color:var(--fg);border-color:var(--fg);font-weight:700}
 .mcols{flex:1 1 0;min-height:0;display:flex}
-.mrail{flex:0 0 clamp(92px,11vw,148px);background:var(--soft);overflow-y:auto;display:flex;flex-direction:column}
+.mrail{flex:0 0 clamp(92px,11vw,148px);background:var(--rail);overflow-y:auto;display:flex;flex-direction:column}
 .mr{flex:none;min-height:52px;padding:0 8px 0 clamp(12px,2vw,28px);border:0;background:transparent;color:#595959;text-align:left;font-size:15px;font-weight:500;cursor:pointer}
 .mr[aria-pressed="true"]{background:var(--bg);color:var(--fg);font-weight:700}
 .mg:hover,.mr:hover{color:var(--fg)}
@@ -115,7 +116,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .mline:hover{background:var(--fg);color:var(--bg)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(64px,7vw,92px),1fr));gap:16px 8px}
 .msub{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none}
-.mic{width:100%;max-width:84px;aspect-ratio:1/1;border-radius:4px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.mic{width:100%;max-width:84px;aspect-ratio:1/1;border-radius:4px;background:var(--rail);display:flex;align-items:center;justify-content:center}
 .mic svg{width:62%;height:62%}
 .msub:hover .mic{background:var(--fg);color:var(--bg)}
 @media (prefers-reduced-motion:no-preference){.mpanel{animation:mslide .2s ease-out}.mdim{animation:mfade .2s ease-out}@keyframes mslide{from{transform:translateX(100%)}}@keyframes mfade{from{opacity:0}}}
@@ -143,24 +144,24 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .leave{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px}
 .leave p{margin:0;font-size:14px;word-break:keep-all}
 .leave div{display:flex;gap:8px}
-.danger{min-height:44px;padding:0 16px;border:1px solid var(--err);border-radius:4px;background:transparent;color:var(--err);font-size:14px;font-weight:700;cursor:pointer}
-.doc{max-width:760px;padding-top:48px;display:flex;flex-direction:column;gap:28px}
+.danger{min-height:44px;padding:0 16px;border:1px solid var(--err);border-radius:4px;background:var(--bg);color:var(--err);font-size:14px;font-weight:700;cursor:pointer}
+.doc{max-width:760px;margin-block:48px 64px;padding:40px clamp(16px,4vw,40px);background:var(--bg);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;gap:28px}
 .doc h2{margin:0 0 8px;font-size:18px;font-weight:700}
 .doc p{margin:0;font-size:15px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;max-width:calc(100vw - 32px);width:max-content;padding:14px 20px;border-radius:4px;border:1px solid #fff;background:var(--fg);color:var(--bg);font-size:15px;font-weight:700;visibility:hidden}
 #toast.on{visibility:visible}
 @media (prefers-reduced-motion:no-preference){.hcard.in>*{animation:hin .45s ease}@keyframes hin{from{opacity:0;transform:translateX(16px)}}}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .12s ease}.card:hover{transform:translateY(-2px)}}
-/* ---- 윤님 홈(매장 입구)과 패션 매장 ---- */
+/* ---- 윤님 홈(매장 입구)과 매장 ---- */
 .brandbox{display:flex;align-items:center;gap:16px}
-.shopname{display:inline-flex;align-items:center;min-height:44px;padding-left:16px;border-left:1px solid var(--line);font-size:24px;font-weight:700;text-decoration:none}
+.shopname{color:var(--accent);display:inline-flex;align-items:center;min-height:44px;padding-left:16px;border-left:1px solid var(--line);font-size:24px;font-weight:700;text-decoration:none}
 .search{flex:1 1 260px;max-width:440px;display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .search:focus-within{outline:3px solid var(--fg);outline-offset:2px}
 .search input{flex:1 1 0;min-width:0;min-height:46px;padding:0 14px;border:0;background:var(--bg);outline:none;-webkit-appearance:none;appearance:none}
 .search button{width:50px;padding:0;border:0;background:var(--fg);color:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .found{padding-top:32px;padding-bottom:40px;display:flex;flex-direction:column;gap:20px}
 .found p{margin:0;font-size:18px;font-weight:700}
-.subnav{background:var(--fg)}
+.subnav{background:var(--accent)}
 .subnav .wrap{display:flex;gap:0 28px;overflow-x:auto}
 .subnav a{flex:none;display:inline-flex;align-items:center;min-height:48px;color:var(--bg);font-size:15px;font-weight:700;text-decoration:none}
 .subnav a:hover{text-decoration:underline}
@@ -175,19 +176,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .adlink b,.adlink i{flex:none;font-style:normal}
 .adlink:hover span{text-decoration:underline}
 .adlink:focus-visible{outline-offset:-3px}
-.banner{color:#fff}
-.banner :focus-visible{outline-color:#fff}
+.banner{background:var(--bg2);color:var(--ink)}
+.banner :focus-visible{outline-color:var(--ink)}
 .banner .wrap{padding-block:40px 32px;display:flex;flex-direction:column;gap:16px}
 .slide{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 48px;min-height:320px}
 .slide .txt{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .slide h2{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.25;font-weight:900;word-break:keep-all}
 .slide p{margin:0;font-size:18px;line-height:1.7;max-width:400px;word-break:keep-all}
 .slide svg{flex:0 1 520px;min-width:0;width:100%;height:auto}
-.slide .go2{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:0;background:#fff;color:#000;border-radius:4px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+.slide .go2{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:0;background:var(--ink);color:var(--bg2);border-radius:4px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
 .bctl{display:flex;align-items:center;gap:8px}
 .bctl b{margin-right:auto;font-size:15px}
-.bctl button{width:44px;height:44px;padding:0;border:1px solid #fff;border-radius:4px;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.bctl button:hover{background:#fff;color:#000}
+.bctl button{width:44px;height:44px;padding:0;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bctl button:hover{background:var(--ink);color:var(--bg2)}
 .doors{padding-top:48px;display:flex;flex-direction:column;gap:24px;scroll-margin-top:8px}
 .doors h2{margin:0;font-size:28px;line-height:1.3;font-weight:700}
 .drow{display:flex;flex-wrap:wrap;gap:16px}
@@ -201,21 +202,28 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .dsoon{flex:3 1 420px;max-width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:16px}
 .doors>.dsoon{flex:none}
 .soon{border:1px solid var(--line);border-radius:4px;padding:18px;min-height:176px;display:flex;flex-direction:column;gap:6px;background:var(--soft);font-size:14px;word-break:keep-all}
-.soon b{margin-top:auto;font-size:20px}
+.soon>span{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.soon b{font-size:20px}
+.soon.flat{min-height:88px;flex-direction:row;align-items:center;gap:16px}
+.soon.flat>span{margin:0;gap:4px}
+.soon.flat b{font-size:18px}
+.soon.flat i{margin-left:auto;flex:none}
 .soon i{font-style:normal;font-weight:700;color:#595959}
 @media (max-width:640px){.dsoon{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.soon{padding:12px;min-height:150px}.soon b{font-size:17px}.dopen .door{min-height:0;flex-wrap:nowrap}.dopen .door .dt{flex:1 1 0}.dopen .door .dn{font-size:26px}.dopen .door svg{flex:0 0 38%}.slide{min-height:0}}
 .quick{padding-block:40px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:20px 8px}
 .quick a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:700;text-decoration:none}
 .quick span{width:100%;max-width:84px;aspect-ratio:1/1;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.quick a:nth-child(odd) span{background:var(--q1)}
+.quick a:nth-child(even) span{background:var(--q2)}
 .quick svg{width:52%;height:52%}
-.quick a:hover span{background:var(--fg);color:var(--bg)}
+.quick a:hover span{background:var(--accent) !important;color:var(--bg)}
 .moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:16px}
 .moodbtn{padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg);text-align:left;cursor:pointer;display:flex;flex-direction:column}
 .moodbtn svg{display:block;width:100%;height:130px}
 .moodbtn span{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px;font-size:13px;word-break:keep-all}
 .moodbtn b{font-size:18px}
 .moodbtn:hover{outline:2px solid var(--fg)}
-.moodbtn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.moodbtn[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
 .stores{flex:1 1 0;min-height:0;overflow-y:auto;border-top:1px solid var(--line);padding:8px clamp(16px,2vw,28px) 48px}
 .store{display:flex;align-items:center;gap:14px;min-height:72px;border-bottom:1px solid var(--line);font-size:17px;font-weight:700;text-decoration:none}
@@ -227,16 +235,68 @@ a.store:hover{background:var(--soft)}
 @media (hover:hover){.store .arrow{opacity:0;transform:translateX(-12px)}}
 a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX(-6px)}
 @media (prefers-reduced-motion:no-preference){.store .arrow{transition:opacity .15s,transform .15s}.slide.in{animation:hin2 .5s ease}#adslot.mv>*{animation:adup .4s ease}@keyframes hin2{from{opacity:0;transform:translateX(16px)}}@keyframes adup{from{opacity:0;transform:translateY(100%)}}}
+.doc .more{border:0;background:transparent;text-decoration:underline;cursor:pointer}
+.moodbtn span span{padding:0}
+/* ---- 매장마다 다른 색 ---- */
+.s-fashion{--fg:#14274E;--accent:#14274E;--rail:#E4ECF8;--line:#14274E;--soft:#E4ECF8;--foot:#0C1833;--q2:#E4ECF8}
+.s-beauty{--accent:#C92F68;--soft:#FFF6D6;--rail:#FDE7EE;--q1:#FDE7EE;--q2:#FFF6D6}
+/* ---- 뒤에 깔리는 풍경 ---- */
+#app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#app>.wrap{width:100%}
+#app>main.wrap{padding-bottom:72px}
+.se-l{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.se-l>svg{position:absolute;left:-3%;bottom:-16px;width:106%;height:min(58vh,520px)}
+.se-p{position:absolute;top:0;will-change:transform;animation-timing-function:linear;animation-iteration-count:infinite}
+.se-off .se-p{animation-play-state:paused !important}
+@keyframes se-down{0%{transform:translate3d(0,-12vh,0)}25%{transform:translate3d(26px,20vh,0)}50%{transform:translate3d(-10px,52vh,0)}75%{transform:translate3d(22px,82vh,0)}100%{transform:translate3d(0,114vh,0)}}
+@keyframes se-turn{0%{transform:translate3d(0,-12vh,0) rotate(0deg)}25%{transform:translate3d(70px,20vh,0) rotate(110deg)}50%{transform:translate3d(10px,52vh,0) rotate(170deg)}75%{transform:translate3d(90px,82vh,0) rotate(290deg)}100%{transform:translate3d(40px,114vh,0) rotate(380deg)}}
+@keyframes se-up{0%{transform:translate3d(0,114vh,0)}25%{transform:translate3d(18px,82vh,0)}50%{transform:translate3d(-12px,52vh,0)}75%{transform:translate3d(16px,20vh,0)}100%{transform:translate3d(0,-12vh,0)}}
+.topbar{position:relative;z-index:20;background:#FFFFFF}
+.topbar .homebtn:hover{text-decoration:underline !important}
+.se-b{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.se-p{animation-play-state:paused !important}.se-b{display:none}}
+/* ---- 홈 버튼, 언어 ---- */
+nav.main{align-items:center}
+nav.main a.homebtn{justify-content:center;gap:6px;padding:0 14px;border:1px solid var(--accent);border-radius:22px;color:var(--accent);font-weight:700}
+.lang{display:inline-flex;align-items:center;gap:6px;min-height:44px;position:relative}
+.lang b{display:none}
+.lang select{min-height:44px;border:0;background:transparent;font-size:15px;font-weight:500;cursor:pointer}
+html[lang|=zh]{--font:'Noto Sans SC','Noto Sans KR',system-ui,sans-serif;--display:var(--font)}
+html[lang=ja]{--font:'Noto Sans JP','Noto Sans KR',system-ui,sans-serif;--display:var(--font)}
+html[lang|=zh] body *,html[lang=ja] body *{word-break:normal}
+/* 휴대폰: 위쪽을 낮게. 언어는 지구본과 짧은 글자만 보여요. */
+@media (max-width:640px){
+.topbar header .wrap{gap:0 12px;min-height:60px}
+.logo{font-size:24px;line-height:1.05;padding:6px 0}
+.brandbox{gap:12px}
+.shopname{font-size:20px;padding-left:12px}
+.search{order:3;flex:1 0 100%;max-width:none;margin-bottom:8px}
+.search input{min-height:42px}
+nav.main{gap:0 10px}
+nav.main a.wide{display:none}
+nav.main a.homebtn{width:40px;min-height:40px;padding:0;gap:0}
+nav.main a.homebtn span{font-size:0}
+.lang{gap:3px;font-size:13px}
+.lang b{display:inline}
+.lang select{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}
+.lang:focus-within{outline:3px solid var(--fg);outline-offset:2px}
+html:not([lang=ko]) .menubtn{min-width:40px;justify-content:center;gap:0}
+html:not([lang=ko]) .menubtn span{font-size:0}
+.subnav .wrap{gap:0 22px}
+}
 </style>
 </head>
 <body>
+<div id="scene"></div>
 <div id="app"></div>
 <div id="drawer"></div>
 <div id="toast" role="status"></div>
 <script id="app-code">
 (function () {
   'use strict';
-  var TINTS = ['#F0F0F0', '#E8E8E8', '#EDEDED', '#E4E4E4'];
+  /* 사진이 없는 상품 칸의 바탕색. 매장마다 달라요. */
+  var TINTS = { '패션': ['#EAF0FA', '#DCE6F5', '#E4ECF8', '#D3DFF2'], '뷰티': ['#FDE7EE', '#FFF6D6', '#FBDCE6', '#FFEFB8'], '': ['#F0F0F0', '#E8E8E8', '#EDEDED', '#E4E4E4'] };
+  function tint(p) { return (TINTS[storeOf(p)] || TINTS[''])[hash(p.brand) % 4]; }
   var ROUTES = {
     all: { t: '전체 상품' },
     men: { t: '남성', g: '남성' },
@@ -245,7 +305,12 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     inner: { t: '이너웨어', c: '이너웨어' },
     tops: { t: '상의', c: '상의' },
     bottoms: { t: '하의', c: '하의' },
-    acc: { t: '액세서리', c: '액세서리' }
+    acc: { t: '액세서리', c: '액세서리' },
+    'beauty-all': { t: '뷰티 상품', s: 'beauty' },
+    skincare: { t: '스킨케어', c: '스킨케어', s: 'beauty' },
+    makeup: { t: '메이크업', c: '메이크업', s: 'beauty' },
+    bodycare: { t: '바디케어', c: '바디케어', s: 'beauty' },
+    fragrance: { t: '향수', c: '향수', s: 'beauty' }
   };
   var GENDERS = ['전체', '남성', '여성'];
   var CATS = ['아우터', '상의', '하의', '이너웨어', '액세서리'];
@@ -289,11 +354,40 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     ] }
   ];
 
+  /* 뷰티 메뉴. 세부 이름은 Code.gs의 SUBS와 같아야 해요. */
+  var BEAUTY_MENU = [
+    { name: '스킨케어', key: 'skincare', subs: [
+      { name: '토너', g: '', d: 'M17 16H31V42H17ZM20 16V6H28V16M17 25H31M17 34H31' },
+      { name: '세럼', g: '', d: 'M17 20H31V42H17ZM20 20V14H28V20M22 14V6H26V14M17 28H31' },
+      { name: '크림', g: '', d: 'M9 12H39V20H9ZM11 20H37V36C37 39 35 41 32 41H16C13 41 11 39 11 36ZM17 29H31' },
+      { name: '클렌징', g: '', d: 'M16 12H32V36H16ZM19 36H29V42H19ZM21 20H27M38 12A3 3 0 1 0 38 18A3 3 0 1 0 38 12ZM9 22A2.5 2.5 0 1 0 9 27A2.5 2.5 0 1 0 9 22ZM40 26h.01' },
+      { name: '선크림', g: '', d: 'M14 14H34V42H14ZM18 14V6H30V14M24 23A4 4 0 1 0 24 31A4 4 0 1 0 24 23ZM24 19V20M24 34V35M18 27H17M31 27H30' },
+      { name: '마스크팩', g: '', d: 'M11 10C18 6 30 6 37 10V24C37 34 31 42 24 42C17 42 11 34 11 24ZM16 20C18 18 20 18 22 20C20 22 18 22 16 20ZM26 20C28 18 30 18 32 20C30 22 28 22 26 20ZM20 33C22 31 26 31 28 33C26 35 22 35 20 33' }
+    ] },
+    { name: '메이크업', key: 'makeup', subs: [
+      { name: '립', g: '', d: 'M15 26H33V43H15ZM18 26V18H30V26M20 18V10L28 5V18' },
+      { name: '쿠션', g: '', d: 'M24 5A13 13 0 1 0 24 31A13 13 0 1 0 24 5ZM7 31H41V35C41 42 7 42 7 35ZM16 16C17 12 19 10 22 10' },
+      { name: '아이섀도', g: '', d: 'M7 10H41V38H7ZM24 10V38M7 24H41M12 17H19M29 17H36M12 31H19M29 31H36' },
+      { name: '마스카라', g: '', d: 'M8 42L24 26M6 40L10 44M22 24L26 28L42 12C42 8 40 6 36 6ZM28 18L32 22M33 13L37 17' },
+      { name: '블러셔', g: '', d: 'M20 20A12 12 0 1 0 20 44A12 12 0 1 0 20 20ZM20 26A6 6 0 1 0 20 38A6 6 0 1 0 20 26ZM30 22L40 12M37 5L45 13C41 17 35 11 37 5' }
+    ] },
+    { name: '바디케어', key: 'bodycare', subs: [
+      { name: '바디워시', g: '', d: 'M13 20H35V42H13ZM20 20V15H28V20M24 15V8H35V12M19 31H29' },
+      { name: '바디로션', g: '', d: 'M15 22C15 18 33 18 33 22V42H15ZM21 19V13H27V19M24 13V7H15M20 30H28M20 35H28' },
+      { name: '핸드크림', g: '', d: 'M12 6H36L32 34H16ZM18 34H30V42H18ZM19 16H29' }
+    ] },
+    { name: '향수', key: 'fragrance', subs: [
+      { name: '향수', g: '', d: 'M11 20H37V42H11ZM19 20V13H29V20M17 6H31V13H17ZM11 30H37' },
+      { name: '고체 향수', g: '', d: 'M24 22C13 22 7 26 7 30V35C7 39 13 42 24 42S41 39 41 35V30C41 26 35 22 24 22ZM7 30C7 34 13 37 24 37S41 34 41 30M20 15C17 12 23 10 20 6M28 15C25 12 31 10 28 6' },
+      { name: '미스트', g: '', d: 'M14 20H30V42H14ZM18 20V13H28V20M28 15H32M38 9h.01M38 15h.01M38 21h.01M43 6h.01M43 15h.01M43 24h.01M14 30H30' }
+    ] }
+  ];
+
   /* ---- 매장 ----
      open을 true로 바꾸면 홈에서 큰 칸으로 바뀌고, 메뉴에서 눌러지고, 인기 상품 줄이 생겨요.
      그 전에 key 이름으로 매장 페이지(예: #living)를 만들어야 해요. name은 Code.gs의 STORES와 같아야 해요. */
   var STORES = [
-    { name: '패션', key: 'fashion', open: true, text: '아우터, 상의, 하의, 이너웨어, 액세서리', bg: '#1F3350', fg: '#FFFFFF',
+    { name: '패션', key: 'fashion', open: true, text: '아우터, 상의, 하의, 이너웨어, 액세서리', bg: '#14274E', fg: '#FFFFFF',
       icon: 'M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6M18 6L24 20L30 6M24 20V44M18 6H30M20 27h.01M20 33h.01',
       art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M96 250V66H384V250" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M158 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M240 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M322 66V82" stroke="#FFFFFF" stroke-width="5"/><path transform="translate(102 66) scale(2.35)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path transform="translate(186 62) scale(2.25)" d="M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8C28 13 20 13 18 8Z" fill="#FFFFFF"/><path transform="translate(268 68) scale(2.25)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/>' },
     { name: '홈·리빙', key: 'living', open: false, text: '가구, 조명, 주방', bg: '#5A2E2E', fg: '#FFFFFF',
@@ -302,39 +396,64 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     { name: '디지털', key: 'digital', open: false, text: '음향, 컴퓨터, 충전', bg: '#2F4A3A', fg: '#FFFFFF',
       icon: 'M8 30V24C8 7 40 7 40 24V30M8 28H14V40H8ZM34 28H40V40H34Z',
       art: '<rect x="90" y="250" width="300" height="10" fill="#FFFFFF"/><rect x="160" y="82" width="170" height="112" rx="6" fill="#FFFFFF"/><rect x="172" y="94" width="146" height="88" rx="0" fill="#2F4A3A"/><path d="M172 182L214 132L244 160L276 118L318 182Z" fill="#C9D3C4"/><rect x="236" y="194" width="18" height="40" rx="0" fill="#FFFFFF"/><rect x="206" y="232" width="78" height="18" rx="4" fill="#FFFFFF"/><rect x="102" y="146" width="42" height="104" rx="6" fill="#C9D3C4"/><circle cx="123" cy="174" r="11" fill="#2F4A3A"/><circle cx="123" cy="216" r="15" fill="#2F4A3A"/><path d="M346 222V204A14 14 0 0 1 374 204V222" fill="none" stroke="#FFFFFF" stroke-width="5"/><rect x="340" y="218" width="12" height="32" rx="4" fill="#C9D3C4"/><rect x="368" y="218" width="12" height="32" rx="4" fill="#C9D3C4"/>' },
-    { name: '뷰티', key: 'beauty', open: false, text: '스킨케어, 향수', bg: '#E8D3B4', fg: '#000000',
+    { name: '뷰티', key: 'beauty', open: true, text: '스킨케어, 메이크업, 바디케어, 향수', bg: '#F9C6D6', fg: '#4A1028',
       icon: 'M17 20H31V42H17ZM20 20V14H28V20M22 14V6H26V14M17 28H31',
-      art: '<rect x="90" y="250" width="300" height="10" fill="#5A2E2E"/><rect x="112" y="132" width="66" height="118" rx="8" fill="#5A2E2E"/><rect x="126" y="106" width="38" height="26" rx="0" fill="#FFFFFF"/><rect x="134" y="76" width="22" height="30" rx="4" fill="#5A2E2E"/><rect x="124" y="166" width="42" height="46" rx="0" fill="#E8D3B4"/><rect x="204" y="186" width="40" height="64" rx="0" fill="#5A2E2E"/><rect x="210" y="156" width="28" height="30" rx="0" fill="#FFFFFF"/><path d="M212 156V116L236 98V156Z" fill="#B4574F"/><rect x="272" y="150" width="96" height="100" rx="12" fill="#FFFFFF"/><rect x="306" y="124" width="28" height="26" rx="0" fill="#5A2E2E"/><rect x="298" y="96" width="44" height="28" rx="4" fill="#5A2E2E"/><path d="M284 196H356V230A8 8 0 0 1 348 238H292A8 8 0 0 1 284 230Z" fill="#B4574F"/>' }
+      art: '<rect x="90" y="250" width="300" height="10" fill="#C92F68"/><rect x="112" y="132" width="66" height="118" rx="8" fill="#C92F68"/><rect x="126" y="106" width="38" height="26" rx="0" fill="#FFFFFF"/><rect x="134" y="76" width="22" height="30" rx="4" fill="#C92F68"/><rect x="124" y="166" width="42" height="46" rx="0" fill="#FFDF6B"/><rect x="204" y="186" width="40" height="64" rx="0" fill="#C92F68"/><rect x="210" y="156" width="28" height="30" rx="0" fill="#FFFFFF"/><path d="M212 156V116L236 98V156Z" fill="#4A1028"/><rect x="272" y="150" width="96" height="100" rx="12" fill="#FFFFFF"/><rect x="306" y="124" width="28" height="26" rx="0" fill="#C92F68"/><rect x="298" y="96" width="44" height="28" rx="4" fill="#C92F68"/><path d="M284 196H356V230A8 8 0 0 1 348 238H292A8 8 0 0 1 284 230Z" fill="#4A1028"/>' }
   ];
   var FASHION = '패션';
   /* 무드 이름은 Code.gs의 MOODS와 같아야 해요 */
   var MOODS = [
-    { name: '미니멀', text: '군더더기 없이 단정하게', art: '<rect width="280" height="130" fill="#EDEDED"/><circle cx="206" cy="65" r="34" fill="#000000"/>' },
-    { name: '포근한', text: '부드럽고 따뜻하게', art: '<rect width="280" height="130" fill="#E8D3B4"/><path d="M0 130C40 70 90 70 130 130ZM90 130C140 50 200 50 250 130ZM210 130C240 84 270 84 300 130Z" fill="#5A2E2E"/>' },
-    { name: '빈티지', text: '오래 쓴 듯 자연스럽게', art: '<rect width="280" height="130" fill="#C9D3C4"/><path d="M0 0H35V32.5H0ZM70 0H105V32.5H70ZM140 0H175V32.5H140ZM210 0H245V32.5H210ZM35 32.5H70V65H35ZM105 32.5H140V65H105ZM175 32.5H210V65H175ZM245 32.5H280V65H245ZM0 65H35V97.5H0ZM70 65H105V97.5H70ZM140 65H175V97.5H140ZM210 65H245V97.5H210ZM35 97.5H70V130H35ZM105 97.5H140V130H105ZM175 97.5H210V130H175ZM245 97.5H280V130H245Z" fill="#2F4A3A"/>' },
-    { name: '스트릿', text: '자유롭고 눈에 띄게', art: '<rect width="280" height="130" fill="#1F3350"/><path d="M20 130L110 0H150L60 130ZM110 130L200 0H216L126 130ZM170 130L260 0H320L230 130Z" fill="#A9C4E8"/>' }
+    { name: '미니멀', text: '군더더기 없이 단정하게', art: '<rect width="280" height="130" fill="#E4ECF8"/><circle cx="206" cy="65" r="34" fill="#14274E"/>' },
+    { name: '포근한', text: '부드럽고 따뜻하게', art: '<rect width="280" height="130" fill="#CFDDF3"/><path d="M0 130C40 70 90 70 130 130ZM90 130C140 50 200 50 250 130ZM210 130C240 84 270 84 300 130Z" fill="#5B7DB8"/>' },
+    { name: '빈티지', text: '오래 쓴 듯 자연스럽게', art: '<rect width="280" height="130" fill="#E4ECF8"/><path d="M0 0H35V32.5H0ZM70 0H105V32.5H70ZM140 0H175V32.5H140ZM210 0H245V32.5H210ZM35 32.5H70V65H35ZM105 32.5H140V65H105ZM175 32.5H210V65H175ZM245 32.5H280V65H245ZM0 65H35V97.5H0ZM70 65H105V97.5H70ZM140 65H175V97.5H140ZM210 65H245V97.5H210ZM35 97.5H70V130H35ZM105 97.5H140V130H105ZM175 97.5H210V130H175ZM245 97.5H280V130H245Z" fill="#2C4A86"/>' },
+    { name: '스트릿', text: '자유롭고 눈에 띄게', art: '<rect width="280" height="130" fill="#14274E"/><path d="M20 130L110 0H150L60 130ZM110 130L200 0H216L126 130ZM170 130L260 0H320L230 130Z" fill="#A9C4E8"/>' }
+  ];
+  /* 피부 타입 이름은 Code.gs의 SKINS와 같아야 해요 */
+  var SKINS = [
+    { name: '건성', text: '당기고 건조한 편', art: '<rect width="280" height="130" fill="#F9C6D6"/><path transform="translate(140 66) scale(1.9)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#FFFFFF"/><path transform="translate(64 80) scale(1.1)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><path transform="translate(220 54) scale(1.2)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/>' },
+    { name: '지성', text: '번들거림이 많은 편', art: '<rect width="280" height="130" fill="#FFDF6B"/><circle cx="60" cy="44" r="22" fill="#FFFFFF"/><circle cx="118" cy="92" r="30" fill="#C92F68"/><circle cx="176" cy="40" r="16" fill="#FFFFFF"/><circle cx="226" cy="86" r="26" fill="#FFFFFF"/><circle cx="250" cy="24" r="10" fill="#C92F68"/><circle cx="30" cy="104" r="10" fill="#C92F68"/>' },
+    { name: '복합성', text: '부위마다 다른 편', art: '<rect width="280" height="130" fill="#FFDF6B"/><path d="M0 0H140V130H0Z" fill="#C92F68"/><path d="M140 25A40 40 0 0 0 140 105Z" fill="#FFFFFF"/><path d="M140 25A40 40 0 0 1 140 105Z" fill="#C92F68"/>' },
+    { name: '민감성', text: '자극에 예민한 편', art: '<rect width="280" height="130" fill="#FDE7EE"/><path d="M-10 30C40 8 90 52 140 30S240 8 290 30" fill="none" stroke="#F08CAE" stroke-width="9"/><path d="M-10 65C40 43 90 87 140 65S240 43 290 65" fill="none" stroke="#FFDF6B" stroke-width="9"/><path d="M-10 100C40 78 90 122 140 100S240 78 290 100" fill="none" stroke="#F08CAE" stroke-width="9"/>' }
   ];
   /* 배너: href는 이동할 주소, to는 같은 화면에서 내려갈 위치예요 */
   var HOME_BANNERS = [
-    { bg: '#1F3350', title: '윤님 패션, 문을 열었어요', text: '여러 쇼핑몰의 옷을 한곳에서 고르고, 마음에 들면 바로 구매처로 가세요.', btn: '패션 매장 들어가기', href: '#fashion', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M96 250V66H384V250" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M158 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M240 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M322 66V82" stroke="#FFFFFF" stroke-width="5"/><path transform="translate(102 66) scale(2.35)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path transform="translate(186 62) scale(2.25)" d="M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8C28 13 20 13 18 8Z" fill="#FFFFFF"/><path transform="translate(268 68) scale(2.25)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/>' },
-    { bg: '#5A2E2E', soon: true, title: '다음 매장을 준비하고 있어요', text: '', btn: '준비 중인 매장 보기', to: 'shops', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M56 250V92H168V250Z" fill="#FFFFFF"/><path d="M48 92L62 54H162L176 92Z" fill="#F2D9A8"/><path d="M76 112H148V200H76Z" fill="#5A2E2E"/><g transform="translate(85 129) scale(1.12)" fill="none" stroke="#F2D9A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6H31L38 22H10ZM24 22V40M14 42H34"/></g><path d="M184 250V92H296V250Z" fill="#FFFFFF"/><path d="M176 92L190 54H290L304 92Z" fill="#A9C4E8"/><path d="M204 112H276V200H204Z" fill="#5A2E2E"/><g transform="translate(213 129) scale(1.12)" fill="none" stroke="#A9C4E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30V24C8 7 40 7 40 24V30M8 28H14V40H8ZM34 28H40V40H34Z"/></g><path d="M312 250V92H424V250Z" fill="#FFFFFF"/><path d="M304 92L318 54H418L432 92Z" fill="#C9D3C4"/><path d="M332 112H404V200H332Z" fill="#5A2E2E"/><g transform="translate(341 129) scale(1.12)" fill="none" stroke="#C9D3C4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20H31V42H17ZM20 20V14H28V20M22 14V6H26V14M17 28H31"/></g>' },
-    { bg: '#2F4A3A', title: '지금 많이 찾는 상품', text: '매장마다 인기 있는 상품만 모았어요. 무엇을 살지 고민될 때 먼저 보세요.', btn: '인기 상품 보기', to: 'popular', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M62 142H158V250H62Z" fill="#C9D3C4"/><path d="M91 164V138A19 19 0 0 1 129 138V164" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><path d="M178 104H302V250H178Z" fill="#FFFFFF"/><path d="M215 126V100A25 25 0 0 1 265 100V126" fill="none" stroke="#C9D3C4" stroke-width="6" stroke-linecap="round"/><path d="M322 158H414V250H322Z" fill="#E8D3B4"/><path d="M350 180V154A18 18 0 0 1 386 154V180" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>' }
+    { bg: '#14274E', ink: '#FFFFFF', shop: '패션', title: '윤님 패션, 문을 열었어요', text: '여러 쇼핑몰의 옷을 한곳에서 고르고, 마음에 들면 바로 구매처로 가세요.', btn: '패션 매장 들어가기', href: '#fashion', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M96 250V66H384V250" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M158 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M240 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M322 66V82" stroke="#FFFFFF" stroke-width="5"/><path transform="translate(102 66) scale(2.35)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path transform="translate(186 62) scale(2.25)" d="M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8C28 13 20 13 18 8Z" fill="#FFFFFF"/><path transform="translate(268 68) scale(2.25)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/>' },
+    { bg: '#F9C6D6', ink: '#4A1028', shop: '뷰티', title: '윤님 뷰티도 열었어요', text: '스킨케어부터 향수까지, 내 피부 타입에 맞는 제품을 골라 보세요.', btn: '뷰티 매장 들어가기', href: '#beauty', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#C92F68"/><rect x="92" y="130" width="84" height="120" rx="10" fill="#C92F68"/><rect x="114" y="100" width="40" height="32" rx="0" fill="#FFFFFF"/><rect x="124" y="62" width="20" height="40" rx="6" fill="#C92F68"/><rect x="112" y="168" width="44" height="48" rx="0" fill="#FFDF6B"/><rect x="204" y="178" width="130" height="72" rx="14" fill="#FFFFFF"/><rect x="196" y="152" width="146" height="34" rx="6" fill="#C92F68"/><rect x="228" y="204" width="82" height="22" rx="4" fill="#FFDF6B"/><path transform="translate(386 96) scale(1.9)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#FFFFFF"/><path transform="translate(352 60) scale(1)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><path transform="translate(414 170) scale(1.2)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><rect x="362" y="206" width="56" height="44" rx="8" fill="#C92F68"/><rect x="370" y="192" width="40" height="16" rx="0" fill="#FFFFFF"/>' },
+    { bg: '#2F4A3A', ink: '#FFFFFF', title: '지금 많이 찾는 상품', text: '매장마다 인기 있는 상품만 모았어요. 무엇을 살지 고민될 때 먼저 보세요.', btn: '인기 상품 보기', to: 'popular', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M62 142H158V250H62Z" fill="#C9D3C4"/><path d="M91 164V138A19 19 0 0 1 129 138V164" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><path d="M178 104H302V250H178Z" fill="#FFFFFF"/><path d="M215 126V100A25 25 0 0 1 265 100V126" fill="none" stroke="#C9D3C4" stroke-width="6" stroke-linecap="round"/><path d="M322 158H414V250H322Z" fill="#E8D3B4"/><path d="M350 180V154A18 18 0 0 1 386 154V180" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>' }
   ];
   var FASHION_BANNERS = [
-    { bg: '#1F3350', title: '겨울 코트 모음', text: '싱글부터 트렌치까지, 오래 입을 코트를 브랜드별로 비교해 보세요.', btn: '아우터 보러 가기', href: '#outer', art: '<circle cx="70" cy="70" r="6" fill="#FFFFFF"/><circle cx="112" cy="132" r="5" fill="#FFFFFF"/><circle cx="84" cy="196" r="7" fill="#FFFFFF"/><circle cx="138" cy="60" r="4" fill="#FFFFFF"/><circle cx="352" cy="62" r="5" fill="#FFFFFF"/><circle cx="394" cy="112" r="7" fill="#FFFFFF"/><circle cx="366" cy="176" r="5" fill="#FFFFFF"/><circle cx="418" cy="210" r="6" fill="#FFFFFF"/><circle cx="420" cy="56" r="4" fill="#FFFFFF"/><path transform="translate(142 36) scale(4.3)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path d="M245 100V222" stroke="#1F3350" stroke-width="4"/><circle cx="258" cy="140" r="5" fill="#1F3350"/><circle cx="258" cy="170" r="5" fill="#1F3350"/>' },
-    { bg: '#5A2E2E', title: '포근한 니트의 계절', text: '가볍게 걸치는 가디건과 매일 입기 좋은 니트를 모았어요.', btn: '상의 보러 가기', href: '#tops', art: '<path transform="translate(132 24) scale(4.7)" d="M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8C28 13 20 13 18 8Z" fill="#F2D9A8"/><path d="M200 130L216 112L232 130L248 112L264 130L280 112M200 156L216 138L232 156L248 138L264 156L280 138" fill="none" stroke="#5A2E2E" stroke-width="7" stroke-linejoin="round"/><path d="M198 204H292" stroke="#5A2E2E" stroke-width="5"/>' },
-    { bg: '#2F4A3A', title: '매일 입는 바지', text: '데님, 치노, 슬랙스. 내 스타일에 맞는 바지를 찾아보세요.', btn: '하의 보러 가기', href: '#bottoms', art: '<path transform="translate(64 34) scale(4.9)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/><path transform="translate(214 34) scale(4.9)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#FFFFFF"/><path d="M133 88H231M283 88H381" stroke="#2F4A3A" stroke-width="5"/>' }
+    { bg: '#14274E', ink: '#FFFFFF', title: '겨울 코트 모음', text: '싱글부터 트렌치까지, 오래 입을 코트를 브랜드별로 비교해 보세요.', btn: '아우터 보러 가기', href: '#outer', art: '<circle cx="70" cy="70" r="6" fill="#FFFFFF"/><circle cx="112" cy="132" r="5" fill="#FFFFFF"/><circle cx="84" cy="196" r="7" fill="#FFFFFF"/><circle cx="138" cy="60" r="4" fill="#FFFFFF"/><circle cx="352" cy="62" r="5" fill="#FFFFFF"/><circle cx="394" cy="112" r="7" fill="#FFFFFF"/><circle cx="366" cy="176" r="5" fill="#FFFFFF"/><circle cx="418" cy="210" r="6" fill="#FFFFFF"/><circle cx="420" cy="56" r="4" fill="#FFFFFF"/><path transform="translate(142 36) scale(4.3)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path d="M245 100V222" stroke="#14274E" stroke-width="4"/><circle cx="258" cy="140" r="5" fill="#14274E"/><circle cx="258" cy="170" r="5" fill="#14274E"/>' },
+    { bg: '#CFDDF3', ink: '#14274E', title: '포근한 니트의 계절', text: '가볍게 걸치는 가디건과 매일 입기 좋은 니트를 모았어요.', btn: '상의 보러 가기', href: '#tops', art: '<path transform="translate(132 24) scale(4.7)" d="M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8C28 13 20 13 18 8Z" fill="#14274E"/><path d="M200 130L216 112L232 130L248 112L264 130L280 112M200 156L216 138L232 156L248 138L264 156L280 138" fill="none" stroke="#A9C4E8" stroke-width="7" stroke-linejoin="round"/><path d="M198 204H292" stroke="#A9C4E8" stroke-width="5"/>' },
+    { bg: '#2C4A86', ink: '#FFFFFF', title: '매일 입는 바지', text: '데님, 치노, 슬랙스. 내 스타일에 맞는 바지를 찾아보세요.', btn: '하의 보러 가기', href: '#bottoms', art: '<path transform="translate(64 34) scale(4.9)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/><path transform="translate(214 34) scale(4.9)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#FFFFFF"/><path d="M133 88H231M283 88H381" stroke="#2C4A86" stroke-width="5"/>' }
   ];
-  var QUICK = ['코트', '패딩', '니트', '후드', '데님', '슬랙스', '가방', '모자'];
+  var BEAUTY_BANNERS = [
+    { bg: '#F9C6D6', ink: '#4A1028', title: '건조한 계절, 보습부터', text: '토너, 세럼, 크림. 겨울에 자주 찾는 보습 제품을 한곳에서 비교해 보세요.', btn: '스킨케어 보러 가기', href: '#skincare', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#C92F68"/><rect x="92" y="130" width="84" height="120" rx="10" fill="#C92F68"/><rect x="114" y="100" width="40" height="32" rx="0" fill="#FFFFFF"/><rect x="124" y="62" width="20" height="40" rx="6" fill="#C92F68"/><rect x="112" y="168" width="44" height="48" rx="0" fill="#FFDF6B"/><rect x="204" y="178" width="130" height="72" rx="14" fill="#FFFFFF"/><rect x="196" y="152" width="146" height="34" rx="6" fill="#C92F68"/><rect x="228" y="204" width="82" height="22" rx="4" fill="#FFDF6B"/><path transform="translate(386 96) scale(1.9)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#FFFFFF"/><path transform="translate(352 60) scale(1)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><path transform="translate(414 170) scale(1.2)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><rect x="362" y="206" width="56" height="44" rx="8" fill="#C92F68"/><rect x="370" y="192" width="40" height="16" rx="0" fill="#FFFFFF"/>' },
+    { bg: '#FFDF6B', ink: '#4A1028', title: '오늘은 립 하나로', text: '매트 립스틱부터 촉촉한 틴트까지, 마음에 드는 색을 골라 보세요.', btn: '메이크업 보러 가기', href: '#makeup', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#FFFFFF"/><rect x="96" y="150" width="66" height="100" rx="0" fill="#FFFFFF"/><rect x="104" y="112" width="50" height="40" rx="0" fill="#4A1028"/><path d="M108 114V62L150 40V114Z" fill="#C92F68"/><rect x="190" y="176" width="66" height="74" rx="0" fill="#FFFFFF"/><rect x="198" y="140" width="50" height="38" rx="0" fill="#4A1028"/><path d="M202 142V96L244 76V142Z" fill="#F08CAE"/><path d="M296 86C326 64 372 100 412 78" fill="none" stroke="#C92F68" stroke-width="24" stroke-linecap="round"/><path d="M296 138C326 116 372 152 412 130" fill="none" stroke="#F08CAE" stroke-width="24" stroke-linecap="round"/><path d="M296 190C326 168 372 204 412 182" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round"/>' },
+    { bg: '#C92F68', ink: '#FFFFFF', title: '나와 어울리는 향', text: '우디, 플로럴, 시트러스. 향수와 미스트를 모았어요.', btn: '향수 보러 가기', href: '#fragrance', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#FFFFFF"/><rect x="150" y="122" width="168" height="128" rx="16" fill="#FFFFFF"/><rect x="206" y="94" width="56" height="30" rx="0" fill="#FFDF6B"/><rect x="192" y="52" width="84" height="44" rx="8" fill="#FFFFFF"/><path d="M166 178H302V222A12 12 0 0 1 290 234H178A12 12 0 0 1 166 222Z" fill="#FFDF6B"/><path d="M72 250C52 206 60 168 96 138C112 178 108 218 72 250Z" fill="#F9C6D6"/><path d="M112 250C104 222 112 198 134 184C142 210 136 234 112 250Z" fill="#F9C6D6"/><circle cx="312" cy="64" r="5" fill="#FFFFFF"/><circle cx="336" cy="50" r="4" fill="#FFFFFF"/><circle cx="338" cy="78" r="4" fill="#FFFFFF"/><circle cx="364" cy="62" r="6" fill="#FFFFFF"/><circle cx="370" cy="94" r="4" fill="#FFFFFF"/><circle cx="396" cy="48" r="4" fill="#FFFFFF"/><circle cx="400" cy="80" r="6" fill="#FFFFFF"/>' }
+  ];
+  /* 문을 연 매장의 첫 화면 구성. 이름(열쇠)은 STORES의 key와 같아요.
+     all: 전체 목록, fresh: 최신순 목록, nav: 위쪽 줄 메뉴, picks: 무드나 피부 타입처럼 골라 보는 칸 */
+  var SHOPS = {
+    fashion: { name: '패션', menu: MENU, all: 'all', fresh: 'browse', nav: ['men', 'women', 'outer', 'tops', 'bottoms', 'inner', 'acc'], navLabel: '패션 카테고리',
+      banners: FASHION_BANNERS, quick: ['코트', '패딩', '니트', '후드', '데님', '슬랙스', '가방', '모자'], tabs: ['전체', '남성', '여성'].concat(CATS), find: '옷, 브랜드 검색',
+      picks: MOODS, pickTitle: '무드별 모아보기', pickText: '좋아하는 분위기를 고르면 어울리는 옷만 모아 보여줘요', pickLabel: '무드 고르기', has: function (p, v) { return p.mood === v; },
+      how: ['마음에 드는 옷 고르기', '종류와 브랜드로 골라서 여러 쇼핑몰의 옷을 한눈에 볼 수 있어요.'] },
+    beauty: { name: '뷰티', menu: BEAUTY_MENU, all: 'beauty-all', fresh: 'beauty-new', nav: ['skincare', 'makeup', 'bodycare', 'fragrance'], navLabel: '뷰티 카테고리',
+      banners: BEAUTY_BANNERS, quick: ['토너', '세럼', '크림', '선크림', '립', '쿠션', '향수', '핸드크림'], tabs: ['전체', '스킨케어', '메이크업', '바디케어', '향수'], find: '화장품, 브랜드 검색',
+      picks: SKINS, pickTitle: '피부 타입별 모아보기', pickText: '내 피부 타입을 고르면 맞춰 나온 제품만 모아 보여줘요', pickLabel: '피부 타입 고르기', has: function (p, v) { return skinsOf(p).indexOf(v) > -1; },
+      how: ['마음에 드는 제품 고르기', '종류와 피부 타입으로 골라서 여러 쇼핑몰의 화장품을 한눈에 볼 수 있어요.'] }
+  };
 
   /* 상품 목록 공개 주소 (Apps Script 웹 앱, 액세스 권한: 모든 사용자) */
   var API = 'https://script.google.com/macros/s/AKfycbz1p8tw0yGObFwlGUkkN2fDAyJ3LKtoE_D3hgMQDGQNnOdx-XIj1hL967Rr-morTxc/exec?api=products';
   var CACHE = 'yunnim-products';
 
   var S = { products: [] };
+  var lang = recall('yunnim-lang');
+  if (['en', 'zh', 'ja'].indexOf(lang) < 0) lang = 'ko';
 
   var app = document.getElementById('app');
-  var ctx = { status: 'loading', routeKey: '', f: { gender: '전체', cat: '전체', sub: '전체', brand: '전체', sort: '인기순' }, hero: 0, ban: 0, ad: 0, q: '', tab: '전체', mood: MOODS[0].name, menu: { open: false, cat: '전체', gender: '전체' } };
+  var ctx = { status: 'loading', routeKey: '', f: { gender: '전체', cat: '전체', sub: '전체', brand: '전체', skin: '전체', sort: '인기순' }, hero: 0, ban: 0, ad: 0, q: '', tab: '전체', pick: { fashion: MOODS[0].name, beauty: SKINS[0].name }, menu: { open: false, cat: '전체', gender: '전체' } };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -349,6 +468,15 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
   /* 매장 칸이 생기기 전에 등록한 상품은 패션이에요 */
   function storeOf(p) { return p.store || FASHION; }
   function inStore(name) { return S.products.filter(function (p) { return storeOf(p) === name; }); }
+  /* 피부 타입은 시트에 '건성, 민감성'처럼 쉼표로 여러 개 적을 수 있어요 */
+  function skinsOf(p) { return String(p.skin || '').split(',').map(function (v) { return v.trim(); }).filter(Boolean); }
+  /* 지금 주소가 어느 매장 안인지. 매장 밖(홈, 로그인, 약관)이면 '' */
+  function shopAt(route) {
+    if (SHOPS[route]) return route;
+    if (ROUTES[route]) return ROUTES[route].s || 'fashion';
+    for (var k in SHOPS) if (SHOPS[k].fresh === route) return k;
+    return '';
+  }
   function openStores() { return STORES.filter(function (t) { return t.open; }); }
   /* 문을 연 매장의 상품만 손님에게 보여요 */
   function visible() { return S.products.filter(function (p) { return STORES.some(function (t) { return t.open && t.name === storeOf(p); }); }); }
@@ -356,37 +484,37 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     return list.slice().sort(function (a, b) { return (b.pop ? 1 : 0) - (a.pop ? 1 : 0) || (b.t || 0) - (a.t || 0); });
   }
   function newest(list) { return list.slice().sort(function (a, b) { return (b.t || 0) - (a.t || 0); }); }
-  function forRoute(key) {
-    var R = ROUTES[key] || {};
-    return inStore(FASHION).filter(function (p) {
-      if (R.g && !(gOf(p) === R.g || gOf(p) === '공용')) return false;
-      if (R.c && p.cat !== R.c) return false;
-      return true;
-    });
-  }
-
   function thumb(p, ratio, extra) {
     var img = safeImg(p.img);
     if (img) return '<div class="th ' + (extra || '') + '" style="aspect-ratio:' + ratio + '" aria-hidden="true"><img src="' + img + '" alt=""></div>';
-    return '<div class="th ' + (extra || '') + '" style="aspect-ratio:' + ratio + ';background:' + TINTS[hash(p.brand) % 4] + '" aria-hidden="true"><span>' + esc(p.brand) + '</span></div>';
+    return '<div class="th ' + (extra || '') + '" style="aspect-ratio:' + ratio + ';background:' + tint(p) + '" aria-hidden="true"><span translate="no">' + esc(p.brand) + '</span></div>';
   }
   function card(p, showGender, showStore) {
-    var meta = showStore ? '윤님 ' + esc(storeOf(p)) + ' · ' + esc(p.cat) : (showGender ? esc(gOf(p)) + ' · ' : '') + esc(p.cat) + ' · ' + esc(p.brand);
+    var meta = showStore ? '윤님 ' + esc(storeOf(p)) + ' · ' + esc(p.cat) : (showGender && storeOf(p) === FASHION ? esc(gOf(p)) + ' · ' : '') + esc(p.cat) + (showGender && skinsOf(p).length === 1 ? ' · ' + esc(skinsOf(p)[0]) : '') + ' · ' + esc(p.brand);
     var heart = memberOn ? '<button type="button" class="heart" data-act="like" data-id="' + esc(p.id) + '" aria-pressed="' + (M.likes.indexOf(String(p.id)) > -1) + '" aria-label="' + esc(p.name) + ' 찜하기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8C2 5 4 3 7 3C9 3 11 4 12 6C13 4 15 3 17 3C20 3 22 5 22 8C22 12 19 15 12 21Z"/></svg></button>' : '';
     return '<div class="cwrap"><a class="card" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
       esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
       thumb(p, '4 / 5') +
-      '<div class="stack-tight"><span class="meta">' + meta + '</span><span class="pname">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>' + heart + '</div>';
+      '<div class="stack-tight"><span class="meta">' + meta + '</span><span class="pname" translate="no">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>' + heart + '</div>';
   }
 
   function icon(d, size, w) { return '<svg aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>'; }
+  var LANGS = [['ko', '한국어', 'KO'], ['en', 'English', 'EN'], ['zh', '中文', '中'], ['ja', '日本語', '日']];
+  function langBox() {
+    return '<label class="lang"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3ZM3 12H21M12 3C7 8 7 16 12 21C17 16 17 8 12 3"/></svg><b aria-hidden="true">' + LANGS.filter(function (l) { return l[0] === lang; })[0][2] + '</b><select id="lang" aria-label="언어 선택">' +
+      LANGS.map(function (l) { return '<option value="' + l[0] + '" lang="' + l[0] + '" translate="no"' + (l[0] === lang ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select></label>';
+  }
   function header(route) {
-    var shop = route === 'home' || route === 'fashion';
-    return '<header class="top"><div class="wrap"><div class="brandbox"><a class="logo hd" href="#home" aria-label="윤님 홈"><span>YUN</span><span>NIM</span></a>' +
-      (route === 'fashion' ? '<a class="shopname hd" href="#fashion" aria-label="윤님 패션 매장 첫 화면">패션</a>' : '') + '</div>' +
-      (shop ? '<form class="search" id="search" role="search"><input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="상품 검색" placeholder="' + (route === 'home' ? '상품, 브랜드 검색' : '옷, 브랜드 검색') + '" value="' + esc(ctx.q) + '"><button type="submit" aria-label="검색"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 2.5A6 6 0 1 0 8.5 14.5A6 6 0 1 0 8.5 2.5ZM13 13L18 18"/></svg></button></form>' : '') +
-      '<nav class="main" aria-label="주요 메뉴">' + (route === 'fashion' ? '' : '<a href="#fashion">윤님 패션</a>') + (shop ? '' : '<a href="#browse">전체 둘러보기</a><a href="#all">전체 상품</a>') + (memberOn ? (M.user ? '<a href="#my">마이페이지</a>' : '<a href="#login">로그인</a>') : '') + '<button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg>메뉴</button></nav></div></header>' +
-      (route === 'fashion' ? '<nav class="subnav" aria-label="패션 카테고리"><div class="wrap"><a href="#browse">신상품</a><a href="#all">전체</a>' + ['men', 'women', 'outer', 'tops', 'bottoms', 'inner', 'acc'].map(function (k) { return '<a href="#' + k + '">' + ROUTES[k].t + '</a>'; }).join('') + '</div></nav>' : '');
+    var k = shopAt(route), X = SHOPS[k], first = route === 'home' || route === k;
+    var logo = X ? '<a class="logo hd" href="#' + k + '" aria-label="윤님 ' + X.name + ' 매장 첫 화면">' : '<a class="logo hd" href="#home" aria-label="윤님 홈">';
+    var links = X ? '<a class="homebtn" href="#home" aria-label="윤님 홈으로 가기" title="윤님 홈으로 가기"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11L12 3L21 11M5.5 9V20H18.5V9M10 20V14H14V20"/></svg><span>홈</span></a>' +
+        (first ? '' : '<a class="wide" href="#' + k + '">' + X.name + '</a><a class="wide" href="#' + X.fresh + '">전체 둘러보기</a><a class="wide" href="#' + X.all + '">전체 상품</a>')
+      : openStores().map(function (t) { return '<a href="#' + t.key + '">' + t.name + '</a>'; }).join('');
+    return '<div class="topbar"><header class="top"><div class="wrap"><div class="brandbox">' + logo + '<span>YUN</span><span>NIM</span></a>' +
+      (X && first ? '<a class="shopname hd" href="#' + k + '" aria-label="윤님 ' + X.name + ' 매장 첫 화면">' + X.name + '</a>' : '') + '</div>' +
+      (first ? '<form class="search" id="search" role="search"><input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="상품 검색" placeholder="' + (X ? X.find : '상품, 브랜드 검색') + '" value="' + esc(ctx.q) + '"><button type="submit" aria-label="검색"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 2.5A6 6 0 1 0 8.5 14.5A6 6 0 1 0 8.5 2.5ZM13 13L18 18"/></svg></button></form>' : '') +
+      '<nav class="main" aria-label="주요 메뉴">' + links + (memberOn ? (M.user ? '<a href="#my">마이페이지</a>' : '<a href="#login">로그인</a>') : '') + langBox() + '<button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg><span>메뉴</span></button></nav></div></header>' +
+      (X && first ? '<nav class="subnav" aria-label="' + X.navLabel + '"><div class="wrap"><a href="#' + X.fresh + '">신상품</a><a href="#' + X.all + '">전체</a>' + X.nav.map(function (r) { return '<a href="#' + r + '">' + ROUTES[r].t + '</a>'; }).join('') + '</div></nav>' : '') + '</div>';
   }
 
   /* ---- 광고 줄: 수수료 안내와 홍보 상품이 5초마다 번갈아 나와요 ----
@@ -394,12 +522,14 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
      홍보 상품은 운영자 모드에서 '홍보 줄에 표시'를 체크한 상품이에요. */
   var AD = '윤님의 상품 링크로 구매하면 윤님이 쇼핑몰에서 수수료를 받아요.';
   var AD_MS = 5000;
-  function adItems() { return newest((routeNow() === 'home' ? visible() : inStore(FASHION)).filter(function (p) { return p.ad; })); }
+  /* 매장 안이면 그 매장 상품, 밖이면 문을 연 모든 매장의 상품 */
+  function hereList() { var X = SHOPS[shopAt(routeNow())]; return X ? inStore(X.name) : visible(); }
+  function adItems() { return newest(hereList().filter(function (p) { return p.ad; })); }
   function adSlot() {
     var list = adItems();
     if (!list.length || ctx.ad % 2 === 0) return '<p>' + AD + '</p>';
     var p = list[(ctx.ad - 1) / 2 % list.length], img = safeImg(p.img);
-    return '<a class="adlink" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' + (img ? '<img src="' + img + '" alt="">' : '') + '<span>' + esc(p.brand + ' ' + p.name) + '</span>' + (p.price > 0 ? '<b>' + esc(priceText(p)) + '</b>' : '') + '<i aria-hidden="true">→</i></a>';
+    return '<a class="adlink" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' + (img ? '<img src="' + img + '" alt="">' : '') + '<span translate="no">' + esc(p.brand + ' ' + p.name) + '</span>' + (p.price > 0 ? '<b>' + esc(priceText(p)) + '</b>' : '') + '<i aria-hidden="true">→</i></a>';
   }
   function adBar(route) {
     if (route === 'login' || DOCS[route]) return '';
@@ -416,9 +546,9 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
   }, AD_MS);
   function footer(route) {
     return '<footer class="bottom"><div class="wrap"><div class="fl"><span class="flogo hd" aria-label="윤님"><span>YUN</span><span>NIM</span></span>' +
-      '<address class="biz"><b>윤님</b><span>대표이사 윤혜원 (YUN HYE WON)</span><span>04777 서울특별시 성동구 성수동2가 331-41, 1층 103호</span><span>103, 1st Floor, 331-41 Seongsu-dong 2-ga, Seongdong-gu, Seoul</span>' +
+      '<address class="biz"><b>윤님</b><span>대표이사 윤혜원 (YUN HYE WON)</span><span translate="no">04777 서울특별시 성동구 성수동2가 331-41, 1층 103호</span><span>103, 1st Floor, 331-41 Seongsu-dong 2-ga, Seongdong-gu, Seoul</span>' +
       '<span>전화 <a class="flink" href="tel:010-3262-2651">010-3262-2651</a></span><span>이메일 <a class="flink" href="mailto:hyewonyun5@gmail.com">hyewonyun5@gmail.com</a></span></address></div>' +
-      '<nav aria-label="하단 메뉴">' + (route === 'home' ? '<a class="flink" href="#fashion">윤님 패션</a>' : '<a class="flink" href="#browse">전체 둘러보기</a><a class="flink" href="#all">전체 상품</a>') + '<a class="flink" href="' + (memberOn ? '#terms' : '#home') + '">이용약관</a><a class="flink" href="' + (memberOn ? '#privacy' : '#home') + '">개인정보처리방침</a></nav></div></footer>';
+      '<nav aria-label="하단 메뉴">' + (shopAt(route) ? '<a class="flink" href="#home">윤님 홈</a><a class="flink" href="#' + SHOPS[shopAt(route)].all + '">전체 상품</a>' : openStores().map(function (t) { return '<a class="flink" href="#' + t.key + '">윤님 ' + t.name + '</a>'; }).join('')) + '<a class="flink" href="' + (memberOn ? '#terms' : '#home') + '">이용약관</a><a class="flink" href="' + (memberOn ? '#privacy' : '#home') + '">개인정보처리방침</a></nav></div></footer>';
   }
 
   function emptyText(none) {
@@ -431,11 +561,16 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
   var HERO_MS = 4000;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var playing = !calm.matches, heroTimer = 0;
-  function spotList() { return popFirst(visible()).slice(0, 6); }
+  /* 문을 연 매장의 상품이 번갈아 나오게 골라요 */
+  function spotList() {
+    var rows = openStores().map(function (t) { return popFirst(inStore(t.name)); }), out = [];
+    for (var i = 0; i < 6; i++) rows.forEach(function (r) { if (r[i]) out.push(r[i]); });
+    return out.slice(0, 6);
+  }
   function spotCard(p, slide) {
     return '<a class="card hcard' + (slide ? ' in' : '') + '" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
       thumb(p, '1 / 1') +
-      '<div class="stack-tight"><span class="meta">추천 · 윤님 ' + esc(storeOf(p)) + '</span><span class="pname big">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>';
+      '<div class="stack-tight"><span class="meta">추천 · 윤님 ' + esc(storeOf(p)) + '</span><span class="pname big" translate="no">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>';
   }
   function playInner() { return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="' + (playing ? 'M4 3H7.5V15H4ZM10.5 3H14V15H10.5Z' : 'M5 3L15 9L5 15Z') + '"/></svg>'; }
   function playLabel() { return playing ? '자동 넘김 멈추기' : '자동 넘김 시작'; }
@@ -470,11 +605,9 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
   /* ---- 큰 배너: 6초마다 넘어가요 ---- */
   var BAN_MS = 6000, banTimer = 0;
   function banners() {
-    if (routeNow() === 'fashion') return FASHION_BANNERS;
-    var soon = STORES.filter(function (t) { return !t.open; }).map(function (t) { return t.name; });
-    return HOME_BANNERS.filter(function (b) { return !b.soon || soon.length; }).map(function (b) {
-      return b.soon ? Object.assign({}, b, { text: soon.join(', ') + ' 매장이 차례로 문을 열 거예요.' }) : b;
-    });
+    var X = SHOPS[shopAt(routeNow())];
+    if (X) return X.banners;
+    return HOME_BANNERS.filter(function (b) { return !b.shop || openStores().some(function (t) { return t.name === b.shop; }); });
   }
   function slide(b, moved) {
     return '<div class="slide' + (moved ? ' in' : '') + '"><div class="txt"><h2 class="hd">' + b.title + '</h2><p>' + b.text + '</p>' +
@@ -485,7 +618,7 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     var list = banners();
     if (ctx.ban >= list.length) ctx.ban = 0;
     function arrow(d, label, path) { return '<button type="button" data-act="ban" data-d="' + d + '" aria-label="' + label + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg></button>'; }
-    return '<section class="banner" id="banner" aria-label="기획전" style="background:' + list[ctx.ban].bg + '"><div class="wrap"><div id="slide">' + slide(list[ctx.ban]) + '</div>' +
+    return '<section class="banner" id="banner" aria-label="기획전" style="--bg2:' + list[ctx.ban].bg + ';--ink:' + list[ctx.ban].ink + '"><div class="wrap"><div id="slide">' + slide(list[ctx.ban]) + '</div>' +
       '<div class="bctl"><b id="bcount">' + (ctx.ban + 1) + ' / ' + list.length + '</b>' + arrow(-1, '이전 기획전', 'M11 3L5 9L11 15') +
       '<button type="button" data-act="play" aria-label="' + playLabel() + '">' + playInner() + '</button>' + arrow(1, '다음 기획전', 'M7 3L13 9L7 15') + '</div></div></section>';
   }
@@ -493,7 +626,8 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     var box = document.getElementById('banner'), list = banners();
     if (!box) return;
     ctx.ban = (ctx.ban + d + list.length) % list.length;
-    box.style.background = list[ctx.ban].bg;
+    box.style.setProperty('--bg2', list[ctx.ban].bg);
+    box.style.setProperty('--ink', list[ctx.ban].ink);
     document.getElementById('slide').innerHTML = slide(list[ctx.ban], true);
     document.getElementById('bcount').textContent = (ctx.ban + 1) + ' / ' + list.length;
   }
@@ -506,13 +640,13 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     }, BAN_MS);
   }
 
-  /* ---- 검색: 홈은 문을 연 모든 매장, 패션은 패션 상품만 찾아요. 검색창은 그대로 두고 결과 칸만 바꿔요 (한글 입력이 끊기지 않게) ---- */
+  /* ---- 검색: 홈은 문을 연 모든 매장, 매장 안에서는 그 매장 상품만 찾아요. 검색창은 그대로 두고 결과 칸만 바꿔요 (한글 입력이 끊기지 않게) ---- */
   function foundHtml() {
     var key = ctx.q.trim().toLowerCase();
     if (!key) return '';
-    var home = routeNow() !== 'fashion';
-    var hits = popFirst(home ? visible() : inStore(FASHION)).filter(function (p) {
-      return key.split(/\s+/).every(function (w) { return [p.name, p.brand, p.cat, p.sub, p.mood, storeOf(p)].join(' ').toLowerCase().indexOf(w) > -1; });
+    var home = !shopAt(routeNow());
+    var hits = popFirst(hereList()).filter(function (p) {
+      return key.split(/\s+/).every(function (w) { return [p.name, p.brand, p.cat, p.sub, p.mood, p.skin, storeOf(p)].concat([p.cat, p.sub, p.mood, storeOf(p)].concat(skinsOf(p)).map(function (v) { return v ? tr(v) : ''; })).join(' ').toLowerCase().indexOf(w) > -1; });
     });
     var none = S.products.length ? '에 맞는 상품이 없어요. 다른 말로 찾아보세요.' : '';
     return '<section class="wrap found" aria-label="검색 결과"><p>' + (hits.length ? "'" + esc(ctx.q.trim()) + "' 검색 결과 " + hits.length + '개' : none ? "'" + esc(ctx.q.trim()) + "'" + none : emptyText('아직 등록된 상품이 없어요.')) + '</p>' +
@@ -528,8 +662,10 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     var big = open.map(function (t) {
       return '<a class="door" href="#' + t.key + '" style="background:' + t.bg + ';color:' + t.fg + '"><span class="dt">' + (open.length === 1 ? '<b>지금 열려 있어요</b>' : '') + '<span class="dn hd">윤님 ' + t.name + '</span><span>' + t.text + '</span><span class="dg">들어가기 →</span></span><svg aria-hidden="true" viewBox="90 56 300 206">' + t.art + '</svg></a>';
     }).join('');
-    var small = soon.length ? '<div class="dsoon">' + soon.map(function (t) { return '<div class="soon">' + icon(t.icon, 48, 2) + '<b>' + t.name + '</b><span>' + t.text + '</span><i>준비 중</i></div>'; }).join('') + '</div>' : '';
-    return '<section class="wrap doors" id="shops" aria-label="매장"><h2 class="hd">매장 둘러보기</h2>' + (open.length === 1 ? '<div class="drow">' + big + small + '</div>' : '<div class="dopen">' + big + '</div>' + small) + '</section>';
+    /* 한 곳만 열었으면 작은 칸을 옆에, 두 곳부터는 큰 칸 아래에 납작하게 놓아요 */
+    var one = open.length === 1;
+    var small = soon.map(function (t) { return '<div class="soon' + (one ? '' : ' flat') + '">' + icon(t.icon, one ? 48 : 44, 2) + '<span><b>' + t.name + '</b><span>' + t.text + '</span></span><i>준비 중</i></div>'; }).join('');
+    return '<section class="wrap doors" id="shops" aria-label="매장"><h2 class="hd">매장 둘러보기</h2>' + (one ? '<div class="drow">' + big + (small ? '<div class="dsoon">' + small + '</div>' : '') + '</div>' : '<div class="dopen">' + big + small + '</div>') + '</section>';
   }
   function howHtml(title, text) {
     return '<section class="how"><div class="wrap"><h2 class="hd">이용 방법</h2><div class="cols">' +
@@ -550,7 +686,7 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
         spot.map(function (p, i) {
           var img = safeImg(p.img);
           var inner = img ? '<img src="' + img + '" alt="">' : esc(String(p.brand).charAt(0));
-          return '<button type="button" class="tb" data-act="hero" data-i="' + i + '" aria-pressed="' + (i === ctx.hero ? 'true' : 'false') + '" aria-label="' + esc(p.name) + ' 보기"' + (img ? '' : ' style="background:' + TINTS[hash(p.brand) % 4] + '"') + '>' + inner + '</button>';
+          return '<button type="button" class="tb" data-raw data-act="hero" data-i="' + i + '" aria-pressed="' + (i === ctx.hero ? 'true' : 'false') + '" aria-label="' + esc(p.name) + ' 보기"' + (img ? '' : ' style="background:' + tint(p) + '"') + '>' + inner + '</button>';
         }).join('') + playBtn() + '</div></div>';
     } else {
       heroCard = '<div class="spot"><div class="card hcard"><div class="th" style="aspect-ratio:1 / 1" aria-hidden="true"></div><span class="stack-tight">' + (ctx.status === 'loading' ? '불러오는 중' : '상품 준비 중') + '</span></div></div>';
@@ -574,72 +710,71 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     return html + '</div>' + howHtml('마음에 드는 상품 고르기', '매장별로 나눠서 여러 쇼핑몰의 상품을 한눈에 볼 수 있어요.');
   }
 
-  /* ---- 윤님 패션: 매장 첫 화면 ---- */
-  var TABS = ['전체', '남성', '여성'].concat(CATS);
+  /* ---- 매장 첫 화면 (패션, 뷰티) ---- */
   function row6(list, none) { return list.length ? list.slice(0, 6).map(function (p) { return card(p, false); }).join('') : '<p class="mynone">' + none + '</p>'; }
-  function tabRow() {
+  function tabRow(X) {
     var t = ctx.tab;
-    return row6(popFirst(inStore(FASHION).filter(function (p) { return t === '전체' || p.cat === t || gOf(p) === t || (gOf(p) === '공용' && GENDERS.indexOf(t) > 0); })), '아직 ' + t + ' 상품이 없어요.');
+    return row6(popFirst(inStore(X.name).filter(function (p) { return t === '전체' || p.cat === t || (X.name === FASHION && (gOf(p) === t || (gOf(p) === '공용' && GENDERS.indexOf(t) > 0))); })), '아직 ' + t + ' 상품이 없어요.');
   }
-  function moodRow() { return row6(popFirst(inStore(FASHION).filter(function (p) { return p.mood === ctx.mood; })), '아직 ' + ctx.mood + ' 무드 상품이 없어요.'); }
-  function viewFashion() {
-    var all = inStore(FASHION);
-    var html = '<h1 class="sr">윤님 패션</h1>' + bannerHtml() + '<nav class="wrap quick" aria-label="많이 찾는 종류">' + QUICK.map(function (n) {
-      var c = MENU.filter(function (m) { return m.subs.some(function (b) { return b.name === n; }); })[0];
+  function pickRow(X, k) { return row6(popFirst(inStore(X.name).filter(function (p) { return X.has(p, ctx.pick[k]); })), '아직 ' + ctx.pick[k] + ' 상품이 없어요.'); }
+  function viewShop(k) {
+    var X = SHOPS[k], all = inStore(X.name);
+    var html = '<h1 class="sr">윤님 ' + X.name + '</h1>' + bannerHtml() + '<nav class="wrap quick" aria-label="많이 찾는 종류">' + X.quick.map(function (n) {
+      var c = X.menu.filter(function (m) { return m.subs.some(function (b) { return b.name === n; }); })[0];
       var b = c.subs.filter(function (x) { return x.name === n; })[0];
       return '<a href="#' + c.key + '?sub=' + encodeURIComponent(n) + '"><span>' + icon(b.d, 44, 1.75) + '</span>' + n + '</a>';
     }).join('') + '</nav>';
     if (!all.length) html += '<section class="wrap sec"><p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p></section>';
     else {
-      html += '<section class="wrap sec" aria-label="새로 올라온 상품"><div class="sec-head"><h2 class="hd">새로 올라온 상품</h2><a class="more" href="#browse">더보기 →</a></div><div class="line">' + row6(newest(all), '') + '</div></section>' +
-        '<section class="wrap sec cat" aria-label="인기 상품"><div class="sec-head"><h2 class="hd">인기 상품</h2><a class="more" href="#all">더보기 →</a></div><div class="frow" role="group" aria-label="인기 상품 종류">' +
-        TABS.map(function (t) { return chip(t, t === ctx.tab, 'data-act="tab" data-v="' + t + '"'); }).join('') + '</div><div class="line" id="tabrow">' + tabRow() + '</div></section>';
-      /* 무드를 고른 상품이 하나라도 있을 때만 보여요 */
-      if (all.some(function (p) { return p.mood; })) html += '<section class="wrap sec cat" aria-label="무드별 모아보기"><div class="sec-head"><div class="stack-tight"><h2 class="hd">무드별 모아보기</h2><span class="mysub">좋아하는 분위기를 고르면 어울리는 옷만 모아 보여줘요</span></div></div><div class="moods" role="group" aria-label="무드 고르기">' +
-        MOODS.map(function (m) { return '<button type="button" class="moodbtn" data-act="mood" data-v="' + m.name + '" aria-pressed="' + (m.name === ctx.mood) + '"><svg aria-hidden="true" viewBox="0 0 280 130" preserveAspectRatio="xMidYMid slice">' + m.art + '</svg><span><b>' + m.name + '</b>' + m.text + '</span></button>'; }).join('') +
-        '</div><div class="line" id="moodrow">' + moodRow() + '</div></section>';
+      html += '<section class="wrap sec" aria-label="새로 올라온 상품"><div class="sec-head"><h2 class="hd">새로 올라온 상품</h2><a class="more" href="#' + X.fresh + '">더보기 →</a></div><div class="line">' + row6(newest(all), '') + '</div></section>' +
+        '<section class="wrap sec cat" aria-label="인기 상품"><div class="sec-head"><h2 class="hd">인기 상품</h2><a class="more" href="#' + X.all + '">더보기 →</a></div><div class="frow" role="group" aria-label="인기 상품 종류">' +
+        X.tabs.map(function (t) { return chip(t, t === ctx.tab, 'data-act="tab" data-v="' + t + '"'); }).join('') + '</div><div class="line" id="tabrow">' + tabRow(X) + '</div></section>';
+      /* 무드나 피부 타입을 고른 상품이 하나라도 있을 때만 보여요 */
+      if (X.picks.some(function (m) { return all.some(function (p) { return X.has(p, m.name); }); })) html += '<section class="wrap sec cat" aria-label="' + X.pickTitle + '"><div class="sec-head"><div class="stack-tight"><h2 class="hd">' + X.pickTitle + '</h2><span class="mysub">' + X.pickText + '</span></div></div><div class="moods" role="group" aria-label="' + X.pickLabel + '">' +
+        X.picks.map(function (m) { return '<button type="button" class="moodbtn" data-act="pick" data-v="' + m.name + '" aria-pressed="' + (m.name === ctx.pick[k]) + '"><svg aria-hidden="true" viewBox="0 0 280 130" preserveAspectRatio="xMidYMid slice">' + m.art + '</svg><span><b>' + m.name + '</b><span>' + m.text + '</span></span></button>'; }).join('') +
+        '</div><div class="line" id="pickrow">' + pickRow(X, k) + '</div></section>';
     }
-    return html + howHtml('마음에 드는 옷 고르기', '종류와 브랜드로 골라서 여러 쇼핑몰의 옷을 한눈에 볼 수 있어요.');
+    return html + howHtml(X.how[0], X.how[1]);
   }
 
-  function chip(label, on, attrs) {
-    return '<button type="button" class="chip" aria-pressed="' + (on ? 'true' : 'false') + '" ' + attrs + '>' + esc(label) + '</button>';
+  function chip(label, on, attrs, raw) {
+    return '<button type="button" class="chip"' + (raw ? ' translate="no"' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '" ' + attrs + '>' + esc(label) + '</button>';
   }
-  function viewBrowse() {
-    var list = newest(inStore(FASHION));
+  function viewBrowse(k) {
+    var list = newest(inStore(SHOPS[k].name));
     return '<main class="wrap"><div class="page-title"><h1 class="hd">전체 둘러보기</h1>' +
       '<p style="margin:0;font-size:15px">' + (list.length ? list.length + '개 상품 · 최신순' : '최신순') + '</p></div>' +
       '<div style="padding-top:24px">' + (list.length ? '<div class="grid">' + list.map(function (p) { return card(p, true); }).join('') + '</div>' : '<p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p>') + '</div></main>';
   }
   function subsOf(cat) {
-    var m = MENU.filter(function (c) { return c.name === cat; })[0];
+    var m = MENU.concat(BEAUTY_MENU).filter(function (c) { return c.name === cat; })[0];
     return m ? m.subs.map(function (b) { return b.name; }) : [];
   }
   function viewList(key, query) {
-    var R = ROUTES[key];
+    var R = ROUTES[key], X = SHOPS[shopAt(key)], fashion = X.name === FASHION;
     if (ctx.routeKey !== key + '?' + query) {
       ctx.routeKey = key + '?' + query;
       var q = new URLSearchParams(query);
       var sub = q.get('sub'), g = q.get('g');
       ctx.f = {
-        gender: R.g || (GENDERS.indexOf(g) > 0 ? g : '전체'), cat: R.c || '전체', brand: '전체',
+        gender: R.g || (GENDERS.indexOf(g) > 0 ? g : '전체'), cat: R.c || '전체', brand: '전체', skin: '전체',
         sub: subsOf(R.c).indexOf(sub) > -1 ? sub : '전체', sort: q.get('sort') === 'new' ? '최신순' : '인기순'
       };
     }
     var f = ctx.f;
     var brands = ['전체'];
-    inStore(FASHION).forEach(function (p) { if (brands.indexOf(p.brand) < 0) brands.push(p.brand); });
-    var shown = (f.sort === '최신순' ? newest : popFirst)(inStore(FASHION).filter(function (p) {
-      return (f.gender === '전체' || gOf(p) === '공용' || gOf(p) === f.gender) &&
-        (f.cat === '전체' || p.cat === f.cat) && (f.sub === '전체' || p.sub === f.sub) && (f.brand === '전체' || p.brand === f.brand);
+    inStore(X.name).forEach(function (p) { if (brands.indexOf(p.brand) < 0) brands.push(p.brand); });
+    var shown = (f.sort === '최신순' ? newest : popFirst)(inStore(X.name).filter(function (p) {
+      return (!fashion || f.gender === '전체' || gOf(p) === '공용' || gOf(p) === f.gender) &&
+        (f.cat === '전체' || p.cat === f.cat) && (f.sub === '전체' || p.sub === f.sub) && (f.brand === '전체' || p.brand === f.brand) && (f.skin === '전체' || skinsOf(p).indexOf(f.skin) > -1);
     }));
     function row(label, k, values) {
       return '<div class="frow" role="group" aria-label="' + esc(label) + ' 필터"><span class="lab">' + esc(label) + '</span>' +
-        values.map(function (v) { return chip(v, f[k] === v, 'data-act="f" data-k="' + k + '" data-v="' + esc(v) + '"'); }).join('') + '</div>';
+        values.map(function (v) { return chip(v, f[k] === v, 'data-act="f" data-k="' + k + '" data-v="' + esc(v) + '"', k === 'brand' && v !== '전체'); }).join('') + '</div>';
     }
-    return '<main class="wrap"><div class="page-title"><h1 class="hd">' + esc(R.t) + (key === 'all' ? '' : ' 상품') + '</h1>' +
+    return '<main class="wrap"><div class="page-title"><h1 class="hd">' + esc(R.t) + (/상품$/.test(R.t) ? '' : ' 상품') + '</h1>' +
       '<p style="margin:0;font-size:15px">' + shown.length + '개 상품 · 누르면 판매처가 새 탭으로 열려요</p></div>' +
-      '<div class="filters">' + row('성별', 'gender', GENDERS) + row('카테고리', 'cat', ['전체'].concat(CATS)) + (f.cat === '전체' ? '' : row('세부', 'sub', ['전체'].concat(subsOf(f.cat)))) + row('브랜드', 'brand', brands) + row('정렬', 'sort', ['인기순', '최신순']) + '</div>' +
+      '<div class="filters">' + (fashion ? row('성별', 'gender', GENDERS) : '') + row('카테고리', 'cat', ['전체'].concat(X.menu.map(function (c) { return c.name; }))) + (f.cat === '전체' ? '' : row('세부', 'sub', ['전체'].concat(subsOf(f.cat)))) + (fashion ? '' : row('피부 타입', 'skin', ['전체'].concat(SKINS.map(function (m) { return m.name; })))) + row('브랜드', 'brand', brands) + row('정렬', 'sort', ['인기순', '최신순']) + '</div>' +
       (shown.length ? '<div class="grid">' + shown.map(function (p) { return card(p, true); }).join('') + '</div>' : '<p class="empty" role="status">' + emptyText('조건에 맞는 상품이 없어요.') + '</p>') +
       '</main>';
   }
@@ -790,7 +925,7 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
       ? '<p class="note"><b>지금 앱에서는 구글 로그인이 막혀 있어요.</b> 크롬이나 사파리에서 열어 주세요.</p>' +
         (/KAKAOTALK/i.test(navigator.userAgent) ? '<a class="btn" href="kakaotalk://web/openExternal?url=' + encodeURIComponent(url) + '">다른 브라우저로 열기</a>' : '<p class="note">주소: ' + esc(url) + '</p>')
       : '<button type="button" class="btn" data-act="login">Google로 계속하기</button>';
-    return '<main class="wrap login"><div><h1 class="hd">로그인</h1><p class="note">마음에 드는 옷을 저장해 두고, 어느 기기에서든 다시 볼 수 있어요.</p>' + (TRIAL ? '<p class="note"><b>시범 운영 중이에요.</b> 일부 계정은 아직 로그인이 안 될 수 있어요.</p>' : '') + '</div>' + body +
+    return '<main class="wrap login"><div><h1 class="hd">로그인</h1><p class="note">마음에 드는 상품을 저장해 두고, 어느 기기에서든 다시 볼 수 있어요.</p>' + (TRIAL ? '<p class="note"><b>시범 운영 중이에요.</b> 일부 계정은 아직 로그인이 안 될 수 있어요.</p>' : '') + '</div>' + body +
       '<p class="fine">처음이라면 자동으로 가입돼요. 계속하면 <a href="#terms">이용약관</a>과 <a href="#privacy">개인정보처리방침</a>에 동의하게 돼요. 만 14세 이상만 가입할 수 있어요.</p>' +
       '<a class="more" href="#home">로그인 없이 둘러보기</a></main>';
   }
@@ -815,13 +950,13 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     function sec(id, title, sub, side, body) {
       return '<section class="mysec" aria-labelledby="' + id + '"><div class="sec-head"><div class="stack-tight"><h2 class="hd" id="' + id + '" tabindex="-1">' + title + '</h2><span class="mysub">' + sub + '</span></div>' + side + '</div>' + body + '</section>';
     }
-    return '<main class="wrap my"><div class="sec-head"><div class="stack-tight"><h1 class="hd">마이페이지</h1><span><b>' + esc(name) + '</b>님 · ' + esc(M.user.email || '') + '</span></div><button type="button" class="btn ghost small" data-act="logout">로그아웃</button></div>' +
+    return '<main class="wrap my"><div class="sec-head"><div class="stack-tight"><h1 class="hd">마이페이지</h1><span><b translate="no">' + esc(name) + '</b>님 · ' + esc(M.user.email || '') + '</span></div><button type="button" class="btn ghost small" data-act="logout">로그아웃</button></div>' +
       sec('my-likes', '찜한 상품', likes.length + '개 · 하트를 누르면 목록에서 빠져요', '',
         likes.length ? lineOf(likes) : '<p class="mynone">' + (wait || '아직 찜한 상품이 없어요. <a href="#browse">상품 둘러보기</a>') + '</p>') +
       sec('my-recent', '최근 본 상품', '구매처로 이동했던 상품이에요', recent.length ? '<button type="button" class="btn ghost small" data-act="norecent">기록 지우기</button>' : '',
         recent.length ? lineOf(recent) : '<p class="mynone">' + (wait || '최근 본 상품이 없어요.') + '</p>') +
       sec('my-brands', '관심 브랜드', '브랜드를 고르면 새 상품을 여기서 모아 볼 수 있어요', '',
-        (all.length ? '<div class="frow" role="group" aria-label="관심 브랜드 고르기">' + all.map(function (b) { return chip(b, M.brands.indexOf(b) > -1, 'data-act="brand" data-v="' + esc(b) + '"'); }).join('') + '</div>' : '<p class="mynone">' + (wait || '아직 등록된 브랜드가 없어요.') + '</p>') + (mine.length ? lineOf(mine) : '')) +
+        (all.length ? '<div class="frow" role="group" aria-label="관심 브랜드 고르기">' + all.map(function (b) { return chip(b, M.brands.indexOf(b) > -1, 'data-act="brand" data-v="' + esc(b) + '"', true); }).join('') + '</div>' : '<p class="mynone">' + (wait || '아직 등록된 브랜드가 없어요.') + '</p>') + (mine.length ? lineOf(mine) : '')) +
       sec('my-sizes', '내 사이즈', '쇼핑몰에서 사이즈를 고를 때 참고하세요. 브랜드마다 조금씩 달라요', '',
         '<div class="sizes">' + SIZES.map(function (z) {
           return '<div><label for="' + z[0] + '">' + z[1] + '</label><select id="' + z[0] + '" data-size="' + z[0] + '"><option value="">선택 안 함</option>' +
@@ -854,16 +989,18 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
       ['파기 방법', '보유 기간이 끝나거나 탈퇴하면 데이터베이스에서 복구할 수 없게 지워요.'],
       ['이용자의 권리', '마이페이지에서 내 정보를 보고, 고치고, 지울 수 있어요. 열람, 정정, 삭제, 처리 정지와 동의 철회는 아래 연락처로도 요청할 수 있어요.'],
       ['만 14세 미만', '만 14세 미만은 가입할 수 없어요. 가입한 사실을 알게 되면 계정과 정보를 지워요.'],
-      ['브라우저에 저장하는 정보', '로그인 유지와 빠른 화면 표시를 위해 브라우저 저장 공간(localStorage)을 써요. 브라우저 설정에서 지울 수 있고, 지우면 로그아웃돼요. 글꼴과 프로그램 파일을 불러올 때 Google Fonts와 jsDelivr에 접속해요.'],
+      ['브라우저에 저장하는 정보', '로그인 유지와 빠른 화면 표시, 언어와 배경 설정을 기억하기 위해 브라우저 저장 공간(localStorage)을 써요. 브라우저 설정에서 지울 수 있고, 지우면 로그아웃돼요. 글꼴과 프로그램 파일을 불러올 때 Google Fonts와 jsDelivr에 접속해요.'],
       ['안전하게 지키는 방법', '비밀번호를 받거나 저장하지 않아요. 정보는 암호화해서 주고받고, 회원은 본인 정보에만 접근할 수 있어요.'],
       ['개인정보 보호책임자', '담당자를 정하는 중이에요. 개인정보 문의는 hyewonyun5@gmail.com으로 보내 주세요.'],
       ['피해 구제', '개인정보 침해신고센터 118 (privacy.kisa.or.kr), 개인정보 분쟁조정위원회 1833-6972 (kopico.go.kr)'],
       ['변경과 시행일', '내용을 바꾸면 사이트에 알려요. 정식 시행일은 정해지면 여기에 적어요.']
     ]]
   };
+  /* 약관과 개인정보처리방침의 번역. 위 한국어 내용을 바꾸면 여기도 같이 바꿔 주세요. 기준은 한국어예요. */
+  var DOCS_L = {"en": {"note": "This translation is for reference. The Korean version is the one that applies.", "terms": ["Terms of use", [["About the service", "YUN NIM collects products from many online stores. When you tap a product, we take you to that store’s sales page."], ["Sales and payment", "YUN NIM does not sell products itself. Orders, payment, delivery, exchanges and refunds are between you and each store. Prices and stock can change, so please check the sales page before you buy."], ["Affiliate links and commission", "YUN NIM uses affiliate links. When you go to a store through our link and buy something, we receive a commission from that store. We also say this at the top of the screens that show products."], ["Joining and leaving", "Anyone aged 14 or older can join with a Google account. You can delete your account at any time on My page, and what you saved is erased when you do."], ["What is not allowed", "Do not use someone else’s account, disrupt the service, or use it for anything illegal."], ["Changes and interruptions", "If we need to change or stop the service, we will post a notice on the site beforehand. If we cannot, as with a sudden outage, we will post it afterwards."], ["Changes to these terms", "We post changes to these terms at least 7 days before they take effect, or 30 days before if a change is unfavorable to you."], ["Contact", "YUN NIM · CEO YUN HYE WON · hyewonyun5@gmail.com"], ["Effective date", "The official effective date will be posted here once it is set."]]], "privacy": ["Privacy policy", [["Why we use your data", "We use personal data only to identify members and keep them logged in, to save your saved items, recently viewed items, favorite brands and sizes, and to answer inquiries."], ["What we process", "From Google login: name, email address, profile photo address and Google account identifier. Saved as you use the site: saved items, recently viewed items, favorite brands and sizes. Created automatically: login time, IP address and browser information."], ["How long we keep it", "We keep it until you delete your account, then erase it right away. Only the latest 20 recently viewed items are kept. Access logs for member features stay at Supabase for 1 day. Site access logs stay at Cloudflare for up to 7 days. Information the law requires us to keep is stored separately for the required period."], ["Sharing with third parties", "We do not sell or give your personal data to anyone, except when required by law."], ["Processors and transfer abroad", "Supabase Pte. Ltd. stores member data and handles login, and Cloudflare, Inc. runs the site. We are confirming the country of the server that stores member data and will post it here. The items transferred are the same as in “What we process” above, sent over the internet when you use the service. If you do not want your data transferred abroad, you can use the site without logging in. Contact: Supabase privacy@supabase.com, Cloudflare dpo@cloudflare.com. Both companies keep the data for the period in “How long we keep it” above."], ["How we delete it", "When the retention period ends or you delete your account, we erase the data from the database so that it cannot be recovered."], ["Your rights", "You can view, correct and delete your information on My page. You can also use the contact below to ask for access, correction, deletion or a stop to processing, or to withdraw consent."], ["Under 14", "Children under 14 cannot join. If we learn that one has joined, we delete the account and data."], ["Stored in your browser", "We use browser storage (localStorage) to keep you logged in, show pages quickly, and remember your language and background settings. You can clear it in your browser settings, which logs you out. Loading fonts and program files connects to Google Fonts and jsDelivr."], ["How we protect it", "We do not receive or store passwords. Data is encrypted in transit, and members can access only their own information."], ["Privacy officer", "We are still appointing one. Please send privacy inquiries to hyewonyun5@gmail.com."], ["Getting help", "In Korea: Personal Information Infringement Report Center 118 (privacy.kisa.or.kr), Personal Information Dispute Mediation Committee 1833-6972 (kopico.go.kr)"], ["Changes and effective date", "We will post any changes on the site. The official effective date will be posted here once it is set."]]]}, "zh": {"note": "本译文仅供参考，以韩文版本为准。", "terms": ["使用条款", [["服务内容", "YUN NIM 汇集多家商城的商品，点击商品后会跳转到该商城的销售页面。"], ["销售与付款", "YUN NIM 不直接销售商品。订购、付款、配送、换货与退款均由各商城与用户之间进行。价格和库存可能变动，购买前请在销售页面确认。"], ["联盟链接与佣金", "YUN NIM 使用联盟链接。用户通过 YUN NIM 的链接前往并购买商品时，我们会从该商城获得佣金。显示商品的页面上方也会说明这一点。"], ["注册与注销", "年满 14 周岁即可使用 Google 账号注册。可随时在“我的页面”注销，注销后保存的内容将被删除。"], ["禁止行为", "不得使用他人账号、妨碍服务，或将服务用于违法目的。"], ["服务的变更与中断", "如需变更或暂停服务，我们会提前在网站上通知。如遇突发故障等无法提前通知的情况，将在事后通知。"], ["条款变更", "条款变更时，我们会在生效日前至少 7 天在网站上通知；对用户不利的变更至少提前 30 天通知。"], ["联系方式", "YUN NIM · 代表 YUN HYE WON · hyewonyun5@gmail.com"], ["生效日期", "正式生效日期确定后将在此注明。"]]], "privacy": ["隐私政策", [["处理目的", "个人信息仅用于会员确认与保持登录，保存收藏商品、最近浏览、关注的品牌和尺码，以及回复咨询。"], ["处理的项目", "通过 Google 登录获取：姓名、电子邮箱、头像地址、Google 账号识别值。使用过程中保存：收藏商品、最近浏览、关注的品牌、尺码。自动生成：登录时间、访问 IP 地址、浏览器信息。"], ["保存期限", "保存至会员注销为止，注销后立即删除。最近浏览仅保留最新 20 件。会员功能的访问记录在 Supabase 保留 1 天，网站访问记录在 Cloudflare 最多保留 7 天。法律要求保存的信息将按规定期限另行保存。"], ["向第三方提供", "我们不会出售或向他人提供用户的个人信息，法律要求的情况除外。"], ["委托处理与境外传输", "会员信息的存储与登录处理委托 Supabase Pte. Ltd.，网站运营委托 Cloudflare, Inc.。存储会员信息的服务器所在国家正在确认中，确认后将在此注明。传输项目与上方“处理的项目”相同，在使用服务时通过互联网传输。如不希望信息传输至境外，可不登录使用。联系方式：Supabase privacy@supabase.com，Cloudflare dpo@cloudflare.com。两家公司在上方“保存期限”内保存信息。"], ["销毁方法", "保存期限结束或注销后，将从数据库中删除，且无法恢复。"], ["用户的权利", "可在“我的页面”查看、更正和删除自己的信息。也可通过下方联系方式申请查阅、更正、删除、停止处理或撤回同意。"], ["未满 14 周岁", "未满 14 周岁者不能注册。如发现已注册，将删除其账号和信息。"], ["保存在浏览器中的信息", "为保持登录、快速显示页面以及记住语言和背景设置，我们使用浏览器存储空间（localStorage）。可在浏览器设置中清除，清除后将退出登录。加载字体和程序文件时会连接 Google Fonts 和 jsDelivr。"], ["安全措施", "我们不接收也不保存密码。信息经加密传输，会员只能访问本人的信息。"], ["个人信息保护负责人", "正在确定负责人。个人信息相关咨询请发送至 hyewonyun5@gmail.com。"], ["权益救济", "韩国：个人信息侵害举报中心 118 (privacy.kisa.or.kr)，个人信息纠纷调解委员会 1833-6972 (kopico.go.kr)"], ["变更与生效日期", "内容变更时将在网站上通知。正式生效日期确定后将在此注明。"]]]}, "ja": {"note": "この翻訳は参考用です。韓国語版が優先されます。", "terms": ["利用規約", [["サービスの内容", "YUN NIMはいろいろなショップの商品を集めて紹介し、商品を押すとそのショップの販売ページへご案内します。"], ["販売とお支払い", "YUN NIMは商品を直接販売していません。注文、お支払い、配送、交換・返金は、各ショップとお客様の間で行われます。価格や在庫は変わることがあるため、購入前に販売ページでご確認ください。"], ["アフィリエイトと手数料", "YUN NIMはアフィリエイトリンクを使用しています。YUN NIMのリンクから移動して商品を購入すると、そのショップから手数料を受け取ります。商品が表示される画面の上部でもお知らせしています。"], ["会員登録と退会", "満14歳以上であればGoogleアカウントで登録できます。マイページからいつでも退会でき、退会すると保存した内容は削除されます。"], ["禁止事項", "他人のアカウントの使用、サービスの妨害、法律に反する目的での利用は禁止します。"], ["サービスの変更と中断", "サービスを変更または停止する場合は、事前にサイトでお知らせします。突然の障害など事前にお知らせできない場合は、後からお知らせします。"], ["規約の変更", "規約を変更する場合は、施行日の7日前までにサイトでお知らせします。お客様に不利な変更は30日前までにお知らせします。"], ["お問い合わせ", "YUN NIM · 代表 YUN HYE WON · hyewonyun5@gmail.com"], ["施行日", "正式な施行日は、決まり次第ここに記載します。"]]], "privacy": ["プライバシーポリシー", [["利用目的", "個人情報は、会員の確認とログインの維持、お気に入り・最近見た商品・お気に入りブランド・サイズの保存、お問い合わせへの対応にのみ利用します。"], ["取り扱う項目", "Googleログインで受け取る情報：氏名、メールアドレス、プロフィール写真のアドレス、Googleアカウントの識別値。利用中に保存する情報：お気に入り、最近見た商品、お気に入りブランド、サイズ。自動的に生成される情報：ログイン時刻、接続IPアドレス、ブラウザ情報。"], ["保有期間", "退会まで保管し、退会するとすぐに削除します。最近見た商品は最新20件のみ残します。会員機能の接続記録はSupabaseに1日間、サイトの接続記録はCloudflareに最大7日間残ります。法律で保管が定められた情報は、その期間だけ別に保管します。"], ["第三者への提供", "お客様の個人情報を販売したり他者に提供したりしません。法律に基づいて求められた場合は例外です。"], ["委託と国外移転", "会員情報の保存とログイン処理をSupabase Pte. Ltd.に、サイトの運営をCloudflare, Inc.に委託しています。会員情報を保存するサーバーの国は確認中で、確認でき次第ここに記載します。移転する項目は上の「取り扱う項目」と同じで、サービスの利用時にインターネットを通じて送信されます。国外移転を希望しない場合は、ログインせずに利用できます。連絡先：Supabase privacy@supabase.com、Cloudflare dpo@cloudflare.com。両社は上の「保有期間」の間、情報を保管します。"], ["破棄の方法", "保有期間が終わるか退会すると、データベースから復元できないように削除します。"], ["お客様の権利", "マイページで自分の情報を確認、修正、削除できます。閲覧、訂正、削除、処理の停止、同意の撤回は、下の連絡先でも受け付けます。"], ["満14歳未満", "満14歳未満の方は登録できません。登録が判明した場合は、アカウントと情報を削除します。"], ["ブラウザに保存する情報", "ログインの維持、画面の素早い表示、言語と背景の設定の記憶のために、ブラウザの保存領域（localStorage）を使います。ブラウザの設定で削除でき、削除するとログアウトされます。フォントやプログラムファイルの読み込み時にGoogle FontsとjsDelivrに接続します。"], ["安全管理", "パスワードを受け取ったり保存したりしません。情報は暗号化して送受信し、会員は本人の情報にのみアクセスできます。"], ["個人情報保護責任者", "担当者を決めているところです。個人情報に関するお問い合わせは hyewonyun5@gmail.com までお送りください。"], ["被害の救済", "韓国：個人情報侵害申告センター 118 (privacy.kisa.or.kr)、個人情報紛争調停委員会 1833-6972 (kopico.go.kr)"], ["変更と施行日", "内容を変更する場合はサイトでお知らせします。正式な施行日は、決まり次第ここに記載します。"]]]}};
   function viewDoc(key) {
-    var d = DOCS[key];
-    return '<main class="wrap doc"><h1 class="hd">' + d[0] + '</h1>' + (TRIAL ? '<p class="note"><b>시범 운영 중이에요.</b> 일부 내용은 아직 정하는 중이고, 확정되면 이 화면에 알려요.</p>' : '') +
+    var T = DOCS_L[lang], d = T ? T[key] : DOCS[key];
+    return '<main class="wrap doc"><h1 class="hd">' + d[0] + '</h1>' + (T ? '<p class="note">' + T.note + ' <button type="button" class="more" translate="no" data-act="korean">한국어로 보기</button></p>' : '') + (TRIAL ? '<p class="note"><b>시범 운영 중이에요.</b> 일부 내용은 아직 정하는 중이고, 확정되면 이 화면에 알려요.</p>' : '') +
       d[1].map(function (s, i) { return '<section><h2>' + (i + 1) + '. ' + s[0] + '</h2><p>' + esc(s[1]) + '</p></section>'; }).join('') + '</main>';
   }
 
@@ -927,21 +1064,464 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
   document.addEventListener('click', seen);
   document.addEventListener('auxclick', seen);
 
+
+  /* ==== 뒤에 깔리는 흐릿한 풍경 ==== */
+  // 매장마다 풍경이 다르고(VIEWS), 계절마다 날리는 것과 땅 색이 달라요(THEMES)
+  // 계절: 3~5월 봄, 6~8월 여름, 9~11월 가을, 12~2월 겨울
+  const PINES = [60, 130, 210, 330, 470, 560, 760, 880, 1010, 1090, 1230, 1310, 1390].map((x, i) => { const h = 110 + (i * 37) % 80, w = 34 + (i * 13) % 18, y = 400 - (i * 29) % 50; return 'M' + x + ' ' + (y - h) + 'L' + (x + w) + ' ' + y + 'H' + (x - w) + 'Z'; }).join('');
+  const ROUND = [90, 250, 420, 640, 830, 1020, 1180, 1350].map((x, i) => { const r = 40 + (i * 17) % 30, y = 310 - (i * 23) % 40; return 'M' + (x - r) + ' ' + y + 'A' + r + ' ' + r + ' 0 1 1 ' + (x + r) + ' ' + y + 'A' + r + ' ' + r + ' 0 1 1 ' + (x - r) + ' ' + y + 'ZM' + (x - 6) + ' ' + y + 'H' + (x + 6) + 'V430H' + (x - 6) + 'Z'; }).join('');
+  const HILL = 'M0 300C240 190 420 210 700 280C980 350 1180 200 1440 250V480H0Z';
+  const FRONT = 'M0 400C260 330 520 360 780 400C1040 440 1240 350 1440 380V480H0Z';
+  const SUN = 'M1080 120A90 90 0 1 1 1260 120A90 90 0 1 1 1080 120Z';
+  const WAVE = 'M0 330C180 300 360 360 540 330C720 300 900 360 1080 330C1260 300 1350 345 1440 330V480H0Z';
+  const WAVE2 = 'M0 410C180 380 360 440 540 410C720 380 900 440 1080 410C1260 380 1350 425 1440 410V480H0Z';
+  const THEMES = {
+    winter: { sky: 'linear-gradient(#D3E2F1,#E9F1F9)', far: HILL, trees: PINES, near: FRONT, c: ['#EDF4FA', '#B9CDE0', '#FFFFFF'], n: 46, move: 'se-down', kind: 'dot', cols: ['255,255,255'], on: '눈 멈추기', off: '눈 내리기' },
+    spring: { sky: 'linear-gradient(#FCE9EF,#FFF8F3)', far: HILL, trees: ROUND, near: FRONT, c: ['#E3EFD3', '#FACFDC', '#D3E6BC'], n: 30, move: 'se-turn', kind: 'leaf', cols: ['#F39DB8', '#F8BFD0', '#FFFFFF'], on: '꽃잎 멈추기', off: '꽃잎 날리기' },
+    summer: { sky: 'linear-gradient(#CFECF9,#FFF7DC)', far: WAVE, trees: SUN, near: WAVE2, c: ['#A5DCEB', '#FFD75E', '#7FCBE0'], n: 28, move: 'se-up', kind: 'dot', cols: ['255,255,255', '140,212,235'], on: '물방울 멈추기', off: '물방울 띄우기' },
+    autumn: { sky: 'linear-gradient(#FBE6CB,#FFF6EA)', far: HILL, trees: ROUND, near: FRONT, c: ['#F3D7A6', '#F2BF95', '#EBC588'], n: 28, move: 'se-turn', kind: 'leaf', cols: ['#EC9A6C', '#F0BC6A', '#E08A66'], on: '낙엽 멈추기', off: '낙엽 날리기' },
+  };
+  const box = (x, y, w, h) => 'M' + x + ' ' + y + 'H' + (x + w) + 'V' + (y + h) + 'H' + x + 'Z';
+  const ball = (x, y, r) => 'M' + (x - r) + ' ' + y + 'A' + r + ' ' + r + ' 0 1 1 ' + (x + r) + ' ' + y + 'A' + r + ' ' + r + ' 0 1 1 ' + (x - r) + ' ' + y + 'Z';
+  // 패션: 도시 거리
+  const CITY = [[20, 190, 110], [150, 120, 90], [262, 230, 120], [404, 150, 100], [526, 250, 130], [678, 100, 96], [796, 210, 120], [938, 140, 104], [1064, 240, 120], [1206, 110, 92], [1320, 200, 120]];
+  const CITY_BACK = [[90, 90, 90], [220, 160, 80], [350, 70, 90], [480, 110, 80], [620, 170, 90], [750, 60, 80], [890, 90, 80], [1020, 150, 80], [1150, 70, 90], [1290, 130, 70]].map(([x, y, w]) => box(x, y, w, 360)).join('');
+  const CITY_LIGHT = CITY.map(([x, y, w], i) => [0, 1, 2, 3].map((r) => [0, 1].filter((c) => (i * 5 + r * 3 + c * 2) % 4 !== 0).map((c) => box(x + 16 + c * (w / 2 - 4), y + 26 + r * 48, 24, 26)).join('')).join('')).join('');
+  // 뷰티: 은은한 화장품 병 (상품보다 눈에 띄지 않게 하늘과 비슷한 색)
+  const SHAPES = {
+    dropper: (x, y) => [box(x, y, 96, 480 - y) + box(x + 24, y - 34, 48, 34), box(x + 34, y - 92, 28, 58), box(x + 16, y + 50, 64, 70)],
+    perfume: (x, y) => [box(x, y, 136, 480 - y) + box(x + 50, y - 22, 36, 22), box(x + 38, y - 70, 60, 48), box(x + 20, y + 44, 96, 60)],
+    jar: (x, y) => [box(x, y, 150, 480 - y), box(x - 6, y - 40, 162, 40), box(x + 34, y + 30, 82, 34)],
+    lip: (x, y) => [box(x, y, 60, 480 - y) + box(x + 8, y - 34, 44, 34), 'M' + (x + 14) + ' ' + (y - 34) + 'V' + (y - 82) + 'L' + (x + 46) + ' ' + (y - 108) + 'V' + (y - 34) + 'Z', box(x + 12, y + 40, 36, 12)],
+    tube: (x, y) => ['M' + (x - 8) + ' ' + y + 'H' + (x + 98) + 'L' + (x + 84) + ' 480H' + (x + 6) + 'Z', box(x - 8, y - 14, 106, 14), box(x + 16, y + 46, 58, 60)],
+  };
+  const SHELF = [['perfume', -20, 290], ['lip', 150, 270], ['dropper', 250, 230], ['jar', 385, 330], ['tube', 580, 220], ['perfume', 710, 280], ['lip', 880, 260], ['jar', 975, 330], ['dropper', 1160, 220], ['tube', 1295, 250], ['lip', 1420, 280]].map(([k, x, y]) => SHAPES[k](x, y));
+  const pick = (n) => SHELF.map((p) => p[n]).join('');
+  // 홈·리빙: 지붕이 있는 마을
+  const HOUSES = [[40, 290, 150], [230, 250, 130], [400, 300, 170], [620, 260, 140], [800, 300, 160], [1000, 250, 140], [1180, 290, 170]];
+  const VILLAGE = HOUSES.map(([x, y, w]) => box(x, y, w, 190) + box(x + w * 0.7, y - 84, 20, 60)).join('');
+  const ROOFS = HOUSES.map(([x, y, w]) => 'M' + (x - 16) + ' ' + (y + 6) + 'L' + (x + w / 2) + ' ' + (y - 74) + 'L' + (x + w + 16) + ' ' + (y + 6) + 'Z').join('');
+  const PANES = HOUSES.map(([x, y, w]) => box(x + w * 0.16, y + 34, 32, 36) + box(x + w * 0.58, y + 34, 32, 36)).join('');
+  // 디지털: 각진 산과 떠 있는 공
+  const PEAKS = 'M-40 480L150 170L300 360L470 120L690 400L860 190L1030 380L1230 130L1480 480Z';
+  const PEAKS_BACK = 'M-40 480L60 240L240 110L420 330L620 130L800 320L980 90L1160 330L1340 160L1480 300V480Z';
+  const TIPS = 'M150 170L184 224L150 246L117 224ZM470 120L514 176L470 204L434 180ZM860 190L896 230L860 252L826 232ZM1230 130L1272 188L1230 214L1190 182Z';
+  const ORBS = [[90, 90, 20], [360, 50, 30], [560, 110, 16], [760, 60, 24], [1100, 50, 18], [1370, 70, 30]].map((b) => ball(...b)).join('');
+  const VIEWS = {
+    fashion: { tint: '#BCCCEB', k: 0.8, back: CITY_BACK, trees: CITY.map(([x, y, w]) => box(x, y, w, 400)).join(''), lights: CITY_LIGHT, caps: CITY.map(([x, y, w]) => box(x - 5, y - 10, w + 10, 20)).join(''), cBack: '#C1CFEA', cTree: '#B0C1E3', cLight: '#C8D5EE' },
+    beauty: { tint: '#FBC9DB', k: 0.88, back: pick(1), trees: pick(0), lights: pick(2), caps: '', cBack: '#F6C6D7', cTree: '#F8CFDD', cLight: '#FBDFE8' },
+    living: { tint: '#FADFBF', k: 0.82, back: ROOFS, trees: VILLAGE, lights: PANES, caps: ROOFS, cBack: '#D79A78', cTree: '#EBCBA8', cLight: '#FFE28A' },
+    digital: { tint: '#D3C8F5', k: 0.6, back: PEAKS_BACK, trees: PEAKS, lights: ORBS, caps: TIPS, cBack: '#CBC2EE', cTree: '#AFA6E0', cLight: '#B9F0EC' },
+  };
+  const GROUND = { winter: '#FFFFFF', spring: '#D3E6BC', summer: '#B5DFC0', autumn: '#EBC588' };
+  const mix = (a, b, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * k + parseInt(b.slice(i, i + 2), 16) * (1 - k)).toString(16).padStart(2, '0')).join('');
+  /* 주소 뒤에 ?season=spring 처럼 붙이면 다른 계절을 미리 볼 수 있어요 */
+  const byDate = () => THEMES[new URLSearchParams(location.search).get('season')] ? new URLSearchParams(location.search).get('season') : ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][new Date().getMonth()];
+  function still() { return recall('yunnim-season') === 'off'; }
+  function sceneHtml(shop) {
+    const name = byDate(), T = THEMES[name];
+    const V = VIEWS[shop];
+    const hex = T.sky.match(/#[0-9A-F]{6}/g);
+    const P = V ? { sky: 'linear-gradient(' + mix(V.tint, hex[0], V.k) + ',' + mix(mix(V.tint, '#FFFFFF', 0.3), hex[1], V.k) + ')', far: HILL, back: V.back, trees: V.trees, lights: V.lights, caps: name === 'winter' ? V.caps : '', near: FRONT, soft: '5px', cFar: mix(mix(V.tint, GROUND[name], 0.2), '#FFFFFF', 0.7), cBack: V.cBack, cTree: V.cTree, cLight: V.cLight, cCap: '#FFFFFF', cNear: name === 'winter' ? '#FFFFFF' : mix(V.tint, GROUND[name], 0.12) }
+      : { sky: T.sky, far: T.far, back: '', trees: T.trees, lights: '', caps: '', near: T.near, soft: '9px', cFar: T.c[0], cBack: 'none', cTree: T.c[1], cLight: 'none', cCap: 'none', cNear: T.c[2] };
+    const bits = Array.from({ length: T.n }, (_, i) => {
+      const a = ((i * 61) % 97) / 97, z = ((i * 37) % 89) / 89, k = T.cols[i % T.cols.length];
+      const w = T.kind === 'dot' ? 10 + z * z * 34 : 14 + z * 18, d = 26 - z * 12;
+      return { x: (a * 100).toFixed(1) + '%', w: w.toFixed(0) + 'px', h: (T.kind === 'dot' ? w : w * 0.7).toFixed(0) + 'px',
+        bg: T.kind === 'dot' ? 'radial-gradient(circle,rgba(' + k + ',1) 0,rgba(' + k + ',.85) 30%,rgba(' + k + ',0) 70%)' : k,
+        r: T.kind === 'dot' ? '50%' : '90% 8% 90% 8%', f: T.kind === 'dot' ? 'none' : 'blur(' + (1 + (i % 3)) + 'px)', o: (0.6 + z * 0.4).toFixed(2),
+        d: d.toFixed(1) + 's', l: '-' + (((i * 53) % 101) / 101 * d).toFixed(1) + 's' };
+    });
+    return '<div class="se-l' + (still() ? ' se-off' : '') + '" aria-hidden="true" style="background:' + P.sky + '"><svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" style="filter:blur(' + P.soft + ')">' +
+      [[P.far, P.cFar], [P.back, P.cBack], [P.trees, P.cTree], [P.lights, P.cLight], [P.caps, P.cCap], [P.near, P.cNear]].map((x) => (x[0] ? '<path d="' + x[0] + '" fill="' + x[1] + '"/>' : '')).join('') + '</svg>' +
+      bits.map((b) => '<span class="se-p" style="left:' + b.x + ';width:' + b.w + ';height:' + b.h + ';background:' + b.bg + ';border-radius:' + b.r + ';filter:' + b.f + ';opacity:' + b.o + ';animation-name:' + T.move + ';animation-duration:' + b.d + ';animation-delay:' + b.l + '"></span>').join('') +
+      '</div><button type="button" class="se-b" data-act="scene"></button>';
+  }
+  function sceneBtn() {
+    var T = THEMES[byDate()], off = still(), b = document.querySelector('.se-b'), t = off ? T.off : T.on;
+    b.setAttribute('aria-label', t); b.title = t;
+    b.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="' + (off ? 'M8 5V19L19 12Z' : 'M7 5H10.5V19H7ZM13.5 5H17V19H13.5Z') + '"/></svg>';
+  }
+  var sceneNow = null;
+  /* 매장이 바뀔 때만 다시 그려요 (눈이 처음부터 다시 내리지 않게) */
+  function scene(shop) {
+    if (sceneNow === shop) return;
+    sceneNow = shop;
+    document.getElementById('scene').innerHTML = sceneHtml(shop);
+    sceneBtn();
+  }
+  function toggleScene() {
+    keep('yunnim-season', still() ? '' : 'off');
+    document.querySelector('.se-l').classList.toggle('se-off', still());
+    sceneBtn();
+  }
+
+  /* ==== 언어 ====
+     화면은 늘 한국어로 만들고, 다른 언어를 고르면 아래 표대로 바꿔 보여줘요. 새 문장을 넣으면 DICT에도 [영어, 중국어, 일본어]를 넣어 주세요.
+     상품명과 브랜드처럼 translate="no"나 data-raw가 붙은 곳은 그대로 둬요. */
+  var DICT = {
+    "윤님": ["YUN NIM", "YUN NIM", "YUN NIM"],
+    "윤님 뷰티": ["YUN NIM Beauty", "YUN NIM 美妆", "YUN NIM ビューティー"],
+    "뷰티": ["Beauty", "美妆", "ビューティー"],
+    "로그인": ["Log in", "登录", "ログイン"],
+    "메뉴": ["Menu", "菜单", "メニュー"],
+    "광고": ["Ad", "广告", "広告"],
+    "윤님의 상품 링크로 구매하면 윤님이 쇼핑몰에서 수수료를 받아요.": ["When you buy through our links, YUN NIM earns a commission from the store.", "通过 YUN NIM 的商品链接购买时，YUN NIM 会从商城获得佣金。", "YUN NIMの商品リンクから購入すると、YUN NIMがショップから手数料を受け取ります。"],
+    "신상품": ["New", "新品", "新着"],
+    "전체": ["All", "全部", "すべて"],
+    "스킨케어": ["Skincare", "护肤", "スキンケア"],
+    "메이크업": ["Makeup", "彩妆", "メイク"],
+    "바디케어": ["Body care", "身体护理", "ボディケア"],
+    "향수": ["Fragrance", "香水", "香水"],
+    "토너": ["Toner", "化妆水", "化粧水"],
+    "세럼": ["Serum", "精华", "美容液"],
+    "크림": ["Cream", "面霜", "クリーム"],
+    "클렌징": ["Cleanser", "洁面", "クレンジング"],
+    "선크림": ["Sunscreen", "防晒霜", "日焼け止め"],
+    "마스크팩": ["Face mask", "面膜", "フェイスマスク"],
+    "립": ["Lip", "唇妆", "リップ"],
+    "쿠션": ["Cushion", "气垫", "クッション"],
+    "아이섀도": ["Eyeshadow", "眼影", "アイシャドウ"],
+    "마스카라": ["Mascara", "睫毛膏", "マスカラ"],
+    "블러셔": ["Blush", "腮红", "チーク"],
+    "바디워시": ["Body wash", "沐浴露", "ボディソープ"],
+    "바디로션": ["Body lotion", "身体乳", "ボディローション"],
+    "핸드크림": ["Hand cream", "护手霜", "ハンドクリーム"],
+    "고체 향수": ["Solid perfume", "固体香膏", "練り香水"],
+    "미스트": ["Mist", "喷雾", "ミスト"],
+    "건조한 계절, 보습부터": ["Dry season? Start with moisture", "干燥季节，先从保湿开始", "乾燥の季節は保湿から"],
+    "토너, 세럼, 크림. 겨울에 자주 찾는 보습 제품을 한곳에서 비교해 보세요.": ["Toner, serum, cream. Compare winter moisture favorites in one place.", "化妆水、精华、面霜。在一处比较冬季常用的保湿产品。", "化粧水、美容液、クリーム。冬によく選ばれる保湿アイテムをまとめて比べられます。"],
+    "스킨케어 보러 가기": ["Shop skincare", "查看护肤品", "スキンケアを見る"],
+    "오늘은 립 하나로": ["Just a lip today", "今天，一支唇妆就好", "今日はリップひとつで"],
+    "매트 립스틱부터 촉촉한 틴트까지, 마음에 드는 색을 골라 보세요.": ["From matte lipstick to dewy tint, pick a color you love.", "从哑光口红到水润唇釉，挑选你喜欢的颜色。", "マットリップからうるおいティントまで、お気に入りの色を選んでみてください。"],
+    "메이크업 보러 가기": ["Shop makeup", "查看彩妆", "メイクを見る"],
+    "나와 어울리는 향": ["A scent that suits you", "适合我的香气", "わたしに似合う香り"],
+    "우디, 플로럴, 시트러스. 향수와 미스트를 모았어요.": ["Woody, floral, citrus. Perfumes and mists, all together.", "木质、花香、柑橘。汇集香水与喷雾。", "ウッディ、フローラル、シトラス。香水とミストを集めました。"],
+    "향수 보러 가기": ["Shop fragrance", "查看香水", "香水を見る"],
+    "새로 올라온 상품": ["New arrivals", "最新上架", "新着アイテム"],
+    "인기 상품": ["Popular", "热门商品", "人気アイテム"],
+    "더보기 →": ["See more →", "查看更多 →", "もっと見る →"],
+    "구매처로 이동 →": ["Go to store →", "前往购买 →", "ショップへ →"],
+    "피부 타입별 모아보기": ["Shop by skin type", "按肤质选购", "肌タイプで選ぶ"],
+    "내 피부 타입을 고르면 맞춰 나온 제품만 모아 보여줘요": ["Pick your skin type to see products made for it", "选择你的肤质，只显示相应的产品", "肌タイプを選ぶと、合わせて作られた商品だけを表示します"],
+    "건성": ["Dry", "干性", "乾燥肌"],
+    "지성": ["Oily", "油性", "脂性肌"],
+    "복합성": ["Combination", "混合性", "混合肌"],
+    "민감성": ["Sensitive", "敏感性", "敏感肌"],
+    "당기고 건조한 편": ["Feels tight and dry", "容易紧绷干燥", "つっぱりやすく乾燥しがち"],
+    "번들거림이 많은 편": ["Gets shiny easily", "容易泛油光", "テカリやすい"],
+    "부위마다 다른 편": ["Varies by area", "不同部位状态不同", "部分によって違う"],
+    "자극에 예민한 편": ["Reacts easily", "容易受刺激", "刺激を受けやすい"],
+    "이용 방법": ["How it works", "使用方法", "ご利用方法"],
+    "마음에 드는 제품 고르기": ["Pick what you like", "挑选喜欢的产品", "気に入った商品を選ぶ"],
+    "종류와 피부 타입으로 골라서 여러 쇼핑몰의 화장품을 한눈에 볼 수 있어요.": ["Filter by type and skin type to see beauty products from many stores at a glance.", "按种类和肤质筛选，一览多家商城的美妆产品。", "種類や肌タイプで絞り込んで、いろいろなショップのコスメを一度に見られます。"],
+    "누르면 판매 페이지로": ["Tap to visit the store", "点击前往销售页面", "押すと販売ページへ"],
+    "상품을 누르면 해당 브랜드 쇼핑몰의 판매 페이지가 새 탭으로 열려요.": ["Tap a product and the brand's store page opens in a new tab.", "点击商品后，会在新标签页打开该品牌商城的销售页面。", "商品を押すと、ブランドショップの販売ページが新しいタブで開きます。"],
+    "결제는 해당 쇼핑몰에서": ["Pay at the store", "在对应商城付款", "お支払いは各ショップで"],
+    "결제, 배송, 교환·환불은 각 쇼핑몰에서 진행돼요. 윤님의 상품 링크로 구매하면 윤님이 쇼핑몰에서 수수료를 받아요.": ["Payment, delivery, exchanges and refunds are handled by each store. When you buy through our links, YUN NIM earns a commission from the store.", "付款、配送、换货与退款由各商城处理。通过 YUN NIM 的商品链接购买时，YUN NIM 会从商城获得佣金。", "お支払い、配送、交換・返金は各ショップで行われます。YUN NIMの商品リンクから購入すると、YUN NIMがショップから手数料を受け取ります。"],
+    "대표이사 윤혜원 (YUN HYE WON)": ["CEO YUN HYE WON", "代表 YUN HYE WON", "代表 YUN HYE WON"],
+    "전화": ["Phone", "电话", "電話"],
+    "이메일": ["Email", "邮箱", "メール"],
+    "전체 상품": ["All products", "全部商品", "全商品"],
+    "이용약관": ["Terms of use", "使用条款", "利用規約"],
+    "개인정보처리방침": ["Privacy policy", "隐私政策", "プライバシーポリシー"],
+    "운영자 페이지": ["Admin", "管理页面", "管理ページ"],
+    "검색": ["Search", "搜索", "検索"],
+    "검색 결과": ["Search results", "搜索结果", "検索結果"],
+    "상품 검색": ["Search products", "搜索商品", "商品検索"],
+    "화장품, 브랜드 검색": ["Search beauty or brand", "搜索美妆、品牌", "コスメ・ブランドを検索"],
+    "광고 안내": ["Ad notice", "广告说明", "広告のご案内"],
+    "기획전": ["Features", "专题", "特集"],
+    "다음 기획전": ["Next feature", "下一个专题", "次の特集"],
+    "이전 기획전": ["Previous feature", "上一个专题", "前の特集"],
+    "많이 찾는 종류": ["Popular types", "热门种类", "よく探される種類"],
+    "뷰티 카테고리": ["Beauty categories", "美妆分类", "ビューティーのカテゴリー"],
+    "윤님 뷰티 매장 첫 화면": ["YUN NIM Beauty home", "YUN NIM 美妆首页", "YUN NIM ビューティーのトップ"],
+    "윤님 홈": ["YUN NIM home", "YUN NIM 首页", "YUN NIM ホーム"],
+    "인기 상품 종류": ["Popular by type", "热门商品种类", "人気アイテムの種類"],
+    "주요 메뉴": ["Main menu", "主菜单", "メインメニュー"],
+    "피부 타입 고르기": ["Choose skin type", "选择肤质", "肌タイプを選ぶ"],
+    "하단 메뉴": ["Footer menu", "底部菜单", "フッターメニュー"],
+    "뷰티 상품": ["Beauty products", "美妆商品", "ビューティー商品"],
+    "브랜드": ["Brand", "品牌", "ブランド"],
+    "카테고리": ["Category", "分类", "カテゴリー"],
+    "피부 타입": ["Skin type", "肤质", "肌タイプ"],
+    "조건에 맞는 상품이 없어요.": ["No products match.", "没有符合条件的商品。", "条件に合う商品がありません。"],
+    "브랜드 필터": ["Filter by brand", "按品牌筛选", "ブランドで絞り込む"],
+    "카테고리 필터": ["Filter by category", "按分类筛选", "カテゴリーで絞り込む"],
+    "피부 타입 필터": ["Filter by skin type", "按肤质筛选", "肌タイプで絞り込む"],
+    "신상품 보기": ["New in", "查看新品", "新着を見る"],
+    "전체 보기": ["View all", "查看全部", "すべて見る"],
+    "전체 둘러보기 (최신순)": ["Browse all (newest first)", "浏览全部（最新优先）", "すべて見る（新着順）"],
+    "메뉴 닫기": ["Close menu", "关闭菜单", "メニューを閉じる"],
+    "카테고리 메뉴": ["Category menu", "分类菜单", "カテゴリーメニュー"],
+    "카테고리 목록": ["Category list", "分类列表", "カテゴリー一覧"],
+    "자동 넘김 멈추기": ["Pause slideshow", "暂停自动播放", "自動再生を止める"],
+    "자동 넘김 시작": ["Start slideshow", "开始自动播放", "自動再生を始める"],
+    "언어 선택": ["Choose language", "选择语言", "言語を選ぶ"],
+    "패션": ["Fashion", "时尚", "ファッション"],
+    "홈·리빙": ["Home & Living", "家居", "ホーム・リビング"],
+    "디지털": ["Digital", "数码", "デジタル"],
+    "홈": ["Home", "首页", "ホーム"],
+    "윤님 홈으로 가기": ["Go to YUN NIM home", "前往 YUN NIM 首页", "YUN NIM ホームへ"],
+    "마이페이지": ["My page", "我的页面", "マイページ"],
+    "전체 둘러보기": ["Browse all", "浏览全部", "すべて見る"],
+    "옷, 브랜드 검색": ["Search clothes or brand", "搜索服装、品牌", "服・ブランドを検索"],
+    "상품, 브랜드 검색": ["Search products or brand", "搜索商品、品牌", "商品・ブランドを検索"],
+    "남성": ["Men", "男士", "メンズ"],
+    "여성": ["Women", "女士", "レディース"],
+    "공용": ["Unisex", "通用", "ユニセックス"],
+    "아우터": ["Outerwear", "外套", "アウター"],
+    "상의": ["Tops", "上衣", "トップス"],
+    "하의": ["Bottoms", "下装", "ボトムス"],
+    "이너웨어": ["Innerwear", "内衣", "インナー"],
+    "액세서리": ["Accessories", "配饰", "アクセサリー"],
+    "코트": ["Coat", "大衣", "コート"],
+    "패딩": ["Puffer", "羽绒服", "ダウン"],
+    "자켓": ["Jacket", "夹克", "ジャケット"],
+    "가디건": ["Cardigan", "开衫", "カーディガン"],
+    "집업": ["Zip-up", "拉链衫", "ジップアップ"],
+    "조끼": ["Vest", "马甲", "ベスト"],
+    "티셔츠": ["T-shirt", "T恤", "Tシャツ"],
+    "셔츠": ["Shirt", "衬衫", "シャツ"],
+    "니트": ["Knit", "针织衫", "ニット"],
+    "맨투맨": ["Sweatshirt", "卫衣", "スウェット"],
+    "후드": ["Hoodie", "连帽衫", "パーカー"],
+    "데님": ["Denim", "牛仔裤", "デニム"],
+    "슬랙스": ["Slacks", "西裤", "スラックス"],
+    "치노": ["Chinos", "休闲裤", "チノパン"],
+    "트레이닝": ["Track pants", "运动裤", "トレーニング"],
+    "반바지": ["Shorts", "短裤", "ショートパンツ"],
+    "스커트": ["Skirt", "半身裙", "スカート"],
+    "러닝": ["Undershirt", "背心", "タンクトップ"],
+    "드로즈": ["Boxer briefs", "平角内裤", "ボクサーパンツ"],
+    "캐미솔": ["Camisole", "吊带", "キャミソール"],
+    "홈웨어": ["Loungewear", "家居服", "ルームウェア"],
+    "모자": ["Hat", "帽子", "帽子"],
+    "머플러": ["Scarf", "围巾", "マフラー"],
+    "벨트": ["Belt", "腰带", "ベルト"],
+    "가방": ["Bag", "包", "バッグ"],
+    "양말": ["Socks", "袜子", "靴下"],
+    "성별": ["Gender", "性别", "性別"],
+    "세부": ["Type", "细分", "種類"],
+    "정렬": ["Sort", "排序", "並び替え"],
+    "인기순": ["Popular", "热门优先", "人気順"],
+    "최신순": ["Newest", "最新优先", "新着順"],
+    "추천": ["Pick", "推荐", "おすすめ"],
+    "패션 카테고리": ["Fashion categories", "时尚分类", "ファッションのカテゴリー"],
+    "매장": ["Stores", "店铺", "ショップ"],
+    "매장 메뉴": ["Store menu", "店铺菜单", "ショップメニュー"],
+    "매장 목록": ["Store list", "店铺列表", "ショップ一覧"],
+    "준비 중": ["Coming soon", "准备中", "準備中"],
+    "매장 둘러보기": ["Explore stores", "逛逛店铺", "ショップを見る"],
+    "들어가기 →": ["Enter →", "进入 →", "入る →"],
+    "지금 열려 있어요": ["Open now", "现已开放", "オープン中"],
+    "아우터, 상의, 하의, 이너웨어, 액세서리": ["Outerwear, tops, bottoms, innerwear, accessories", "外套、上衣、下装、内衣、配饰", "アウター、トップス、ボトムス、インナー、アクセサリー"],
+    "스킨케어, 메이크업, 바디케어, 향수": ["Skincare, makeup, body care, fragrance", "护肤、彩妆、身体护理、香水", "スキンケア、メイク、ボディケア、香水"],
+    "가구, 조명, 주방": ["Furniture, lighting, kitchen", "家具、照明、厨房", "家具、照明、キッチン"],
+    "음향, 컴퓨터, 충전": ["Audio, computers, charging", "音响、电脑、充电", "オーディオ、パソコン、充電"],
+    "가구": ["Furniture", "家具", "家具"],
+    "조명": ["Lighting", "照明", "照明"],
+    "주방": ["Kitchen", "厨房", "キッチン"],
+    "소품": ["Decor", "小物", "雑貨"],
+    "음향": ["Audio", "音响", "オーディオ"],
+    "컴퓨터": ["Computers", "电脑", "パソコン"],
+    "충전": ["Charging", "充电", "充電"],
+    "윤님 패션, 문을 열었어요": ["YUN NIM Fashion is open", "YUN NIM 时尚开业了", "YUN NIM ファッション、オープン"],
+    "여러 쇼핑몰의 옷을 한곳에서 고르고, 마음에 들면 바로 구매처로 가세요.": ["Pick clothes from many stores in one place, then go straight to the seller.", "在一处挑选多家商城的服装，喜欢就直接前往购买。", "いろいろなショップの服をまとめて選んで、気に入ったらそのままショップへ。"],
+    "패션 매장 들어가기": ["Enter Fashion", "进入时尚店", "ファッションへ"],
+    "윤님 뷰티도 열었어요": ["YUN NIM Beauty is open too", "YUN NIM 美妆也开业了", "YUN NIM ビューティーもオープン"],
+    "스킨케어부터 향수까지, 내 피부 타입에 맞는 제품을 골라 보세요.": ["From skincare to fragrance, find what suits your skin type.", "从护肤到香水，挑选适合自己肤质的产品。", "スキンケアから香水まで、肌タイプに合う商品を選んでみてください。"],
+    "뷰티 매장 들어가기": ["Enter Beauty", "进入美妆店", "ビューティーへ"],
+    "지금 많이 찾는 상품": ["What's popular now", "当下热门商品", "いま人気の商品"],
+    "매장마다 인기 있는 상품만 모았어요. 무엇을 살지 고민될 때 먼저 보세요.": ["The most popular picks from every store. Start here if you are not sure what to get.", "汇集各店热门商品。不知道买什么时，先看看这里。", "各ショップの人気商品を集めました。迷ったらまずここから。"],
+    "인기 상품 보기": ["See popular products", "查看热门商品", "人気商品を見る"],
+    "겨울 코트 모음": ["Winter coats", "冬季大衣精选", "冬のコート特集"],
+    "싱글부터 트렌치까지, 오래 입을 코트를 브랜드별로 비교해 보세요.": ["From single-breasted to trench, compare lasting coats by brand.", "从单排扣到风衣，按品牌比较经久耐穿的大衣。", "シングルからトレンチまで、長く着られるコートをブランド別に比べられます。"],
+    "아우터 보러 가기": ["Shop outerwear", "查看外套", "アウターを見る"],
+    "포근한 니트의 계절": ["Cozy knit season", "温暖的针织季", "ぬくもりニットの季節"],
+    "가볍게 걸치는 가디건과 매일 입기 좋은 니트를 모았어요.": ["Easy cardigans and knits you can wear every day.", "汇集轻便开衫与适合每天穿的针织衫。", "さっと羽織れるカーディガンと毎日着たいニットを集めました。"],
+    "상의 보러 가기": ["Shop tops", "查看上衣", "トップスを見る"],
+    "매일 입는 바지": ["Everyday pants", "每天都穿的裤子", "毎日はくパンツ"],
+    "데님, 치노, 슬랙스. 내 스타일에 맞는 바지를 찾아보세요.": ["Denim, chinos, slacks. Find the pair that fits your style.", "牛仔裤、休闲裤、西裤。找到适合自己风格的裤子。", "デニム、チノ、スラックス。自分のスタイルに合う一本を。"],
+    "하의 보러 가기": ["Shop bottoms", "查看下装", "ボトムスを見る"],
+    "나만의 분위기를 만들어가다.": ["Make a mood of your own.", "打造属于自己的氛围。", "自分だけのムードをつくる。"],
+    "이 곳에서 나의 세상을 펼쳐 보세요.": ["Open up your own world here.", "在这里展开属于你的世界。", "ここで自分の世界を広げてみてください。"],
+    "추천 상품 고르기": ["Choose a pick", "选择推荐商品", "おすすめ商品を選ぶ"],
+    "불러오는 중": ["Loading", "加载中", "読み込み中"],
+    "상품 준비 중": ["Products coming soon", "商品准备中", "商品準備中"],
+    "가격은 구매처에서 확인": ["See price at store", "价格请在商城查看", "価格はショップで確認"],
+    "상품을 불러오는 중이에요…": ["Loading products…", "正在加载商品…", "商品を読み込んでいます…"],
+    "상품을 불러오지 못했어요. 잠시 후 새로고침해 주세요.": ["Could not load products. Please refresh in a moment.", "无法加载商品，请稍后刷新。", "商品を読み込めませんでした。しばらくしてから再読み込みしてください。"],
+    "아직 등록된 상품이 없어요.": ["No products yet.", "还没有商品。", "まだ商品がありません。"],
+    "무드별 모아보기": ["Shop by mood", "按风格选购", "ムードで選ぶ"],
+    "좋아하는 분위기를 고르면 어울리는 옷만 모아 보여줘요": ["Pick a mood to see clothes that match", "选择喜欢的风格，只显示相配的服装", "好きな雰囲気を選ぶと、合う服だけを表示します"],
+    "무드 고르기": ["Choose a mood", "选择风格", "ムードを選ぶ"],
+    "미니멀": ["Minimal", "极简", "ミニマル"],
+    "포근한": ["Cozy", "温暖", "ぬくもり"],
+    "빈티지": ["Vintage", "复古", "ヴィンテージ"],
+    "스트릿": ["Street", "街头", "ストリート"],
+    "군더더기 없이 단정하게": ["Clean and simple", "干净利落", "すっきりシンプルに"],
+    "부드럽고 따뜻하게": ["Soft and warm", "柔软温暖", "やわらかく暖かく"],
+    "오래 쓴 듯 자연스럽게": ["Naturally worn-in", "自然做旧", "使い込んだように自然に"],
+    "자유롭고 눈에 띄게": ["Free and bold", "自由醒目", "自由に目立つ"],
+    "마음에 드는 옷 고르기": ["Pick clothes you like", "挑选喜欢的服装", "気に入った服を選ぶ"],
+    "종류와 브랜드로 골라서 여러 쇼핑몰의 옷을 한눈에 볼 수 있어요.": ["Filter by type and brand to see clothes from many stores at a glance.", "按种类和品牌筛选，一览多家商城的服装。", "種類やブランドで絞り込んで、いろいろなショップの服を一度に見られます。"],
+    "마음에 드는 상품 고르기": ["Pick a product you like", "挑选喜欢的商品", "気に入った商品を選ぶ"],
+    "매장별로 나눠서 여러 쇼핑몰의 상품을 한눈에 볼 수 있어요.": ["See products from many stores at a glance, sorted by store.", "按店铺分类，一览多家商城的商品。", "ショップ別に分けて、いろいろなショップの商品を一度に見られます。"],
+    "누르면 판매처가 새 탭으로 열려요": ["Tap to open the store in a new tab", "点击后在新标签页打开商城", "押すとショップが新しいタブで開きます"],
+    "눈 멈추기": ["Pause the snow", "暂停下雪", "雪を止める"],
+    "눈 내리기": ["Let it snow", "开始下雪", "雪を降らせる"],
+    "꽃잎 멈추기": ["Pause the petals", "暂停花瓣", "花びらを止める"],
+    "꽃잎 날리기": ["Let petals fall", "飘落花瓣", "花びらを散らす"],
+    "물방울 멈추기": ["Pause the bubbles", "暂停水泡", "水の泡を止める"],
+    "물방울 띄우기": ["Float bubbles", "升起水泡", "水の泡を浮かべる"],
+    "낙엽 멈추기": ["Pause the leaves", "暂停落叶", "落ち葉を止める"],
+    "낙엽 날리기": ["Let leaves fall", "飘落树叶", "落ち葉を舞わせる"],
+    "마음에 드는 상품을 저장해 두고, 어느 기기에서든 다시 볼 수 있어요.": ["Save what you like and see it again on any device.", "收藏喜欢的商品，在任何设备上都能再次查看。", "気に入った商品を保存して、どの端末からでも見られます。"],
+    "시범 운영 중이에요.": ["This is a trial run.", "目前为试运营。", "試験運営中です。"],
+    "일부 계정은 아직 로그인이 안 될 수 있어요.": ["Some accounts may not be able to log in yet.", "部分账号可能暂时无法登录。", "一部のアカウントはまだログインできない場合があります。"],
+    "지금 앱에서는 구글 로그인이 막혀 있어요.": ["Google login is blocked inside this app.", "此应用内无法使用 Google 登录。", "このアプリ内ではGoogleログインが使えません。"],
+    "크롬이나 사파리에서 열어 주세요.": ["Please open it in Chrome or Safari.", "请用 Chrome 或 Safari 打开。", "ChromeかSafariで開いてください。"],
+    "다른 브라우저로 열기": ["Open in another browser", "用其他浏览器打开", "別のブラウザで開く"],
+    "Google로 계속하기": ["Continue with Google", "使用 Google 继续", "Googleで続ける"],
+    "처음이라면 자동으로 가입돼요. 계속하면": ["New here? You will be signed up automatically. By continuing, you agree to the", "首次使用将自动注册。继续即表示您同意", "はじめての方は自動的に登録されます。続けると"],
+    "과": [" and the", "和", "と"],
+    "에 동의하게 돼요. 만 14세 이상만 가입할 수 있어요.": [". You must be 14 or older to join.", "。仅限年满 14 周岁的用户注册。", "に同意したことになります。満14歳以上の方のみ登録できます。"],
+    "로그인 없이 둘러보기": ["Browse without logging in", "不登录直接浏览", "ログインせずに見る"],
+    "로그인하는 중이에요…": ["Logging in…", "正在登录…", "ログインしています…"],
+    "회원 정보를 불러오지 못했어요. 새로고침해 주세요.": ["Could not load your account. Please refresh.", "无法加载会员信息，请刷新。", "会員情報を読み込めませんでした。再読み込みしてください。"],
+    "로그아웃": ["Log out", "退出登录", "ログアウト"],
+    "로그인하면 볼 수 있어요.": ["Log in to see this.", "登录后即可查看。", "ログインすると見られます。"],
+    "로그인하기": ["Log in", "登录", "ログインする"],
+    "불러오는 중이에요…": ["Loading…", "加载中…", "読み込んでいます…"],
+    "회원": ["Member", "会员", "会員"],
+    "님": ["", "", "さん"],
+    "찜한 상품": ["Saved items", "收藏的商品", "お気に入り"],
+    "하트를 누르면 목록에서 빠져요": ["Tap the heart to remove", "点击爱心即可移除", "ハートを押すと外れます"],
+    "아직 찜한 상품이 없어요.": ["No saved items yet.", "还没有收藏的商品。", "まだお気に入りがありません。"],
+    "상품 둘러보기": ["Browse products", "浏览商品", "商品を見る"],
+    "최근 본 상품": ["Recently viewed", "最近浏览", "最近見た商品"],
+    "구매처로 이동했던 상품이에요": ["Products you opened at the store", "曾前往商城查看的商品", "ショップへ移動した商品です"],
+    "기록 지우기": ["Clear history", "清除记录", "履歴を消す"],
+    "최근 본 상품이 없어요.": ["Nothing viewed recently.", "没有最近浏览的商品。", "最近見た商品がありません。"],
+    "관심 브랜드": ["Favorite brands", "关注的品牌", "お気に入りブランド"],
+    "브랜드를 고르면 새 상품을 여기서 모아 볼 수 있어요": ["Pick brands to see their new products here", "选择品牌后，可在这里集中查看新品", "ブランドを選ぶと、新着をここでまとめて見られます"],
+    "관심 브랜드 고르기": ["Choose favorite brands", "选择关注的品牌", "お気に入りブランドを選ぶ"],
+    "아직 등록된 브랜드가 없어요.": ["No brands yet.", "还没有品牌。", "まだブランドがありません。"],
+    "내 사이즈": ["My sizes", "我的尺码", "マイサイズ"],
+    "쇼핑몰에서 사이즈를 고를 때 참고하세요. 브랜드마다 조금씩 달라요": ["A handy note for choosing sizes. Every brand fits a little differently", "在商城选尺码时可作参考，各品牌略有不同", "ショップでサイズを選ぶときの参考に。ブランドごとに少し違います"],
+    "하의 (허리, 인치)": ["Bottoms (waist, inches)", "下装（腰围，英寸）", "ボトムス（ウエスト、インチ）"],
+    "선택 안 함": ["Not set", "未选择", "選択しない"],
+    "회원 탈퇴": ["Delete account", "注销账号", "退会"],
+    "찜, 최근 본 상품, 관심 브랜드, 사이즈와 계정이 모두 지워지고 되돌릴 수 없어요.": ["Your saved items, history, brands, sizes and account will all be deleted. This cannot be undone.", "收藏、最近浏览、关注的品牌、尺码和账号将全部删除，且无法恢复。", "お気に入り、最近見た商品、ブランド、サイズ、アカウントがすべて削除され、元に戻せません。"],
+    "탈퇴하면 저장한 내용이 모두 지워져요.": ["Deleting your account erases everything you saved.", "注销后，已保存的内容将全部删除。", "退会すると保存した内容がすべて消えます。"],
+    "취소": ["Cancel", "取消", "キャンセル"],
+    "탈퇴하고 모두 지우기": ["Delete everything", "注销并全部删除", "退会してすべて消す"],
+    "로그인을 취소했어요.": ["Login canceled.", "已取消登录。", "ログインをキャンセルしました。"],
+    "로그인하지 못했어요. 다시 시도해 주세요.": ["Could not log in. Please try again.", "登录失败，请重试。", "ログインできませんでした。もう一度お試しください。"],
+    "저장하지 못했어요. 잠시 후 다시 해 주세요.": ["Could not save. Please try again in a moment.", "保存失败，请稍后重试。", "保存できませんでした。しばらくしてからお試しください。"],
+    "잠시 후 다시 눌러 주세요.": ["Please try again in a moment.", "请稍后再试。", "しばらくしてからもう一度押してください。"],
+    "구글 로그인이 아직 준비되지 않았어요.": ["Google login is not ready yet.", "Google 登录尚未准备好。", "Googleログインはまだ準備できていません。"],
+    "로그인하면 찜할 수 있어요.": ["Log in to save items.", "登录后即可收藏。", "ログインするとお気に入りに追加できます。"],
+    "로그아웃했어요.": ["Logged out.", "已退出登录。", "ログアウトしました。"],
+    "탈퇴했어요. 저장한 내용을 모두 지웠어요.": ["Your account and saved data were deleted.", "已注销，保存的内容已全部删除。", "退会しました。保存した内容をすべて削除しました。"],
+    "탈퇴하지 못했어요. 잠시 후 다시 해 주세요.": ["Could not delete your account. Please try again in a moment.", "注销失败，请稍后重试。", "退会できませんでした。しばらくしてからお試しください。"],
+    "저장했어요.": ["Saved.", "已保存。", "保存しました。"],
+    "일부 내용은 아직 정하는 중이고, 확정되면 이 화면에 알려요.": ["Some details are still being decided and will be posted here once final.", "部分内容仍在确定中，确定后将在此页面公布。", "一部の内容はまだ検討中で、決まり次第この画面でお知らせします。"]
+  };
+  var L3 = { en: 0, zh: 1, ja: 2 };
+  function pickL(list) { return list[L3[lang]]; }
+  /* 숫자나 이름이 끼어 있는 문장 */
+  var RULES = [
+    [/^([\d,]+)원$/, ['₩$1', '₩$1', '₩$1']],
+    [/^(\d+)개 상품$/, ['$1 products', '$1 件商品', '$1点']],
+    [/^(\d+)개$/, ['$1 items', '$1 件', '$1件']],
+    [/^'(.*)' 검색 결과 (\d+)개$/, ["$2 results for '$1'", "'$1' 的搜索结果 $2 个", "'$1' の検索結果 $2件"]],
+    [/^'(.*)'에 맞는 상품이 없어요\. 다른 말로 찾아보세요\.$/, ["Nothing matches '$1'. Try another word.", "没有与 '$1' 相符的商品。请换个词试试。", "'$1' に合う商品がありません。別の言葉で探してみてください。"]],
+    [/^(.*), (.*) 판매 페이지로 이동 \(새 탭\)$/, ['Go to the store page for $1, $2 (new tab)', '前往 $1，$2 的销售页面（新标签页）', '$1、$2 の販売ページへ（新しいタブ）']],
+    [/^(.*) 찜하기$/, ['Save $1', '收藏 $1', '$1 をお気に入りに追加']],
+    [/^(.*) 보기$/, ['View $1', '查看 $1', '$1 を見る']],
+    [/^주소: (.*)$/, ['Address: $1', '网址：$1', 'アドレス：$1']]
+  ];
+  /* {}에는 표에서 찾은 말이 들어가요 */
+  var FRAMES = [
+    [/^윤님 (.+) 인기 상품$/, ['Popular in {}', '{}热门商品', '{}の人気アイテム']],
+    [/^윤님 (.+) 매장 첫 화면$/, ['YUN NIM {} home', 'YUN NIM {}首页', 'YUN NIM {}のトップ']],
+    [/^윤님 (.+) 더보기$/, ['See more from {}', '查看更多{}商品', '{}をもっと見る']],
+    [/^윤님 (.+)$/, ['YUN NIM {}', 'YUN NIM {}', 'YUN NIM {}']],
+    [/^아직 (.+) 상품이 없어요\.$/, ['No {} products yet.', '还没有{}商品。', 'まだ{}の商品がありません。']],
+    [/^(.+) 신상품 보기$/, ['{}: new in', '{}新品', '{}の新着を見る']],
+    [/^(.+) 전체 보기$/, ['{}: view all', '{}全部', '{}をすべて見る']],
+    [/^(.+) 필터$/, ['Filter by {}', '按{}筛选', '{}で絞り込む']],
+    [/^(.+) 상품$/, ['{}', '{}商品', '{}の商品']]
+  ];
+  function tr(t) {
+    if (lang === 'ko') return t;
+    if (DICT.hasOwnProperty(t)) return pickL(DICT[t]);
+    var i, m;
+    for (i = 0; i < FRAMES.length; i++) if ((m = FRAMES[i][0].exec(t)) && DICT.hasOwnProperty(m[1])) return pickL(FRAMES[i][1]).replace('{}', function () { return pickL(DICT[m[1]]); });
+    if (t.indexOf(' · ') > -1) return t.split(' · ').map(tr).join(' · ');
+    if (t.indexOf('님 · ') === 0) return pickL(DICT['님']) + t.slice(1);
+    for (i = 0; i < RULES.length; i++) if (RULES[i][0].test(t)) return t.replace(RULES[i][0], pickL(RULES[i][1]));
+    return t;
+  }
+  var KO = /[가-힣]/;
+  function trNode(n) {
+    if (n.nodeType === 3) {
+      var v = n.nodeValue, t = v.trim();
+      if (KO.test(t) && !(n.parentElement && n.parentElement.closest('[translate="no"]'))) { var w = tr(t); if (w !== t) n.nodeValue = v.replace(t, function () { return w; }); }
+      return;
+    }
+    if (n.nodeType !== 1 || n.getAttribute('translate') === 'no') return;
+    ['aria-label', 'placeholder', 'title'].forEach(function (a) { var v = n.getAttribute(a); if (v && KO.test(v)) { var w = tr(v); if (w !== v) n.setAttribute(a, w); } });
+    if (n.hasAttribute('data-raw')) return;
+    for (var c = n.firstChild; c; c = c.nextSibling) trNode(c);
+  }
+  var LANG_FONT = { zh: 'Noto+Sans+SC', ja: 'Noto+Sans+JP' };
+  function applyLang() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.title = lang === 'ko' ? '윤님' : 'YUN NIM';
+    if (LANG_FONT[lang] && !document.getElementById('gf-' + lang)) {
+      var f = document.createElement('link');
+      f.id = 'gf-' + lang; f.rel = 'stylesheet';
+      f.href = 'https://fonts.googleapis.com/css2?family=' + LANG_FONT[lang] + ':wght@400;500;700;900&display=swap';
+      document.head.appendChild(f);
+    }
+  }
+  function setLang(v) {
+    lang = L3.hasOwnProperty(v) ? v : 'ko';
+    keep('yunnim-lang', lang === 'ko' ? '' : lang);
+    applyLang();
+    render();
+    sceneBtn();
+    var sel = document.getElementById('lang');
+    if (sel) sel.focus({ preventScroll: true });
+  }
+  applyLang();
+  new MutationObserver(function (list) {
+    if (lang === 'ko') return;
+    list.forEach(function (m) { if (m.type === 'attributes') trNode(m.target); else m.addedNodes.forEach(trNode); });
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'title'] });
+
   function render() {
     var parts = location.hash.slice(1).split('?');
     var route = parts[0] || 'home';
     var body;
     if (route === 'login' && !memberOn) { keep('yunnim-login-test', '1'); memberOn = true; startMember(); }
-    if (route === 'browse') body = viewBrowse();
+    var k = shopAt(route);
+    if (k && route === SHOPS[k].fresh) body = viewBrowse(k);
     else if (route === 'login') body = viewLogin();
     else if (route === 'my' && memberOn) body = viewMy();
     else if (DOCS[route]) body = viewDoc(route);
     else if (ROUTES[route]) body = viewList(route, parts[1] || '');
-    else if (route === 'fashion') body = viewFashion();
+    else if (k) body = viewShop(k);
     else { route = 'home'; body = viewHome(); }
     /* 검색하는 중에 상품 목록이 도착해도 입력하던 곳을 잃지 않게 해요 */
     var q = document.getElementById('q'), typing = q && document.activeElement === q, at = typing ? q.selectionStart : 0;
-    app.innerHTML = header(route) + adBar(route) + '<div id="found" role="status">' + (route === 'home' || route === 'fashion' ? foundHtml() : '') + '</div>' + body + footer(route);
+    document.body.className = k ? 's-' + k : '';
+    scene(k);
+    app.innerHTML = header(route) + adBar(route) + '<div id="found" role="status">' + (route === 'home' || route === k ? foundHtml() : '') + '</div>' + body + footer(route);
     q = typing && document.getElementById('q');
     if (q) { q.focus({ preventScroll: true }); try { q.setSelectionRange(at, at); } catch (e) {} }
   }
@@ -950,26 +1530,26 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
   var drawer = document.getElementById('drawer');
   function menuHref(key, extra) {
     var q = new URLSearchParams(extra);
-    if (ctx.menu.gender !== '전체') q.set('g', ctx.menu.gender);
+    if (ctx.menu.gender !== '전체' && shopAt(key) === 'fashion') q.set('g', ctx.menu.gender);
     var s = q.toString();
     return '#' + key + (s ? '?' + s : '');
   }
   function menuBody() {
-    var m = ctx.menu;
+    var m = ctx.menu, X = SHOPS[shopAt(routeNow())], fashion = X.name === FASHION, list = X.menu;
     function tab(k, v) { return '<button type="button" class="' + (k === 'gender' ? 'mg' : 'mr') + '" data-act="mset" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (m[k] === v) + '">' + v + '</button>'; }
-    return '<div class="mgs" role="group" aria-label="성별">' + GENDERS.map(function (v) { return tab('gender', v); }).join('') + '</div>' +
-      '<div class="mcols"><nav class="mrail" aria-label="카테고리 목록">' + ['전체'].concat(MENU.map(function (c) { return c.name; })).map(function (v) { return tab('cat', v); }).join('') + '</nav><div class="mlist">' +
-      (m.cat === '전체' ? '<a class="mline" href="#browse">전체 둘러보기 (최신순)</a>' : '') +
-      MENU.filter(function (c) { return m.cat === '전체' || c.name === m.cat; }).map(function (c) {
+    return (fashion ? '<div class="mgs" role="group" aria-label="성별">' + GENDERS.map(function (v) { return tab('gender', v); }).join('') + '</div>' : '') +
+      '<div class="mcols"><nav class="mrail" aria-label="카테고리 목록">' + ['전체'].concat(list.map(function (c) { return c.name; })).map(function (v) { return tab('cat', v); }).join('') + '</nav><div class="mlist">' +
+      (m.cat === '전체' ? '<a class="mline" href="#' + X.fresh + '">전체 둘러보기 (최신순)</a>' : '') +
+      list.filter(function (c) { return m.cat === '전체' || c.name === m.cat; }).map(function (c) {
         return '<section aria-label="' + c.name + '"><h3>' + c.name + '</h3><div class="mtwo">' +
           '<a class="mline" href="' + esc(menuHref(c.key, { sort: 'new' })) + '" aria-label="' + c.name + ' 신상품 보기">신상품 보기</a>' +
           '<a class="mline" href="' + esc(menuHref(c.key, {})) + '" aria-label="' + c.name + ' 전체 보기">전체 보기</a></div><div class="mgrid">' +
-          c.subs.filter(function (b) { return m.gender === '전체' || !b.g || b.g === m.gender; }).map(function (b) {
+          c.subs.filter(function (b) { return !fashion || m.gender === '전체' || !b.g || b.g === m.gender; }).map(function (b) {
             return '<a class="msub" href="' + esc(menuHref(c.key, { sub: b.name })) + '"><span class="mic"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="' + b.d + '"/></svg></span>' + b.name + '</a>';
           }).join('') + '</div></section>';
       }).join('') + '</div></div>';
   }
-  /* 홈에서는 매장 목록, 다른 화면에서는 패션 카테고리가 나와요 */
+  /* 매장 밖에서는 매장 목록, 매장 안에서는 그 매장의 카테고리가 나와요 */
   function storeMenu() {
     return '<nav class="stores" aria-label="매장 목록">' + STORES.map(function (t) {
       var inner = icon(t.icon, 30, 2) + '윤님 ' + t.name;
@@ -977,7 +1557,8 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
     }).join('') + '</nav>';
   }
   function openMenu() {
-    var r = routeNow(), home = !(ROUTES[r] || DOCS[r] || ['browse', 'login', 'my', 'fashion'].indexOf(r) > -1);
+    var k = shopAt(routeNow()), home = !k;
+    if (ctx.menu.shop !== k) { ctx.menu.shop = k; ctx.menu.cat = '전체'; ctx.menu.gender = '전체'; }
     ctx.menu.open = true;
     drawer.innerHTML = '<div class="mwrap" role="dialog" aria-modal="true" aria-label="' + (home ? '매장 메뉴' : '카테고리 메뉴') + '"><div class="mdim" data-act="mclose"></div><div class="mpanel">' +
       '<div class="mhead"><h2 class="hd">' + (home ? '매장' : '카테고리') + '</h2><button type="button" class="mx" data-act="mclose" aria-label="메뉴 닫기"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3L19 19M19 3L3 19"/></svg></button></div>' +
@@ -1010,14 +1591,17 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
       if (to) to.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
       return;
     }
-    if (act === 'tab' || act === 'mood') {
-      ctx[act] = el.getAttribute('data-v');
+    if (act === 'tab' || act === 'pick') {
+      var sk = shopAt(routeNow()), v = el.getAttribute('data-v');
+      if (act === 'tab') ctx.tab = v; else ctx.pick[sk] = v;
       document.querySelectorAll('[data-act="' + act + '"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === el)); });
       var line = document.getElementById(act + 'row');
-      line.innerHTML = act === 'tab' ? tabRow() : moodRow();
+      line.innerHTML = act === 'tab' ? tabRow(SHOPS[sk]) : pickRow(SHOPS[sk], sk);
       line.scrollLeft = 0;
       return;
     }
+    if (act === 'korean') { setLang('ko'); return; }
+    if (act === 'scene') { toggleScene(); return; }
     if (act === 'play') { setPlaying(!playing); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'mclose') { closeMenu(true); return; }
@@ -1036,8 +1620,17 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
       return;
     }
   });
+  /* 이미 그 화면이면 로고를 눌렀을 때 맨 위로 올라가요 */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.logo, a.shopname');
+    if (!a || a.getAttribute('href') !== '#' + routeNow() || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+  document.addEventListener('change', function (e) { if (e.target.id === 'lang') setLang(e.target.value); });
   window.addEventListener('hashchange', function () {
     closeMenu(false);
+    ctx.tab = '전체';
     M.leaving = false;
     ctx.q = ''; ctx.ban = 0; ctx.ad = 0;
     /* 찜하려다 로그인을 그만두고 다른 곳으로 가면 잊어요 */
