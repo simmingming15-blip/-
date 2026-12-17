@@ -255,9 +255,8 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
 .topbar .homebtn:hover{text-decoration:underline !important}
 .se-b{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.se-p{animation-play-state:paused !important}.se-b{display:none}}
-/* ---- 홈 버튼, 언어 ---- */
+/* ---- 언어 ---- */
 nav.main{align-items:center}
-nav.main a.homebtn{justify-content:center;gap:6px;padding:0 14px;border:1px solid var(--accent);border-radius:22px;color:var(--accent);font-weight:700}
 .lang{display:inline-flex;align-items:center;gap:6px;min-height:44px;position:relative}
 .lang b{display:none}
 .lang select{min-height:44px;border:0;background:transparent;font-size:15px;font-weight:500;cursor:pointer}
@@ -274,8 +273,6 @@ html[lang|=zh] body *,html[lang=ja] body *{word-break:normal}
 .search input{min-height:42px}
 nav.main{gap:0 10px}
 nav.main a.wide{display:none}
-nav.main a.homebtn{width:40px;min-height:40px;padding:0;gap:0}
-nav.main a.homebtn span{font-size:0}
 .lang{gap:3px;font-size:13px}
 .lang b{display:inline}
 .lang select{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}
@@ -507,7 +504,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   function header(route) {
     var k = shopAt(route), X = SHOPS[k], first = route === 'home' || route === k;
     var logo = X ? '<a class="logo hd" href="#' + k + '" aria-label="윤님 ' + X.name + ' 매장 첫 화면">' : '<a class="logo hd" href="#home" aria-label="윤님 홈">';
-    var links = X ? '<a class="homebtn" href="#home" aria-label="윤님 홈으로 가기" title="윤님 홈으로 가기"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11L12 3L21 11M5.5 9V20H18.5V9M10 20V14H14V20"/></svg><span>홈</span></a>' +
+    var links = X ? '<a class="homebtn" href="#home" aria-label="윤님 홈으로 가기" title="윤님 홈으로 가기">홈</a>' +
         (first ? '' : '<a class="wide" href="#' + k + '">' + X.name + '</a><a class="wide" href="#' + X.fresh + '">전체 둘러보기</a><a class="wide" href="#' + X.all + '">전체 상품</a>')
       : openStores().map(function (t) { return '<a href="#' + t.key + '">' + t.name + '</a>'; }).join('');
     return '<div class="topbar"><header class="top"><div class="wrap"><div class="brandbox">' + logo + '<span>YUN</span><span>NIM</span></a>' +
