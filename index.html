@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title id="app-title">윤님</title>
-<meta name="description" content="여러 의류 브랜드의 상품을 모아 보여주고, 누르면 각 쇼핑몰의 판매 페이지로 연결해 주는 쇼핑 모음 사이트입니다. 흰 배경에 검은 테두리를 쓴 미니멀한 디자인이고, 남성, 여성, 아우터, 이너웨어 같은 카테고리별 인기 상품을 보여줍니다. 운영자가 상품 링크를 등록합니다.">
+<meta name="description" content="여러 쇼핑몰의 상품을 모아 보여주고, 누르면 각 쇼핑몰의 판매 페이지로 연결해 주는 쇼핑 모음 사이트입니다. 윤님 패션 매장이 열려 있어요.">
 <link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style id="app-style">
 /* Layout: header with stacked YUN/NIM logo, hero (text + spotlight card), product rows by category, how-to band, black footer.
@@ -88,7 +88,6 @@ footer.bottom .fl{flex:1 1 280px;display:flex;flex-direction:column;gap:8px}
 .flink{color:var(--inv);font-size:14px;text-decoration:none}
 .biz{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-style:normal;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
 .ad{border-bottom:1px solid var(--line);background:var(--soft)}
-.ad p{margin:0;padding:10px 0;font-size:14px;line-height:1.6;word-break:keep-all}
 footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .menubtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:transparent;font-size:15px;font-weight:700;cursor:pointer}
 .menu-open{overflow:hidden}
@@ -152,6 +151,82 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 #toast.on{visibility:visible}
 @media (prefers-reduced-motion:no-preference){.hcard.in>*{animation:hin .45s ease}@keyframes hin{from{opacity:0;transform:translateX(16px)}}}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .12s ease}.card:hover{transform:translateY(-2px)}}
+/* ---- 윤님 홈(매장 입구)과 패션 매장 ---- */
+.brandbox{display:flex;align-items:center;gap:16px}
+.shopname{display:inline-flex;align-items:center;min-height:44px;padding-left:16px;border-left:1px solid var(--line);font-size:24px;font-weight:700;text-decoration:none}
+.search{flex:1 1 260px;max-width:440px;display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.search:focus-within{outline:3px solid var(--fg);outline-offset:2px}
+.search input{flex:1 1 0;min-width:0;min-height:46px;padding:0 14px;border:0;background:var(--bg);outline:none;-webkit-appearance:none;appearance:none}
+.search button{width:50px;padding:0;border:0;background:var(--fg);color:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.found{padding-top:32px;padding-bottom:40px;display:flex;flex-direction:column;gap:20px}
+.found p{margin:0;font-size:18px;font-weight:700}
+.subnav{background:var(--fg)}
+.subnav .wrap{display:flex;gap:0 28px;overflow-x:auto}
+.subnav a{flex:none;display:inline-flex;align-items:center;min-height:48px;color:var(--bg);font-size:15px;font-weight:700;text-decoration:none}
+.subnav a:hover{text-decoration:underline}
+.subnav a:focus-visible{outline-color:var(--bg);outline-offset:-4px}
+.ad .wrap{display:flex;align-items:center;gap:0 14px;font-size:14px;line-height:1.4}
+.ad b.tag{flex:none}
+#adslot{flex:1 1 0;min-width:0;min-height:44px;overflow:hidden;display:flex;align-items:center}
+#adslot p{margin:0;word-break:keep-all}
+.adlink{display:flex;align-items:center;gap:8px;min-height:44px;max-width:100%;text-decoration:none;white-space:nowrap}
+.adlink img{flex:none;width:28px;height:34px;object-fit:cover;border-radius:2px}
+.adlink span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.adlink b,.adlink i{flex:none;font-style:normal}
+.adlink:hover span{text-decoration:underline}
+.adlink:focus-visible{outline-offset:-3px}
+.banner{color:#fff}
+.banner :focus-visible{outline-color:#fff}
+.banner .wrap{padding-block:40px 32px;display:flex;flex-direction:column;gap:16px}
+.slide{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 48px;min-height:320px}
+.slide .txt{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.slide h2{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.25;font-weight:900;word-break:keep-all}
+.slide p{margin:0;font-size:18px;line-height:1.7;max-width:400px;word-break:keep-all}
+.slide svg{flex:0 1 520px;min-width:0;width:100%;height:auto}
+.slide .go2{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:0;background:#fff;color:#000;border-radius:4px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+.bctl{display:flex;align-items:center;gap:8px}
+.bctl b{margin-right:auto;font-size:15px}
+.bctl button{width:44px;height:44px;padding:0;border:1px solid #fff;border-radius:4px;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bctl button:hover{background:#fff;color:#000}
+.doors{padding-top:48px;display:flex;flex-direction:column;gap:24px;scroll-margin-top:8px}
+.doors h2{margin:0;font-size:28px;line-height:1.3;font-weight:700}
+.drow{display:flex;flex-wrap:wrap;gap:16px}
+.door{flex:2 1 420px;max-width:100%;min-height:208px;padding:22px 24px;border-radius:4px;text-decoration:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.door .dt{display:flex;flex-direction:column;gap:8px;align-self:stretch;flex:1 1 180px;font-size:15px;word-break:keep-all}
+.door .dn{font-size:34px;line-height:1.2;font-weight:900}
+.door .dg{margin-top:auto;font-weight:700}
+.door:hover .dg{text-decoration:underline}
+.door svg{flex:0 1 230px;min-width:0;width:100%;height:auto}
+.dopen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px}
+.dsoon{flex:3 1 420px;max-width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:16px}
+.doors>.dsoon{flex:none}
+.soon{border:1px solid var(--line);border-radius:4px;padding:18px;min-height:176px;display:flex;flex-direction:column;gap:6px;background:var(--soft);font-size:14px;word-break:keep-all}
+.soon b{margin-top:auto;font-size:20px}
+.soon i{font-style:normal;font-weight:700;color:#595959}
+@media (max-width:640px){.dsoon{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.soon{padding:12px;min-height:150px}.soon b{font-size:17px}.dopen .door{min-height:0;flex-wrap:nowrap}.dopen .door .dt{flex:1 1 0}.dopen .door .dn{font-size:26px}.dopen .door svg{flex:0 0 38%}.slide{min-height:0}}
+.quick{padding-block:40px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:20px 8px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:700;text-decoration:none}
+.quick span{width:100%;max-width:84px;aspect-ratio:1/1;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.quick svg{width:52%;height:52%}
+.quick a:hover span{background:var(--fg);color:var(--bg)}
+.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:16px}
+.moodbtn{padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg);text-align:left;cursor:pointer;display:flex;flex-direction:column}
+.moodbtn svg{display:block;width:100%;height:130px}
+.moodbtn span{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px;font-size:13px;word-break:keep-all}
+.moodbtn b{font-size:18px}
+.moodbtn:hover{outline:2px solid var(--fg)}
+.moodbtn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+.stores{flex:1 1 0;min-height:0;overflow-y:auto;border-top:1px solid var(--line);padding:8px clamp(16px,2vw,28px) 48px}
+.store{display:flex;align-items:center;gap:14px;min-height:72px;border-bottom:1px solid var(--line);font-size:17px;font-weight:700;text-decoration:none}
+.store svg{flex:none}
+.store i{margin-left:auto;font-style:normal;font-size:14px;color:#595959}
+.store .arrow{margin-left:auto}
+a.store:hover{background:var(--soft)}
+/* 화살표는 마우스를 올렸을 때 나타나요. 휴대폰은 마우스가 없어서 항상 보여요. */
+@media (hover:hover){.store .arrow{opacity:0;transform:translateX(-12px)}}
+a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX(-6px)}
+@media (prefers-reduced-motion:no-preference){.store .arrow{transition:opacity .15s,transform .15s}.slide.in{animation:hin2 .5s ease}#adslot.mv>*{animation:adup .4s ease}@keyframes hin2{from{opacity:0;transform:translateX(16px)}}@keyframes adup{from{opacity:0;transform:translateY(100%)}}}
 </style>
 </head>
 <body>
@@ -172,7 +247,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     bottoms: { t: '하의', c: '하의' },
     acc: { t: '액세서리', c: '액세서리' }
   };
-  var SECTIONS = ['men', 'women', 'outer', 'inner', 'tops', 'bottoms', 'acc'];
   var GENDERS = ['전체', '남성', '여성'];
   var CATS = ['아우터', '상의', '하의', '이너웨어', '액세서리'];
   /* 메뉴에 나오는 세부 카테고리와 아이콘. 이름은 Code.gs의 SUBS와 같아야 해요. g가 있으면 그 성별에서만 보여요. */
@@ -215,6 +289,44 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     ] }
   ];
 
+  /* ---- 매장 ----
+     open을 true로 바꾸면 홈에서 큰 칸으로 바뀌고, 메뉴에서 눌러지고, 인기 상품 줄이 생겨요.
+     그 전에 key 이름으로 매장 페이지(예: #living)를 만들어야 해요. name은 Code.gs의 STORES와 같아야 해요. */
+  var STORES = [
+    { name: '패션', key: 'fashion', open: true, text: '아우터, 상의, 하의, 이너웨어, 액세서리', bg: '#1F3350', fg: '#FFFFFF',
+      icon: 'M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6M18 6L24 20L30 6M24 20V44M18 6H30M20 27h.01M20 33h.01',
+      art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M96 250V66H384V250" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M158 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M240 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M322 66V82" stroke="#FFFFFF" stroke-width="5"/><path transform="translate(102 66) scale(2.35)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path transform="translate(186 62) scale(2.25)" d="M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8C28 13 20 13 18 8Z" fill="#FFFFFF"/><path transform="translate(268 68) scale(2.25)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/>' },
+    { name: '홈·리빙', key: 'living', open: false, text: '가구, 조명, 주방', bg: '#5A2E2E', fg: '#FFFFFF',
+      icon: 'M17 6H31L38 22H10ZM24 22V40M14 42H34',
+      art: '<rect x="90" y="250" width="300" height="10" fill="#FFFFFF"/><rect x="118" y="118" width="6" height="126" rx="0" fill="#FFFFFF"/><path d="M98 120L110 70H132L144 120Z" fill="#F2D9A8"/><rect x="104" y="242" width="34" height="8" rx="0" fill="#FFFFFF"/><rect x="172" y="150" width="190" height="66" rx="10" fill="#F2D9A8"/><rect x="160" y="176" width="28" height="60" rx="8" fill="#FFFFFF"/><rect x="346" y="176" width="28" height="60" rx="8" fill="#FFFFFF"/><rect x="188" y="196" width="158" height="40" rx="4" fill="#FFFFFF"/><rect x="174" y="236" width="8" height="14" rx="0" fill="#F2D9A8"/><rect x="352" y="236" width="8" height="14" rx="0" fill="#F2D9A8"/><rect x="214" y="164" width="42" height="34" rx="4" fill="#5A2E2E"/><rect x="278" y="164" width="42" height="34" rx="4" fill="#5A2E2E"/>' },
+    { name: '디지털', key: 'digital', open: false, text: '음향, 컴퓨터, 충전', bg: '#2F4A3A', fg: '#FFFFFF',
+      icon: 'M8 30V24C8 7 40 7 40 24V30M8 28H14V40H8ZM34 28H40V40H34Z',
+      art: '<rect x="90" y="250" width="300" height="10" fill="#FFFFFF"/><rect x="160" y="82" width="170" height="112" rx="6" fill="#FFFFFF"/><rect x="172" y="94" width="146" height="88" rx="0" fill="#2F4A3A"/><path d="M172 182L214 132L244 160L276 118L318 182Z" fill="#C9D3C4"/><rect x="236" y="194" width="18" height="40" rx="0" fill="#FFFFFF"/><rect x="206" y="232" width="78" height="18" rx="4" fill="#FFFFFF"/><rect x="102" y="146" width="42" height="104" rx="6" fill="#C9D3C4"/><circle cx="123" cy="174" r="11" fill="#2F4A3A"/><circle cx="123" cy="216" r="15" fill="#2F4A3A"/><path d="M346 222V204A14 14 0 0 1 374 204V222" fill="none" stroke="#FFFFFF" stroke-width="5"/><rect x="340" y="218" width="12" height="32" rx="4" fill="#C9D3C4"/><rect x="368" y="218" width="12" height="32" rx="4" fill="#C9D3C4"/>' },
+    { name: '뷰티', key: 'beauty', open: false, text: '스킨케어, 향수', bg: '#E8D3B4', fg: '#000000',
+      icon: 'M17 20H31V42H17ZM20 20V14H28V20M22 14V6H26V14M17 28H31',
+      art: '<rect x="90" y="250" width="300" height="10" fill="#5A2E2E"/><rect x="112" y="132" width="66" height="118" rx="8" fill="#5A2E2E"/><rect x="126" y="106" width="38" height="26" rx="0" fill="#FFFFFF"/><rect x="134" y="76" width="22" height="30" rx="4" fill="#5A2E2E"/><rect x="124" y="166" width="42" height="46" rx="0" fill="#E8D3B4"/><rect x="204" y="186" width="40" height="64" rx="0" fill="#5A2E2E"/><rect x="210" y="156" width="28" height="30" rx="0" fill="#FFFFFF"/><path d="M212 156V116L236 98V156Z" fill="#B4574F"/><rect x="272" y="150" width="96" height="100" rx="12" fill="#FFFFFF"/><rect x="306" y="124" width="28" height="26" rx="0" fill="#5A2E2E"/><rect x="298" y="96" width="44" height="28" rx="4" fill="#5A2E2E"/><path d="M284 196H356V230A8 8 0 0 1 348 238H292A8 8 0 0 1 284 230Z" fill="#B4574F"/>' }
+  ];
+  var FASHION = '패션';
+  /* 무드 이름은 Code.gs의 MOODS와 같아야 해요 */
+  var MOODS = [
+    { name: '미니멀', text: '군더더기 없이 단정하게', art: '<rect width="280" height="130" fill="#EDEDED"/><circle cx="206" cy="65" r="34" fill="#000000"/>' },
+    { name: '포근한', text: '부드럽고 따뜻하게', art: '<rect width="280" height="130" fill="#E8D3B4"/><path d="M0 130C40 70 90 70 130 130ZM90 130C140 50 200 50 250 130ZM210 130C240 84 270 84 300 130Z" fill="#5A2E2E"/>' },
+    { name: '빈티지', text: '오래 쓴 듯 자연스럽게', art: '<rect width="280" height="130" fill="#C9D3C4"/><path d="M0 0H35V32.5H0ZM70 0H105V32.5H70ZM140 0H175V32.5H140ZM210 0H245V32.5H210ZM35 32.5H70V65H35ZM105 32.5H140V65H105ZM175 32.5H210V65H175ZM245 32.5H280V65H245ZM0 65H35V97.5H0ZM70 65H105V97.5H70ZM140 65H175V97.5H140ZM210 65H245V97.5H210ZM35 97.5H70V130H35ZM105 97.5H140V130H105ZM175 97.5H210V130H175ZM245 97.5H280V130H245Z" fill="#2F4A3A"/>' },
+    { name: '스트릿', text: '자유롭고 눈에 띄게', art: '<rect width="280" height="130" fill="#1F3350"/><path d="M20 130L110 0H150L60 130ZM110 130L200 0H216L126 130ZM170 130L260 0H320L230 130Z" fill="#A9C4E8"/>' }
+  ];
+  /* 배너: href는 이동할 주소, to는 같은 화면에서 내려갈 위치예요 */
+  var HOME_BANNERS = [
+    { bg: '#1F3350', title: '윤님 패션, 문을 열었어요', text: '여러 쇼핑몰의 옷을 한곳에서 고르고, 마음에 들면 바로 구매처로 가세요.', btn: '패션 매장 들어가기', href: '#fashion', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M96 250V66H384V250" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M158 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M240 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M322 66V82" stroke="#FFFFFF" stroke-width="5"/><path transform="translate(102 66) scale(2.35)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path transform="translate(186 62) scale(2.25)" d="M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8C28 13 20 13 18 8Z" fill="#FFFFFF"/><path transform="translate(268 68) scale(2.25)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/>' },
+    { bg: '#5A2E2E', soon: true, title: '다음 매장을 준비하고 있어요', text: '', btn: '준비 중인 매장 보기', to: 'shops', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M56 250V92H168V250Z" fill="#FFFFFF"/><path d="M48 92L62 54H162L176 92Z" fill="#F2D9A8"/><path d="M76 112H148V200H76Z" fill="#5A2E2E"/><g transform="translate(85 129) scale(1.12)" fill="none" stroke="#F2D9A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6H31L38 22H10ZM24 22V40M14 42H34"/></g><path d="M184 250V92H296V250Z" fill="#FFFFFF"/><path d="M176 92L190 54H290L304 92Z" fill="#A9C4E8"/><path d="M204 112H276V200H204Z" fill="#5A2E2E"/><g transform="translate(213 129) scale(1.12)" fill="none" stroke="#A9C4E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30V24C8 7 40 7 40 24V30M8 28H14V40H8ZM34 28H40V40H34Z"/></g><path d="M312 250V92H424V250Z" fill="#FFFFFF"/><path d="M304 92L318 54H418L432 92Z" fill="#C9D3C4"/><path d="M332 112H404V200H332Z" fill="#5A2E2E"/><g transform="translate(341 129) scale(1.12)" fill="none" stroke="#C9D3C4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20H31V42H17ZM20 20V14H28V20M22 14V6H26V14M17 28H31"/></g>' },
+    { bg: '#2F4A3A', title: '지금 많이 찾는 상품', text: '매장마다 인기 있는 상품만 모았어요. 무엇을 살지 고민될 때 먼저 보세요.', btn: '인기 상품 보기', to: 'popular', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M62 142H158V250H62Z" fill="#C9D3C4"/><path d="M91 164V138A19 19 0 0 1 129 138V164" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><path d="M178 104H302V250H178Z" fill="#FFFFFF"/><path d="M215 126V100A25 25 0 0 1 265 100V126" fill="none" stroke="#C9D3C4" stroke-width="6" stroke-linecap="round"/><path d="M322 158H414V250H322Z" fill="#E8D3B4"/><path d="M350 180V154A18 18 0 0 1 386 154V180" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>' }
+  ];
+  var FASHION_BANNERS = [
+    { bg: '#1F3350', title: '겨울 코트 모음', text: '싱글부터 트렌치까지, 오래 입을 코트를 브랜드별로 비교해 보세요.', btn: '아우터 보러 가기', href: '#outer', art: '<circle cx="70" cy="70" r="6" fill="#FFFFFF"/><circle cx="112" cy="132" r="5" fill="#FFFFFF"/><circle cx="84" cy="196" r="7" fill="#FFFFFF"/><circle cx="138" cy="60" r="4" fill="#FFFFFF"/><circle cx="352" cy="62" r="5" fill="#FFFFFF"/><circle cx="394" cy="112" r="7" fill="#FFFFFF"/><circle cx="366" cy="176" r="5" fill="#FFFFFF"/><circle cx="418" cy="210" r="6" fill="#FFFFFF"/><circle cx="420" cy="56" r="4" fill="#FFFFFF"/><path transform="translate(142 36) scale(4.3)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path d="M245 100V222" stroke="#1F3350" stroke-width="4"/><circle cx="258" cy="140" r="5" fill="#1F3350"/><circle cx="258" cy="170" r="5" fill="#1F3350"/>' },
+    { bg: '#5A2E2E', title: '포근한 니트의 계절', text: '가볍게 걸치는 가디건과 매일 입기 좋은 니트를 모았어요.', btn: '상의 보러 가기', href: '#tops', art: '<path transform="translate(132 24) scale(4.7)" d="M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8C28 13 20 13 18 8Z" fill="#F2D9A8"/><path d="M200 130L216 112L232 130L248 112L264 130L280 112M200 156L216 138L232 156L248 138L264 156L280 138" fill="none" stroke="#5A2E2E" stroke-width="7" stroke-linejoin="round"/><path d="M198 204H292" stroke="#5A2E2E" stroke-width="5"/>' },
+    { bg: '#2F4A3A', title: '매일 입는 바지', text: '데님, 치노, 슬랙스. 내 스타일에 맞는 바지를 찾아보세요.', btn: '하의 보러 가기', href: '#bottoms', art: '<path transform="translate(64 34) scale(4.9)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/><path transform="translate(214 34) scale(4.9)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#FFFFFF"/><path d="M133 88H231M283 88H381" stroke="#2F4A3A" stroke-width="5"/>' }
+  ];
+  var QUICK = ['코트', '패딩', '니트', '후드', '데님', '슬랙스', '가방', '모자'];
+
   /* 상품 목록 공개 주소 (Apps Script 웹 앱, 액세스 권한: 모든 사용자) */
   var API = 'https://script.google.com/macros/s/AKfycbz1p8tw0yGObFwlGUkkN2fDAyJ3LKtoE_D3hgMQDGQNnOdx-XIj1hL967Rr-morTxc/exec?api=products';
   var CACHE = 'yunnim-products';
@@ -222,7 +334,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   var S = { products: [] };
 
   var app = document.getElementById('app');
-  var ctx = { status: 'loading', routeKey: '', f: { gender: '전체', cat: '전체', sub: '전체', brand: '전체', sort: '인기순' }, hero: 0, menu: { open: false, cat: '전체', gender: '전체' } };
+  var ctx = { status: 'loading', routeKey: '', f: { gender: '전체', cat: '전체', sub: '전체', brand: '전체', sort: '인기순' }, hero: 0, ban: 0, ad: 0, q: '', tab: '전체', mood: MOODS[0].name, menu: { open: false, cat: '전체', gender: '전체' } };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -234,13 +346,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   function safeUrl(u) { return typeof u === 'string' && /^https:\/\//i.test(u) ? u : '#'; }
   function safeImg(u) { return typeof u === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u) ? u : ''; }
   function priceText(p) { return p.price > 0 ? Number(p.price).toLocaleString('ko-KR') + '원' : '가격은 구매처에서 확인'; }
+  /* 매장 칸이 생기기 전에 등록한 상품은 패션이에요 */
+  function storeOf(p) { return p.store || FASHION; }
+  function inStore(name) { return S.products.filter(function (p) { return storeOf(p) === name; }); }
+  function openStores() { return STORES.filter(function (t) { return t.open; }); }
+  /* 문을 연 매장의 상품만 손님에게 보여요 */
+  function visible() { return S.products.filter(function (p) { return STORES.some(function (t) { return t.open && t.name === storeOf(p); }); }); }
   function popFirst(list) {
     return list.slice().sort(function (a, b) { return (b.pop ? 1 : 0) - (a.pop ? 1 : 0) || (b.t || 0) - (a.t || 0); });
   }
   function newest(list) { return list.slice().sort(function (a, b) { return (b.t || 0) - (a.t || 0); }); }
   function forRoute(key) {
     var R = ROUTES[key] || {};
-    return S.products.filter(function (p) {
+    return inStore(FASHION).filter(function (p) {
       if (R.g && !(gOf(p) === R.g || gOf(p) === '공용')) return false;
       if (R.c && p.cat !== R.c) return false;
       return true;
@@ -252,8 +370,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     if (img) return '<div class="th ' + (extra || '') + '" style="aspect-ratio:' + ratio + '" aria-hidden="true"><img src="' + img + '" alt=""></div>';
     return '<div class="th ' + (extra || '') + '" style="aspect-ratio:' + ratio + ';background:' + TINTS[hash(p.brand) % 4] + '" aria-hidden="true"><span>' + esc(p.brand) + '</span></div>';
   }
-  function card(p, showGender) {
-    var meta = (showGender ? esc(gOf(p)) + ' · ' : '') + esc(p.cat) + ' · ' + esc(p.brand);
+  function card(p, showGender, showStore) {
+    var meta = showStore ? '윤님 ' + esc(storeOf(p)) + ' · ' + esc(p.cat) : (showGender ? esc(gOf(p)) + ' · ' : '') + esc(p.cat) + ' · ' + esc(p.brand);
     var heart = memberOn ? '<button type="button" class="heart" data-act="like" data-id="' + esc(p.id) + '" aria-pressed="' + (M.likes.indexOf(String(p.id)) > -1) + '" aria-label="' + esc(p.name) + ' 찜하기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8C2 5 4 3 7 3C9 3 11 4 12 6C13 4 15 3 17 3C20 3 22 5 22 8C22 12 19 15 12 21Z"/></svg></button>' : '';
     return '<div class="cwrap"><a class="card" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
       esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
@@ -261,21 +379,46 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
       '<div class="stack-tight"><span class="meta">' + meta + '</span><span class="pname">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>' + heart + '</div>';
   }
 
-  function header() {
-    return '<header class="top"><div class="wrap"><a class="logo hd" href="#home" aria-label="윤님 홈"><span>YUN</span><span>NIM</span></a>' +
-      '<nav class="main" aria-label="주요 메뉴"><a href="#browse">전체 둘러보기</a><a href="#all">전체 상품</a>' + (memberOn ? (M.user ? '<a href="#my">마이페이지</a>' : '<a href="#login">로그인</a>') : '') + '<button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg>메뉴</button></nav></div></header>';
+  function icon(d, size, w) { return '<svg aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>'; }
+  function header(route) {
+    var shop = route === 'home' || route === 'fashion';
+    return '<header class="top"><div class="wrap"><div class="brandbox"><a class="logo hd" href="#home" aria-label="윤님 홈"><span>YUN</span><span>NIM</span></a>' +
+      (route === 'fashion' ? '<a class="shopname hd" href="#fashion" aria-label="윤님 패션 매장 첫 화면">패션</a>' : '') + '</div>' +
+      (shop ? '<form class="search" id="search" role="search"><input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="상품 검색" placeholder="' + (route === 'home' ? '상품, 브랜드 검색' : '옷, 브랜드 검색') + '" value="' + esc(ctx.q) + '"><button type="submit" aria-label="검색"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 2.5A6 6 0 1 0 8.5 14.5A6 6 0 1 0 8.5 2.5ZM13 13L18 18"/></svg></button></form>' : '') +
+      '<nav class="main" aria-label="주요 메뉴">' + (route === 'fashion' ? '' : '<a href="#fashion">윤님 패션</a>') + (shop ? '' : '<a href="#browse">전체 둘러보기</a><a href="#all">전체 상품</a>') + (memberOn ? (M.user ? '<a href="#my">마이페이지</a>' : '<a href="#login">로그인</a>') : '') + '<button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg>메뉴</button></nav></div></header>' +
+      (route === 'fashion' ? '<nav class="subnav" aria-label="패션 카테고리"><div class="wrap"><a href="#browse">신상품</a><a href="#all">전체</a>' + ['men', 'women', 'outer', 'tops', 'bottoms', 'inner', 'acc'].map(function (k) { return '<a href="#' + k + '">' + ROUTES[k].t + '</a>'; }).join('') + '</div></nav>' : '');
   }
-  /* 수수료 안내: 상품이 나오는 모든 화면의 맨 위에 보여요 (공정위 추천·보증 심사지침). 지우거나 아래로 옮기지 마세요. */
+
+  /* ---- 광고 줄: 수수료 안내와 홍보 상품이 5초마다 번갈아 나와요 ----
+     상품이 나오는 모든 화면의 맨 위에 보여요. 앞의 '광고'와 수수료 안내 문장은 지우지 마세요 (공정위 추천·보증 심사지침).
+     홍보 상품은 운영자 모드에서 '홍보 줄에 표시'를 체크한 상품이에요. */
   var AD = '윤님의 상품 링크로 구매하면 윤님이 쇼핑몰에서 수수료를 받아요.';
+  var AD_MS = 5000;
+  function adItems() { return newest((routeNow() === 'home' ? visible() : inStore(FASHION)).filter(function (p) { return p.ad; })); }
+  function adSlot() {
+    var list = adItems();
+    if (!list.length || ctx.ad % 2 === 0) return '<p>' + AD + '</p>';
+    var p = list[(ctx.ad - 1) / 2 % list.length], img = safeImg(p.img);
+    return '<a class="adlink" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' + (img ? '<img src="' + img + '" alt="">' : '') + '<span>' + esc(p.brand + ' ' + p.name) + '</span>' + (p.price > 0 ? '<b>' + esc(priceText(p)) + '</b>' : '') + '<i aria-hidden="true">→</i></a>';
+  }
   function adBar(route) {
     if (route === 'login' || DOCS[route]) return '';
-    return '<aside class="ad" aria-label="광고 안내"><div class="wrap"><p><b>광고</b> · ' + AD + '</p></div></aside>';
+    return '<aside class="ad" aria-label="광고 안내"><div class="wrap"><b class="tag">광고</b><div id="adslot">' + adSlot() + '</div></div></aside>';
   }
-  function footer() {
+  /* 마우스를 올리거나 키보드로 고르고 있으면 넘기지 않아요 */
+  function held(el) { return el.querySelector(':focus-visible') || (window.matchMedia('(hover: hover)').matches && el.matches(':hover')); }
+  setInterval(function () {
+    var box = document.getElementById('adslot');
+    if (!playing || !box || document.hidden || ctx.menu.open || held(box) || (ctx.ad % 2 === 0 && !adItems().length)) return;
+    ctx.ad++;
+    box.className = 'mv';
+    box.innerHTML = adSlot();
+  }, AD_MS);
+  function footer(route) {
     return '<footer class="bottom"><div class="wrap"><div class="fl"><span class="flogo hd" aria-label="윤님"><span>YUN</span><span>NIM</span></span>' +
       '<address class="biz"><b>윤님</b><span>대표이사 윤혜원 (YUN HYE WON)</span><span>04777 서울특별시 성동구 성수동2가 331-41, 1층 103호</span><span>103, 1st Floor, 331-41 Seongsu-dong 2-ga, Seongdong-gu, Seoul</span>' +
       '<span>전화 <a class="flink" href="tel:010-3262-2651">010-3262-2651</a></span><span>이메일 <a class="flink" href="mailto:hyewonyun5@gmail.com">hyewonyun5@gmail.com</a></span></address></div>' +
-      '<nav aria-label="하단 메뉴"><a class="flink" href="#browse">전체 둘러보기</a><a class="flink" href="#all">전체 상품</a><a class="flink" href="' + (memberOn ? '#terms' : '#home') + '">이용약관</a><a class="flink" href="' + (memberOn ? '#privacy' : '#home') + '">개인정보처리방침</a></nav></div></footer>';
+      '<nav aria-label="하단 메뉴">' + (route === 'home' ? '<a class="flink" href="#fashion">윤님 패션</a>' : '<a class="flink" href="#browse">전체 둘러보기</a><a class="flink" href="#all">전체 상품</a>') + '<a class="flink" href="' + (memberOn ? '#terms' : '#home') + '">이용약관</a><a class="flink" href="' + (memberOn ? '#privacy' : '#home') + '">개인정보처리방침</a></nav></div></footer>';
   }
 
   function emptyText(none) {
@@ -288,15 +431,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   var HERO_MS = 4000;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var playing = !calm.matches, heroTimer = 0;
-  function spotList() { return popFirst(S.products).slice(0, 6); }
+  function spotList() { return popFirst(visible()).slice(0, 6); }
   function spotCard(p, slide) {
     return '<a class="card hcard' + (slide ? ' in' : '') + '" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
       thumb(p, '1 / 1') +
-      '<div class="stack-tight"><span class="meta">추천 · ' + esc(gOf(p)) + ' · ' + esc(p.cat) + '</span><span class="pname big">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>';
+      '<div class="stack-tight"><span class="meta">추천 · 윤님 ' + esc(storeOf(p)) + '</span><span class="pname big">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>';
   }
+  function playInner() { return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="' + (playing ? 'M4 3H7.5V15H4ZM10.5 3H14V15H10.5Z' : 'M5 3L15 9L5 15Z') + '"/></svg>'; }
+  function playLabel() { return playing ? '자동 넘김 멈추기' : '자동 넘김 시작'; }
   function playBtn() {
-    if (S.products.length < 2) return '';
-    return '<button type="button" class="play" data-act="play" aria-label="' + (playing ? '자동 넘김 멈추기' : '자동 넘김 시작') + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="' + (playing ? 'M4 3H7.5V15H4ZM10.5 3H14V15H10.5Z' : 'M5 3L15 9L5 15Z') + '"/></svg></button>';
+    if (spotList().length < 2) return '';
+    return '<button type="button" class="play" data-act="play" aria-label="' + playLabel() + '">' + playInner() + '</button>';
   }
   /* 화면 전체를 다시 그리지 않고 추천 칸만 바꿔요 (옆으로 밀어 둔 상품 줄이 되돌아가지 않게) */
   function showHero(i) {
@@ -310,25 +455,91 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     clearInterval(heroTimer);
     heroTimer = setInterval(function () {
       var spot = document.getElementById('spot'), n = spotList().length;
-      if (!playing || !spot || n < 2 || document.hidden || ctx.menu.open) return;
-      if (spot.querySelector(':focus-visible') || (window.matchMedia('(hover: hover)').matches && spot.matches(':hover'))) return;
+      if (!playing || !spot || n < 2 || document.hidden || ctx.menu.open || held(spot)) return;
       showHero((ctx.hero + 1) % n);
     }, HERO_MS);
   }
   function setPlaying(on) {
     playing = on;
-    var b = document.querySelector('#spot .play');
-    if (b) {
-      var had = document.activeElement === b;
-      b.outerHTML = playBtn();
-      if (had) document.querySelector('#spot .play').focus();
-    }
+    document.querySelectorAll('[data-act="play"]').forEach(function (b) { b.setAttribute('aria-label', playLabel()); b.innerHTML = playInner(); });
+    startBanner();
     startHero();
   }
   calm.addEventListener('change', function () { setPlaying(!calm.matches); });
 
+  /* ---- 큰 배너: 6초마다 넘어가요 ---- */
+  var BAN_MS = 6000, banTimer = 0;
+  function banners() {
+    if (routeNow() === 'fashion') return FASHION_BANNERS;
+    var soon = STORES.filter(function (t) { return !t.open; }).map(function (t) { return t.name; });
+    return HOME_BANNERS.filter(function (b) { return !b.soon || soon.length; }).map(function (b) {
+      return b.soon ? Object.assign({}, b, { text: soon.join(', ') + ' 매장이 차례로 문을 열 거예요.' }) : b;
+    });
+  }
+  function slide(b, moved) {
+    return '<div class="slide' + (moved ? ' in' : '') + '"><div class="txt"><h2 class="hd">' + b.title + '</h2><p>' + b.text + '</p>' +
+      (b.href ? '<a class="go2" href="' + b.href + '">' + b.btn + '</a>' : '<button type="button" class="go2" data-act="goto" data-to="' + b.to + '">' + b.btn + '</button>') +
+      '</div><svg aria-hidden="true" viewBox="40 30 400 232">' + b.art + '</svg></div>';
+  }
+  function bannerHtml() {
+    var list = banners();
+    if (ctx.ban >= list.length) ctx.ban = 0;
+    function arrow(d, label, path) { return '<button type="button" data-act="ban" data-d="' + d + '" aria-label="' + label + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg></button>'; }
+    return '<section class="banner" id="banner" aria-label="기획전" style="background:' + list[ctx.ban].bg + '"><div class="wrap"><div id="slide">' + slide(list[ctx.ban]) + '</div>' +
+      '<div class="bctl"><b id="bcount">' + (ctx.ban + 1) + ' / ' + list.length + '</b>' + arrow(-1, '이전 기획전', 'M11 3L5 9L11 15') +
+      '<button type="button" data-act="play" aria-label="' + playLabel() + '">' + playInner() + '</button>' + arrow(1, '다음 기획전', 'M7 3L13 9L7 15') + '</div></div></section>';
+  }
+  function moveBanner(d) {
+    var box = document.getElementById('banner'), list = banners();
+    if (!box) return;
+    ctx.ban = (ctx.ban + d + list.length) % list.length;
+    box.style.background = list[ctx.ban].bg;
+    document.getElementById('slide').innerHTML = slide(list[ctx.ban], true);
+    document.getElementById('bcount').textContent = (ctx.ban + 1) + ' / ' + list.length;
+  }
+  function startBanner() {
+    clearInterval(banTimer);
+    banTimer = setInterval(function () {
+      var box = document.getElementById('banner');
+      if (!playing || !box || document.hidden || ctx.menu.open || held(box)) return;
+      moveBanner(1);
+    }, BAN_MS);
+  }
+
+  /* ---- 검색: 홈은 문을 연 모든 매장, 패션은 패션 상품만 찾아요. 검색창은 그대로 두고 결과 칸만 바꿔요 (한글 입력이 끊기지 않게) ---- */
+  function foundHtml() {
+    var key = ctx.q.trim().toLowerCase();
+    if (!key) return '';
+    var home = routeNow() !== 'fashion';
+    var hits = popFirst(home ? visible() : inStore(FASHION)).filter(function (p) {
+      return key.split(/\s+/).every(function (w) { return [p.name, p.brand, p.cat, p.sub, p.mood, storeOf(p)].join(' ').toLowerCase().indexOf(w) > -1; });
+    });
+    var none = S.products.length ? '에 맞는 상품이 없어요. 다른 말로 찾아보세요.' : '';
+    return '<section class="wrap found" aria-label="검색 결과"><p>' + (hits.length ? "'" + esc(ctx.q.trim()) + "' 검색 결과 " + hits.length + '개' : none ? "'" + esc(ctx.q.trim()) + "'" + none : emptyText('아직 등록된 상품이 없어요.')) + '</p>' +
+      (hits.length ? '<div class="line">' + hits.slice(0, 30).map(function (p) { return card(p, false, home); }).join('') + '</div>' : '') + '</section>';
+  }
+  function showFound() { var f = document.getElementById('found'); if (f) f.innerHTML = foundHtml(); }
+  document.addEventListener('input', function (e) { if (e.target.id === 'q') { ctx.q = e.target.value; showFound(); } });
+  document.addEventListener('submit', function (e) { if (e.target.id === 'search') { e.preventDefault(); ctx.q = document.getElementById('q').value; showFound(); } });
+
+  /* ---- 매장 둘러보기: 연 매장은 크게, 준비 중인 매장은 작게 ---- */
+  function doorsHtml() {
+    var open = openStores(), soon = STORES.filter(function (t) { return !t.open; });
+    var big = open.map(function (t) {
+      return '<a class="door" href="#' + t.key + '" style="background:' + t.bg + ';color:' + t.fg + '"><span class="dt">' + (open.length === 1 ? '<b>지금 열려 있어요</b>' : '') + '<span class="dn hd">윤님 ' + t.name + '</span><span>' + t.text + '</span><span class="dg">들어가기 →</span></span><svg aria-hidden="true" viewBox="90 56 300 206">' + t.art + '</svg></a>';
+    }).join('');
+    var small = soon.length ? '<div class="dsoon">' + soon.map(function (t) { return '<div class="soon">' + icon(t.icon, 48, 2) + '<b>' + t.name + '</b><span>' + t.text + '</span><i>준비 중</i></div>'; }).join('') + '</div>' : '';
+    return '<section class="wrap doors" id="shops" aria-label="매장"><h2 class="hd">매장 둘러보기</h2>' + (open.length === 1 ? '<div class="drow">' + big + small + '</div>' : '<div class="dopen">' + big + '</div>' + small) + '</section>';
+  }
+  function howHtml(title, text) {
+    return '<section class="how"><div class="wrap"><h2 class="hd">이용 방법</h2><div class="cols">' +
+      '<div><h3>' + title + '</h3><p>' + text + '</p></div>' +
+      '<div><h3>누르면 판매 페이지로</h3><p>상품을 누르면 해당 브랜드 쇼핑몰의 판매 페이지가 새 탭으로 열려요.</p></div>' +
+      '<div><h3>결제는 해당 쇼핑몰에서</h3><p>결제, 배송, 교환·환불은 각 쇼핑몰에서 진행돼요. ' + AD + '</p></div>' +
+      '</div></div></section>';
+  }
+
   function viewHome() {
-    var all = S.products;
     var spot = spotList();
     if (ctx.hero >= spot.length) ctx.hero = 0;
     var cur = spot[ctx.hero];
@@ -345,39 +556,57 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
       heroCard = '<div class="spot"><div class="card hcard"><div class="th" style="aspect-ratio:1 / 1" aria-hidden="true"></div><span class="stack-tight">' + (ctx.status === 'loading' ? '불러오는 중' : '상품 준비 중') + '</span></div></div>';
     }
 
-    var html = '<section class="wrap hero"><div class="copy">' +
+    var html = bannerHtml() + doorsHtml() + '<section class="wrap hero"><div class="copy">' +
       '<div class="stack-tight"><p class="mood">"Make Your Own Mood."</p><h1 class="hd">나만의 분위기를 만들어가다.</h1></div>' +
       '<p class="sub">이 곳에서 나의 세상을 펼쳐 보세요.</p>' +
-      '<div><a class="btn" href="#all">전체 상품 보기</a></div></div>' + heroCard + '</section>';
+      '<div><button type="button" class="btn" data-act="goto" data-to="shops">매장 둘러보기</button></div></div>' + heroCard + '</section>';
 
-    if (!all.length) {
-      html += '<section class="wrap sec"><p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p></section>';
-    } else {
-      html += '<section class="wrap sec"><div class="sec-head"><h2 class="hd">새로 올라온 상품</h2><a class="more" href="#browse">전체 보기 →</a></div><div class="line">' +
-        newest(all).slice(0, 6).map(function (p) { return card(p, false); }).join('') + '</div></section>';
-      SECTIONS.forEach(function (key) {
-        var items = popFirst(forRoute(key)).slice(0, 6);
-        if (!items.length) return;
-        var R = ROUTES[key];
-        html += '<section class="wrap sec cat" aria-label="' + esc(R.t) + '"><div class="sec-head"><h2 class="hd">' + esc(R.t) + ' 인기 상품</h2>' +
-          '<a class="more" href="#' + key + '" aria-label="' + esc(R.t) + ' 더보기">더보기 →</a></div><div class="line">' +
-          items.map(function (p) { return card(p, true); }).join('') + '</div></section>';
-      });
+    /* 매장마다 인기 상품 한 줄 */
+    html += '<div id="popular">';
+    if (!visible().length) html += '<section class="wrap sec"><p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p></section>';
+    openStores().forEach(function (t) {
+      var items = popFirst(inStore(t.name)).slice(0, 6);
+      if (!items.length) return;
+      html += '<section class="wrap sec cat" aria-label="윤님 ' + t.name + ' 인기 상품"><div class="sec-head"><h2 class="hd">윤님 ' + t.name + ' 인기 상품</h2>' +
+        '<a class="more" href="#' + t.key + '" aria-label="윤님 ' + t.name + ' 더보기">더보기 →</a></div><div class="line">' +
+        items.map(function (p) { return card(p, false); }).join('') + '</div></section>';
+    });
+    return html + '</div>' + howHtml('마음에 드는 상품 고르기', '매장별로 나눠서 여러 쇼핑몰의 상품을 한눈에 볼 수 있어요.');
+  }
+
+  /* ---- 윤님 패션: 매장 첫 화면 ---- */
+  var TABS = ['전체', '남성', '여성'].concat(CATS);
+  function row6(list, none) { return list.length ? list.slice(0, 6).map(function (p) { return card(p, false); }).join('') : '<p class="mynone">' + none + '</p>'; }
+  function tabRow() {
+    var t = ctx.tab;
+    return row6(popFirst(inStore(FASHION).filter(function (p) { return t === '전체' || p.cat === t || gOf(p) === t || (gOf(p) === '공용' && GENDERS.indexOf(t) > 0); })), '아직 ' + t + ' 상품이 없어요.');
+  }
+  function moodRow() { return row6(popFirst(inStore(FASHION).filter(function (p) { return p.mood === ctx.mood; })), '아직 ' + ctx.mood + ' 무드 상품이 없어요.'); }
+  function viewFashion() {
+    var all = inStore(FASHION);
+    var html = '<h1 class="sr">윤님 패션</h1>' + bannerHtml() + '<nav class="wrap quick" aria-label="많이 찾는 종류">' + QUICK.map(function (n) {
+      var c = MENU.filter(function (m) { return m.subs.some(function (b) { return b.name === n; }); })[0];
+      var b = c.subs.filter(function (x) { return x.name === n; })[0];
+      return '<a href="#' + c.key + '?sub=' + encodeURIComponent(n) + '"><span>' + icon(b.d, 44, 1.75) + '</span>' + n + '</a>';
+    }).join('') + '</nav>';
+    if (!all.length) html += '<section class="wrap sec"><p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p></section>';
+    else {
+      html += '<section class="wrap sec" aria-label="새로 올라온 상품"><div class="sec-head"><h2 class="hd">새로 올라온 상품</h2><a class="more" href="#browse">더보기 →</a></div><div class="line">' + row6(newest(all), '') + '</div></section>' +
+        '<section class="wrap sec cat" aria-label="인기 상품"><div class="sec-head"><h2 class="hd">인기 상품</h2><a class="more" href="#all">더보기 →</a></div><div class="frow" role="group" aria-label="인기 상품 종류">' +
+        TABS.map(function (t) { return chip(t, t === ctx.tab, 'data-act="tab" data-v="' + t + '"'); }).join('') + '</div><div class="line" id="tabrow">' + tabRow() + '</div></section>';
+      /* 무드를 고른 상품이 하나라도 있을 때만 보여요 */
+      if (all.some(function (p) { return p.mood; })) html += '<section class="wrap sec cat" aria-label="무드별 모아보기"><div class="sec-head"><div class="stack-tight"><h2 class="hd">무드별 모아보기</h2><span class="mysub">좋아하는 분위기를 고르면 어울리는 옷만 모아 보여줘요</span></div></div><div class="moods" role="group" aria-label="무드 고르기">' +
+        MOODS.map(function (m) { return '<button type="button" class="moodbtn" data-act="mood" data-v="' + m.name + '" aria-pressed="' + (m.name === ctx.mood) + '"><svg aria-hidden="true" viewBox="0 0 280 130" preserveAspectRatio="xMidYMid slice">' + m.art + '</svg><span><b>' + m.name + '</b>' + m.text + '</span></button>'; }).join('') +
+        '</div><div class="line" id="moodrow">' + moodRow() + '</div></section>';
     }
-
-    html += '<section class="how"><div class="wrap"><h2 class="hd">이용 방법</h2><div class="cols">' +
-      '<div><h3>마음에 드는 옷 고르기</h3><p>카테고리와 브랜드로 걸러서 여러 쇼핑몰의 옷을 한눈에 볼 수 있어요.</p></div>' +
-      '<div><h3>누르면 판매 페이지로</h3><p>상품을 누르면 해당 브랜드 쇼핑몰의 판매 페이지가 새 탭으로 열려요.</p></div>' +
-      '<div><h3>결제는 해당 쇼핑몰에서</h3><p>결제, 배송, 교환·환불은 각 쇼핑몰에서 진행돼요. ' + AD + '</p></div>' +
-      '</div></div></section>';
-    return html;
+    return html + howHtml('마음에 드는 옷 고르기', '종류와 브랜드로 골라서 여러 쇼핑몰의 옷을 한눈에 볼 수 있어요.');
   }
 
   function chip(label, on, attrs) {
     return '<button type="button" class="chip" aria-pressed="' + (on ? 'true' : 'false') + '" ' + attrs + '>' + esc(label) + '</button>';
   }
   function viewBrowse() {
-    var list = newest(S.products);
+    var list = newest(inStore(FASHION));
     return '<main class="wrap"><div class="page-title"><h1 class="hd">전체 둘러보기</h1>' +
       '<p style="margin:0;font-size:15px">' + (list.length ? list.length + '개 상품 · 최신순' : '최신순') + '</p></div>' +
       '<div style="padding-top:24px">' + (list.length ? '<div class="grid">' + list.map(function (p) { return card(p, true); }).join('') + '</div>' : '<p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p>') + '</div></main>';
@@ -399,8 +628,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     }
     var f = ctx.f;
     var brands = ['전체'];
-    S.products.forEach(function (p) { if (brands.indexOf(p.brand) < 0) brands.push(p.brand); });
-    var shown = (f.sort === '최신순' ? newest : popFirst)(S.products.filter(function (p) {
+    inStore(FASHION).forEach(function (p) { if (brands.indexOf(p.brand) < 0) brands.push(p.brand); });
+    var shown = (f.sort === '최신순' ? newest : popFirst)(inStore(FASHION).filter(function (p) {
       return (f.gender === '전체' || gOf(p) === '공용' || gOf(p) === f.gender) &&
         (f.cat === '전체' || p.cat === f.cat) && (f.sub === '전체' || p.sub === f.sub) && (f.brand === '전체' || p.brand === f.brand);
     }));
@@ -567,7 +796,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   }
   function byIds(ids) {
     var map = {};
-    S.products.forEach(function (p) { map[p.id] = p; });
+    visible().forEach(function (p) { map[p.id] = p; });
     return ids.map(function (id) { return map[id]; }).filter(Boolean);
   }
   function lineOf(list) { return '<div class="line">' + list.map(function (p) { return card(p, false); }).join('') + '</div>'; }
@@ -579,9 +808,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     var name = meta.full_name || meta.name || '회원';
     var likes = byIds(M.likes), recent = byIds(M.recent);
     var all = M.brands.slice();
-    S.products.forEach(function (p) { if (all.indexOf(p.brand) < 0) all.push(p.brand); });
+    visible().forEach(function (p) { if (all.indexOf(p.brand) < 0) all.push(p.brand); });
     all.sort(function (a, b) { return a.localeCompare(b, 'ko'); });
-    var mine = newest(S.products.filter(function (p) { return M.brands.indexOf(p.brand) > -1; })).slice(0, 12);
+    var mine = newest(visible().filter(function (p) { return M.brands.indexOf(p.brand) > -1; })).slice(0, 12);
     var wait = ctx.status === 'loading' ? emptyText('') : '';
     function sec(id, title, sub, side, body) {
       return '<section class="mysec" aria-labelledby="' + id + '"><div class="sec-head"><div class="stack-tight"><h2 class="hd" id="' + id + '" tabindex="-1">' + title + '</h2><span class="mysub">' + sub + '</span></div>' + side + '</div>' + body + '</section>';
@@ -606,7 +835,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   /* 아직 채울 것: 개인정보 보호책임자, 서버 국가, 시행일 2곳, 제휴 내용. 다 채우고 검토한 뒤 TRIAL을 false로 바꿔요. */
   var DOCS = {
     terms: ['이용약관', [
-      ['서비스 내용', '윤님은 여러 쇼핑몰의 의류 상품을 모아 보여주고, 상품을 누르면 해당 쇼핑몰의 판매 페이지로 연결해요.'],
+      ['서비스 내용', '윤님은 여러 쇼핑몰의 상품을 모아 보여주고, 상품을 누르면 해당 쇼핑몰의 판매 페이지로 연결해요.'],
       ['판매와 결제', '윤님은 상품을 직접 판매하지 않아요. 주문, 결제, 배송, 교환과 환불은 각 쇼핑몰과 이용자 사이에서 이루어져요. 가격과 재고는 쇼핑몰에서 바뀔 수 있으니 구매 전에 판매 페이지에서 확인해 주세요.'],
       ['제휴와 수수료', '윤님은 제휴 링크를 사용해요. 이용자가 윤님의 링크로 이동해 상품을 구매하면 해당 쇼핑몰에서 수수료를 받아요. 상품이 나오는 화면 위쪽에도 이 내용을 알려요.'],
       ['회원 가입과 탈퇴', '만 14세 이상이면 구글 계정으로 가입할 수 있어요. 마이페이지에서 언제든 탈퇴할 수 있고, 탈퇴하면 저장한 내용이 지워져요.'],
@@ -694,7 +923,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     save(sb.from('sizes').upsert(row), function () { m.sizes[k] = old; el.value = old; }).then(function (ok) { if (ok) toast('저장했어요.'); });
   });
   /* 구매처로 이동한 상품을 최근 본 상품에 남겨요 (휠 클릭으로 새 탭을 열어도) */
-  function seen(e) { var a = e.target.closest && e.target.closest('a.card[data-id]'); if (a && (e.type === 'click' || e.button === 1)) addRecent(a.getAttribute('data-id')); }
+  function seen(e) { var a = e.target.closest && e.target.closest('a.card[data-id], a.adlink[data-id]'); if (a && (e.type === 'click' || e.button === 1)) addRecent(a.getAttribute('data-id')); }
   document.addEventListener('click', seen);
   document.addEventListener('auxclick', seen);
 
@@ -708,8 +937,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     else if (route === 'my' && memberOn) body = viewMy();
     else if (DOCS[route]) body = viewDoc(route);
     else if (ROUTES[route]) body = viewList(route, parts[1] || '');
-    else body = viewHome();
-    app.innerHTML = header() + adBar(route) + body + footer();
+    else if (route === 'fashion') body = viewFashion();
+    else { route = 'home'; body = viewHome(); }
+    /* 검색하는 중에 상품 목록이 도착해도 입력하던 곳을 잃지 않게 해요 */
+    var q = document.getElementById('q'), typing = q && document.activeElement === q, at = typing ? q.selectionStart : 0;
+    app.innerHTML = header(route) + adBar(route) + '<div id="found" role="status">' + (route === 'home' || route === 'fashion' ? foundHtml() : '') + '</div>' + body + footer(route);
+    q = typing && document.getElementById('q');
+    if (q) { q.focus({ preventScroll: true }); try { q.setSelectionRange(at, at); } catch (e) {} }
   }
 
   /* ---- 메뉴: 오른쪽 절반에 열리고 나머지는 어둡게 보여요 ---- */
@@ -735,11 +969,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
           }).join('') + '</div></section>';
       }).join('') + '</div></div>';
   }
+  /* 홈에서는 매장 목록, 다른 화면에서는 패션 카테고리가 나와요 */
+  function storeMenu() {
+    return '<nav class="stores" aria-label="매장 목록">' + STORES.map(function (t) {
+      var inner = icon(t.icon, 30, 2) + '윤님 ' + t.name;
+      return t.open ? '<a class="store" href="#' + t.key + '">' + inner + '<svg class="arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>' : '<div class="store">' + inner + '<i>준비 중</i></div>';
+    }).join('') + '</nav>';
+  }
   function openMenu() {
+    var r = routeNow(), home = !(ROUTES[r] || DOCS[r] || ['browse', 'login', 'my', 'fashion'].indexOf(r) > -1);
     ctx.menu.open = true;
-    drawer.innerHTML = '<div class="mwrap" role="dialog" aria-modal="true" aria-label="카테고리 메뉴"><div class="mdim" data-act="mclose"></div><div class="mpanel">' +
-      '<div class="mhead"><h2 class="hd">카테고리</h2><button type="button" class="mx" data-act="mclose" aria-label="메뉴 닫기"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3L19 19M19 3L3 19"/></svg></button></div>' +
-      '<div id="mbody">' + menuBody() + '</div></div></div>';
+    drawer.innerHTML = '<div class="mwrap" role="dialog" aria-modal="true" aria-label="' + (home ? '매장 메뉴' : '카테고리 메뉴') + '"><div class="mdim" data-act="mclose"></div><div class="mpanel">' +
+      '<div class="mhead"><h2 class="hd">' + (home ? '매장' : '카테고리') + '</h2><button type="button" class="mx" data-act="mclose" aria-label="메뉴 닫기"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3L19 19M19 3L3 19"/></svg></button></div>' +
+      '<div id="mbody">' + (home ? storeMenu() : menuBody()) + '</div></div></div>';
     app.inert = true;
     document.documentElement.classList.add('menu-open');
     drawer.querySelector('.mx').focus();
@@ -762,6 +1004,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     var act = el.getAttribute('data-act');
     if (memberClick(act, el)) return;
     if (act === 'hero') { showHero(Number(el.getAttribute('data-i')) || 0); startHero(); return; }
+    if (act === 'ban') { moveBanner(Number(el.getAttribute('data-d'))); startBanner(); return; }
+    if (act === 'goto') {
+      var to = document.getElementById(el.getAttribute('data-to'));
+      if (to) to.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+      return;
+    }
+    if (act === 'tab' || act === 'mood') {
+      ctx[act] = el.getAttribute('data-v');
+      document.querySelectorAll('[data-act="' + act + '"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === el)); });
+      var line = document.getElementById(act + 'row');
+      line.innerHTML = act === 'tab' ? tabRow() : moodRow();
+      line.scrollLeft = 0;
+      return;
+    }
     if (act === 'play') { setPlaying(!playing); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'mclose') { closeMenu(true); return; }
@@ -783,6 +1039,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   window.addEventListener('hashchange', function () {
     closeMenu(false);
     M.leaving = false;
+    ctx.q = ''; ctx.ban = 0; ctx.ad = 0;
     /* 찜하려다 로그인을 그만두고 다른 곳으로 가면 잊어요 */
     if (['login', 'terms', 'privacy'].indexOf(routeNow()) < 0) { keep('yunnim-want', ''); keep('yunnim-back', ''); }
     if (routeNow() === 'login' && M.state === 'in') { location.replace('#my'); return; }
@@ -799,6 +1056,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   if (memberOn) startMember();
   render();
   startHero();
+  startBanner();
   fetch(API).then(function (r) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
