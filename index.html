@@ -21,14 +21,18 @@ footer :focus-visible{outline-color:var(--inv)}
 header.top{border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;min-height:72px}
 .logo{display:flex;flex-direction:column;font-size:36px;font-weight:700;line-height:1.3;text-decoration:none;padding:10px 0}
-nav.main{display:flex;flex-wrap:wrap;gap:0 28px}
+nav.main{display:flex;flex-wrap:wrap;gap:0 28px;margin-left:auto}
 nav.main a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;text-decoration:none}
 nav.main a:hover,.flink:hover{text-decoration:underline}
-.hero{padding-block:56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
-.hero>*{flex:1 1 400px;min-width:0}
+.hero{padding-block:56px;display:flex;flex-wrap:wrap;gap:40px 48px;align-items:center;justify-content:space-between}
+.hero>*{flex:1 1 360px;min-width:0}
+.hero>.spot{flex:0 1 640px;display:flex;flex-direction:column;gap:12px}
+.card.hcard{flex-direction:row;align-items:center;gap:20px}
+.hcard .th{flex:0 0 36%;max-width:152px}
+.hcard .stack-tight{flex:1 1 0;min-width:0}
 .hero .copy{display:flex;flex-direction:column;gap:24px}
 .mood{margin:0;font-size:18px;font-weight:700}
-.hero h1{margin:0;font-size:clamp(32px,4.4vw,48px);line-height:1.3;font-weight:700;text-wrap:balance;max-width:340px}
+.hero h1{margin:0;font-size:clamp(32px,4.4vw,48px);line-height:1.3;font-weight:700;text-wrap:balance;word-break:keep-all;max-width:340px}
 .hero p.sub{margin:0;font-size:18px;line-height:1.7;max-width:480px}
 .stack-tight{display:flex;flex-direction:column;gap:4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:700;border:1px solid var(--fg);border-radius:4px;cursor:pointer}
@@ -40,18 +44,27 @@ nav.main a:hover,.flink:hover{text-decoration:underline}
 .sec-head h2{margin:0;font-size:28px;font-weight:700}
 .more{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:24px}
+/* 홈 상품란: 항상 한 줄. 넓으면 6개, 좁으면 옆으로 밀어서 봐요. 안쪽 여백 6px은 포커스 테두리가 잘리지 않게 해요. */
+.line{display:grid;grid-auto-flow:column;grid-auto-columns:max(160px,calc((100% - 80px) / 6));justify-content:start;gap:16px;overflow-x:auto;padding:6px;margin:-6px}
 .card{display:flex;flex-direction:column;gap:12px;padding:12px;text-decoration:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-width:0}
 .card:hover .pname{text-decoration:underline}
 .th{width:100%;border-radius:4px;overflow:hidden;background:#EDEDED;display:flex;align-items:flex-end;padding:14px;font-size:14px;font-weight:700}
 .th img{display:block;width:100%;height:100%;object-fit:cover;margin:-14px;max-width:none;width:calc(100% + 28px);height:calc(100% + 28px)}
-.th.hero-th{font-size:16px}
 .meta{font-size:13px}
 .pname{font-size:16px;font-weight:500;overflow-wrap:anywhere}
-.pname.big{font-size:20px;font-weight:700}
+.pname.big{font-size:18px;line-height:1.4;font-weight:700;word-break:keep-all}
+/* 좁은 화면: 이름이 한 줄이든 두 줄이든 추천 칸 높이가 같아야 아래 내용이 밀리지 않아요 */
+@media (max-width:640px){.pname.big{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.8em}}
 .price{font-weight:700}
 .go{font-size:14px;font-weight:700}
-.thumbs{display:flex;flex-wrap:wrap;gap:8px}
-.tb{width:56px;height:56px;padding:0;border:1px solid var(--line);border-radius:4px;background:#EDEDED;font-weight:700;font-size:14px;cursor:pointer;overflow:hidden}
+.line .card{gap:10px;padding:10px}
+.line .th,.line .go{font-size:13px}
+.line .meta{font-size:12px}
+.line .pname{font-size:14px;word-break:keep-all}
+.line .price{font-size:15px}
+.thumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.play{width:44px;height:44px;margin-left:auto;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tb{width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:4px;background:#EDEDED;font-weight:700;font-size:14px;cursor:pointer;overflow:hidden}
 .tb[aria-pressed="true"]{border-width:3px}
 .tb img{display:block;width:100%;height:100%;object-fit:cover}
 .page-title{padding-top:48px;display:flex;flex-direction:column;gap:8px}
@@ -73,6 +86,7 @@ footer.bottom .wrap{padding-block:48px;display:flex;flex-wrap:wrap;gap:32px 64px
 footer.bottom .fl{flex:1 1 280px;display:flex;flex-direction:column;gap:8px}
 .flogo{display:flex;flex-direction:column;font-size:28px;font-weight:900;line-height:1;letter-spacing:.04em}
 .flink{color:var(--inv);font-size:14px;text-decoration:none}
+.biz{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-style:normal;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
 footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .menubtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:transparent;font-size:15px;font-weight:700;cursor:pointer}
 .menu-open{overflow:hidden}
@@ -104,6 +118,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .mic svg{width:62%;height:62%}
 .msub:hover .mic{background:var(--fg);color:var(--bg)}
 @media (prefers-reduced-motion:no-preference){.mpanel{animation:mslide .2s ease-out}.mdim{animation:mfade .2s ease-out}@keyframes mslide{from{transform:translateX(100%)}}@keyframes mfade{from{opacity:0}}}
+@media (prefers-reduced-motion:no-preference){.hcard.in>*{animation:hin .45s ease}@keyframes hin{from{opacity:0;transform:translateX(16px)}}}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .12s ease}.card:hover{transform:translateY(-2px)}}
 </style>
 </head>
@@ -214,11 +229,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 
   function header() {
     return '<header class="top"><div class="wrap"><a class="logo hd" href="#home" aria-label="윤님 홈"><span>YUN</span><span>NIM</span></a>' +
-      '<nav class="main" aria-label="주요 메뉴"><button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg>메뉴</button><a href="#browse">전체 둘러보기</a><a href="#all">전체 상품</a></nav></div></header>';
+      '<nav class="main" aria-label="주요 메뉴"><a href="#browse">전체 둘러보기</a><a href="#all">전체 상품</a><button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg>메뉴</button></nav></div></header>';
   }
   function footer() {
     return '<footer class="bottom"><div class="wrap"><div class="fl"><span class="flogo hd" aria-label="윤님"><span>YUN</span><span>NIM</span></span>' +
-      '<span style="font-size:14px;line-height:1.7">[YOUR 운영자 정보 · 문의 이메일]</span></div>' +
+      '<address class="biz"><b>윤님</b><span>대표이사 윤혜원 (YUN HYE WON)</span><span>04777 서울특별시 성동구 성수동2가 331-41, 1층 103호</span><span>103, 1st Floor, 331-41 Seongsu-dong 2-ga, Seongdong-gu, Seoul</span>' +
+      '<span>전화 <a class="flink" href="tel:010-3262-2651">010-3262-2651</a></span><span>이메일 <a class="flink" href="mailto:hyewonyun5@gmail.com">hyewonyun5@gmail.com</a></span></address></div>' +
       '<nav aria-label="하단 메뉴"><a class="flink" href="#browse">전체 둘러보기</a><a class="flink" href="#all">전체 상품</a><a class="flink" href="#home">이용약관</a><a class="flink" href="#home">개인정보처리방침</a></nav></div></footer>';
   }
 
@@ -228,25 +244,65 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     return none;
   }
 
+  /* ---- 홈 추천 상품: 4초마다 다음 상품으로 넘어가요 ---- */
+  var HERO_MS = 4000;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var playing = !calm.matches, heroTimer = 0;
+  function spotList() { return popFirst(S.products).slice(0, 6); }
+  function spotCard(p, slide) {
+    return '<a class="card hcard' + (slide ? ' in' : '') + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
+      thumb(p, '1 / 1') +
+      '<div class="stack-tight"><span class="meta">추천 · ' + esc(gOf(p)) + ' · ' + esc(p.cat) + '</span><span class="pname big">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>';
+  }
+  function playBtn() {
+    if (S.products.length < 2) return '';
+    return '<button type="button" class="play" data-act="play" aria-label="' + (playing ? '자동 넘김 멈추기' : '자동 넘김 시작') + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="' + (playing ? 'M4 3H7.5V15H4ZM10.5 3H14V15H10.5Z' : 'M5 3L15 9L5 15Z') + '"/></svg></button>';
+  }
+  /* 화면 전체를 다시 그리지 않고 추천 칸만 바꿔요 (옆으로 밀어 둔 상품 줄이 되돌아가지 않게) */
+  function showHero(i) {
+    var box = document.getElementById('spotcard'), list = spotList();
+    if (!box || !list[i]) return;
+    ctx.hero = i;
+    box.innerHTML = spotCard(list[i], true);
+    document.querySelectorAll('#spot .tb').forEach(function (b, n) { b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+  }
+  function startHero() {
+    clearInterval(heroTimer);
+    heroTimer = setInterval(function () {
+      var spot = document.getElementById('spot'), n = spotList().length;
+      if (!playing || !spot || n < 2 || document.hidden || ctx.menu.open) return;
+      if (spot.querySelector(':focus-visible') || (window.matchMedia('(hover: hover)').matches && spot.matches(':hover'))) return;
+      showHero((ctx.hero + 1) % n);
+    }, HERO_MS);
+  }
+  function setPlaying(on) {
+    playing = on;
+    var b = document.querySelector('#spot .play');
+    if (b) {
+      var had = document.activeElement === b;
+      b.outerHTML = playBtn();
+      if (had) document.querySelector('#spot .play').focus();
+    }
+    startHero();
+  }
+  calm.addEventListener('change', function () { setPlaying(!calm.matches); });
+
   function viewHome() {
     var all = S.products;
-    var spot = popFirst(all).slice(0, 6);
+    var spot = spotList();
     if (ctx.hero >= spot.length) ctx.hero = 0;
     var cur = spot[ctx.hero];
     var heroCard = '';
     if (cur) {
-      heroCard = '<div style="display:flex;flex-direction:column;gap:12px">' +
-        '<a class="card" href="' + esc(safeUrl(cur.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(cur.name + ', ' + cur.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
-        thumb(cur, '1 / 1', 'hero-th') +
-        '<div class="stack-tight"><span class="meta">추천 · ' + esc(gOf(cur)) + ' · ' + esc(cur.cat) + '</span><span class="pname big">' + esc(cur.name) + '</span><span class="price">' + esc(priceText(cur)) + '</span><span class="go">구매처로 이동 →</span></div></a>' +
+      heroCard = '<div class="spot" id="spot"><div id="spotcard">' + spotCard(cur, false) + '</div>' +
         '<div class="thumbs" role="group" aria-label="추천 상품 고르기">' +
         spot.map(function (p, i) {
           var img = safeImg(p.img);
           var inner = img ? '<img src="' + img + '" alt="">' : esc(String(p.brand).charAt(0));
           return '<button type="button" class="tb" data-act="hero" data-i="' + i + '" aria-pressed="' + (i === ctx.hero ? 'true' : 'false') + '" aria-label="' + esc(p.name) + ' 보기"' + (img ? '' : ' style="background:' + TINTS[hash(p.brand) % 4] + '"') + '>' + inner + '</button>';
-        }).join('') + '</div></div>';
+        }).join('') + playBtn() + '</div></div>';
     } else {
-      heroCard = '<div class="card"><div class="th" style="aspect-ratio:1 / 1" aria-hidden="true"><span>' + (ctx.status === 'loading' ? '불러오는 중' : '상품 준비 중') + '</span></div></div>';
+      heroCard = '<div class="spot"><div class="card hcard"><div class="th" style="aspect-ratio:1 / 1" aria-hidden="true"></div><span class="stack-tight">' + (ctx.status === 'loading' ? '불러오는 중' : '상품 준비 중') + '</span></div></div>';
     }
 
     var html = '<section class="wrap hero"><div class="copy">' +
@@ -257,14 +313,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     if (!all.length) {
       html += '<section class="wrap sec"><p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p></section>';
     } else {
-      html += '<section class="wrap sec"><div class="sec-head"><h2 class="hd">새로 올라온 상품</h2><a class="more" href="#browse">전체 보기 →</a></div><div class="grid">' +
-        newest(all).slice(0, 4).map(function (p) { return card(p, false); }).join('') + '</div></section>';
+      html += '<section class="wrap sec"><div class="sec-head"><h2 class="hd">새로 올라온 상품</h2><a class="more" href="#browse">전체 보기 →</a></div><div class="line">' +
+        newest(all).slice(0, 6).map(function (p) { return card(p, false); }).join('') + '</div></section>';
       SECTIONS.forEach(function (key) {
-        var items = popFirst(forRoute(key)).slice(0, 4);
+        var items = popFirst(forRoute(key)).slice(0, 6);
         if (!items.length) return;
         var R = ROUTES[key];
         html += '<section class="wrap sec cat" aria-label="' + esc(R.t) + '"><div class="sec-head"><h2 class="hd">' + esc(R.t) + ' 인기 상품</h2>' +
-          '<a class="more" href="#' + key + '" aria-label="' + esc(R.t) + ' 더보기">더보기 →</a></div><div class="grid">' +
+          '<a class="more" href="#' + key + '" aria-label="' + esc(R.t) + ' 더보기">더보기 →</a></div><div class="line">' +
           items.map(function (p) { return card(p, true); }).join('') + '</div></section>';
       });
     }
@@ -377,7 +433,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     var el = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!el) return;
     var act = el.getAttribute('data-act');
-    if (act === 'hero') { ctx.hero = Number(el.getAttribute('data-i')) || 0; render(); return; }
+    if (act === 'hero') { showHero(Number(el.getAttribute('data-i')) || 0); startHero(); return; }
+    if (act === 'play') { setPlaying(!playing); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'mclose') { closeMenu(true); return; }
     if (act === 'mset') {
@@ -404,6 +461,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     try { S.products = JSON.parse(last) || []; ctx.status = S.products.length ? 'ready' : 'loading'; } catch (e) { last = ''; }
   }
   render();
+  startHero();
   fetch(API).then(function (r) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
