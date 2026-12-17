@@ -118,6 +118,36 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .mic svg{width:62%;height:62%}
 .msub:hover .mic{background:var(--fg);color:var(--bg)}
 @media (prefers-reduced-motion:no-preference){.mpanel{animation:mslide .2s ease-out}.mdim{animation:mfade .2s ease-out}@keyframes mslide{from{transform:translateX(100%)}}@keyframes mfade{from{opacity:0}}}
+.cwrap{position:relative;display:flex;min-width:0}
+.cwrap>.card{flex:1 1 0}
+.heart{position:absolute;top:16px;right:16px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.line .heart{top:14px;right:14px}
+.heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.heart[aria-pressed="true"] svg{fill:currentColor}
+.login{display:flex;flex-direction:column;gap:32px;max-width:452px;padding-top:72px;padding-bottom:32px}
+.login h1,.my h1,.doc h1{margin:0;font-size:36px;font-weight:700;line-height:1.3}
+.login .btn{width:100%}
+.login .more{align-self:flex-start}
+.note{margin:12px 0 0;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+.fine{margin:0;font-size:14px;line-height:1.7;color:#595959;word-break:keep-all}
+.my{padding-top:48px;display:flex;flex-direction:column;gap:56px}
+.mysec{border-top:1px solid var(--line);padding-top:32px;display:flex;flex-direction:column;gap:24px;min-width:0}
+.mysec h2:focus{outline:none}
+.mysub{font-size:15px}
+.mynone{margin:0}
+.sizes{display:flex;flex-wrap:wrap;gap:16px}
+.sizes>div{flex:1 1 160px;max-width:260px;display:flex;flex-direction:column;gap:8px}
+.sizes label{font-size:14px;font-weight:700}
+.sizes select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.leave{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px}
+.leave p{margin:0;font-size:14px;word-break:keep-all}
+.leave div{display:flex;gap:8px}
+.danger{min-height:44px;padding:0 16px;border:1px solid var(--err);border-radius:4px;background:transparent;color:var(--err);font-size:14px;font-weight:700;cursor:pointer}
+.doc{max-width:760px;padding-top:48px;display:flex;flex-direction:column;gap:28px}
+.doc h2{margin:0 0 8px;font-size:18px;font-weight:700}
+.doc p{margin:0;font-size:15px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;max-width:calc(100vw - 32px);width:max-content;padding:14px 20px;border-radius:4px;border:1px solid #fff;background:var(--fg);color:var(--bg);font-size:15px;font-weight:700;visibility:hidden}
+#toast.on{visibility:visible}
 @media (prefers-reduced-motion:no-preference){.hcard.in>*{animation:hin .45s ease}@keyframes hin{from{opacity:0;transform:translateX(16px)}}}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .12s ease}.card:hover{transform:translateY(-2px)}}
 </style>
@@ -125,6 +155,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 <body>
 <div id="app"></div>
 <div id="drawer"></div>
+<div id="toast" role="status"></div>
 <script id="app-code">
 (function () {
   'use strict';
@@ -221,21 +252,22 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   }
   function card(p, showGender) {
     var meta = (showGender ? esc(gOf(p)) + ' · ' : '') + esc(p.cat) + ' · ' + esc(p.brand);
-    return '<a class="card" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+    var heart = memberOn ? '<button type="button" class="heart" data-act="like" data-id="' + esc(p.id) + '" aria-pressed="' + (M.likes.indexOf(String(p.id)) > -1) + '" aria-label="' + esc(p.name) + ' 찜하기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8C2 5 4 3 7 3C9 3 11 4 12 6C13 4 15 3 17 3C20 3 22 5 22 8C22 12 19 15 12 21Z"/></svg></button>' : '';
+    return '<div class="cwrap"><a class="card" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
       esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
       thumb(p, '4 / 5') +
-      '<div class="stack-tight"><span class="meta">' + meta + '</span><span class="pname">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>';
+      '<div class="stack-tight"><span class="meta">' + meta + '</span><span class="pname">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>' + heart + '</div>';
   }
 
   function header() {
     return '<header class="top"><div class="wrap"><a class="logo hd" href="#home" aria-label="윤님 홈"><span>YUN</span><span>NIM</span></a>' +
-      '<nav class="main" aria-label="주요 메뉴"><a href="#browse">전체 둘러보기</a><a href="#all">전체 상품</a><button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg>메뉴</button></nav></div></header>';
+      '<nav class="main" aria-label="주요 메뉴"><a href="#browse">전체 둘러보기</a><a href="#all">전체 상품</a>' + (memberOn ? (M.user ? '<a href="#my">마이페이지</a>' : '<a href="#login">로그인</a>') : '') + '<button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg>메뉴</button></nav></div></header>';
   }
   function footer() {
     return '<footer class="bottom"><div class="wrap"><div class="fl"><span class="flogo hd" aria-label="윤님"><span>YUN</span><span>NIM</span></span>' +
       '<address class="biz"><b>윤님</b><span>대표이사 윤혜원 (YUN HYE WON)</span><span>04777 서울특별시 성동구 성수동2가 331-41, 1층 103호</span><span>103, 1st Floor, 331-41 Seongsu-dong 2-ga, Seongdong-gu, Seoul</span>' +
       '<span>전화 <a class="flink" href="tel:010-3262-2651">010-3262-2651</a></span><span>이메일 <a class="flink" href="mailto:hyewonyun5@gmail.com">hyewonyun5@gmail.com</a></span></address></div>' +
-      '<nav aria-label="하단 메뉴"><a class="flink" href="#browse">전체 둘러보기</a><a class="flink" href="#all">전체 상품</a><a class="flink" href="#home">이용약관</a><a class="flink" href="#home">개인정보처리방침</a></nav></div></footer>';
+      '<nav aria-label="하단 메뉴"><a class="flink" href="#browse">전체 둘러보기</a><a class="flink" href="#all">전체 상품</a><a class="flink" href="' + (memberOn ? '#terms' : '#home') + '">이용약관</a><a class="flink" href="' + (memberOn ? '#privacy' : '#home') + '">개인정보처리방침</a></nav></div></footer>';
   }
 
   function emptyText(none) {
@@ -250,7 +282,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   var playing = !calm.matches, heroTimer = 0;
   function spotList() { return popFirst(S.products).slice(0, 6); }
   function spotCard(p, slide) {
-    return '<a class="card hcard' + (slide ? ' in' : '') + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
+    return '<a class="card hcard' + (slide ? ' in' : '') + '" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
       thumb(p, '1 / 1') +
       '<div class="stack-tight"><span class="meta">추천 · ' + esc(gOf(p)) + ' · ' + esc(p.cat) + '</span><span class="pname big">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>';
   }
@@ -375,11 +407,296 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
       '</main>';
   }
 
+
+  /* ==== 회원: 구글 로그인(Supabase)과 마이페이지 ====
+     LOGIN_OPEN이 false면 방문자에게는 로그인 메뉴와 하트가 안 보여요. 주소 뒤에 #login을 붙여 연 브라우저에서만 시험할 수 있어요.
+     KEY는 공개용 키라서 여기 있어도 괜찮아요. Secret key는 절대 넣지 마세요. */
+  var LOGIN_OPEN = false;
+  var SB_URL = 'https://ocdfhsowwmfjlwccwetk.supabase.co';
+  var SB_KEY = 'sb_publishable_0sNHyCt8Skyb6BRWlaez4w_RkrxoJje';
+  var SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';
+  var SB_SRI = 'sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7';
+  var TOPS = ['XS', 'S', 'M', 'L', 'XL', '2XL'];
+  var WAIST = [];
+  for (var w = 24; w <= 38; w++) WAIST.push(String(w));
+  var SIZES = [['outer_size', '아우터', TOPS], ['top_size', '상의', TOPS], ['bottom_size', '하의 (허리, 인치)', WAIST]];
+
+  var sb = null;
+  var M = blank('off');   /* state: off | loading | out | in | error */
+  function blank(state) { return { state: state, user: null, likes: [], recent: [], brands: [], sizes: {}, leaving: false }; }
+  function recall(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function keep(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  var memberOn = LOGIN_OPEN || recall('yunnim-login-test') === '1';
+
+  var toastTimer = 0;
+  function toast(text) {
+    var t = document.getElementById('toast');
+    t.textContent = text;
+    t.className = 'on';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ''; }, 3500);
+  }
+  function routeNow() { return location.hash.slice(1).split('?')[0] || 'home'; }
+
+  function startMember() {
+    if (M.state !== 'off') return;
+    M.state = 'loading';
+    var s = document.createElement('script');
+    s.src = SB_LIB; s.integrity = SB_SRI; s.crossOrigin = 'anonymous';
+    s.onerror = function () { M.state = 'error'; render(); };
+    s.onload = function () {
+      /* 로그인 결과는 ?code=로 돌아와요. #은 페이지 이동에 쓰고 있어서 PKCE 방식이 필요해요. */
+      var q = new URLSearchParams(location.search);
+      if (q.get('error')) {
+        toast(q.get('error') === 'access_denied' ? '로그인을 취소했어요.' : '로그인하지 못했어요. 다시 시도해 주세요.');
+        history.replaceState(null, '', location.pathname + '#login');
+      }
+      sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce' } });
+      /* 이 콜백 안에서 바로 sb를 부르면 멈출 수 있어서 setTimeout으로 미뤄요 */
+      sb.auth.onAuthStateChange(function (ev, session) {
+        setTimeout(function () { onSession(session ? session.user : null); }, 0);
+      });
+    };
+    document.head.appendChild(s);
+  }
+  function onSession(user) {
+    if (!user) {
+      if (M.state === 'out') return;
+      M = blank('out');
+      render();
+      return;
+    }
+    if (M.user && M.user.id === user.id) return;
+    M = blank('loading');
+    M.user = user;
+    loadMember(user.id);
+  }
+  function loadMember(id) {
+    Promise.all([
+      sb.from('likes').select('product_id').order('created_at', { ascending: false }),
+      sb.from('recent_views').select('product_id').order('seen_at', { ascending: false }),
+      sb.from('brand_follows').select('brand').order('created_at'),
+      sb.from('sizes').select('outer_size,top_size,bottom_size').maybeSingle()
+    ]).then(function (r) {
+      if (!M.user || M.user.id !== id) return;
+      r.forEach(function (x) { if (x.error) throw x.error; });
+      M.likes = r[0].data.map(function (x) { return x.product_id; });
+      M.recent = r[1].data.map(function (x) { return x.product_id; });
+      M.brands = r[2].data.map(function (x) { return x.brand; });
+      M.sizes = r[3].data || {};
+      M.state = 'in';
+      /* 로그인 전에 하트를 눌렀다면 그 상품을 찜하고 보던 곳으로 돌아가요 */
+      var back = recall('yunnim-back'), want = recall('yunnim-want');
+      keep('yunnim-back', ''); keep('yunnim-want', '');
+      if (want && M.likes.indexOf(want) < 0) setLike(want, true);
+      if (back || routeNow() === 'login') history.replaceState(null, '', location.pathname + (back || '#my'));
+      render();
+    }).catch(function (e) {
+      console.error('회원 정보를 불러오지 못했어요:', e);
+      if (M.user && M.user.id === id) { M.state = 'error'; render(); }
+    });
+  }
+  /* 화면을 먼저 바꾸고 저장해요. 저장에 실패하면 되돌려요. */
+  function save(query, undo) {
+    return query.then(function (r) { if (r.error) throw r.error; return true; }).catch(function (e) {
+      console.error('저장하지 못했어요:', e);
+      undo();
+      toast('저장하지 못했어요. 잠시 후 다시 해 주세요.');
+      return false;
+    });
+  }
+  function without(list, v) { return list.filter(function (x) { return x !== v; }); }
+  function paintHearts() {
+    document.querySelectorAll('.heart').forEach(function (b) { b.setAttribute('aria-pressed', String(M.likes.indexOf(b.getAttribute('data-id')) > -1)); });
+  }
+  function setLike(id, on) {
+    var m = M;
+    function put(v) { m.likes = v ? [id].concat(without(m.likes, id)) : without(m.likes, id); }
+    function show() { if (routeNow() === 'my') render(); else paintHearts(); }
+    put(on); show();
+    save(on ? sb.from('likes').upsert({ product_id: id }, { onConflict: 'user_id,product_id', ignoreDuplicates: true }) : sb.from('likes').delete().eq('product_id', id),
+      function () { put(!on); show(); });
+  }
+  function addRecent(id) {
+    if (M.state !== 'in') return;
+    M.recent = [id].concat(without(M.recent, id)).slice(0, 20);
+    sb.from('recent_views').upsert({ product_id: id, seen_at: new Date().toISOString() }, { onConflict: 'user_id,product_id' })
+      .then(function (r) { if (r.error) console.error('최근 본 상품을 저장하지 못했어요:', r.error); });
+  }
+  function setBrand(name, on) {
+    var m = M;
+    function put(v) { m.brands = v ? m.brands.concat(name) : without(m.brands, name); if (routeNow() === 'my') render(); }
+    put(on);
+    save(on ? sb.from('brand_follows').upsert({ brand: name }, { onConflict: 'user_id,brand', ignoreDuplicates: true }) : sb.from('brand_follows').delete().eq('brand', name),
+      function () { put(!on); });
+  }
+
+  /* 카카오톡·인스타그램 같은 앱 안의 브라우저에서는 구글이 로그인을 막아요 */
+  function inApp() { return /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|\bLine\//i.test(navigator.userAgent); }
+  function signIn() {
+    if (!sb) { toast('잠시 후 다시 눌러 주세요.'); return; }
+    fetch(SB_URL + '/auth/v1/settings', { headers: { apikey: SB_KEY } }).then(function (r) { return r.json(); }).then(function (s) {
+      if (!s.external || !s.external.google) { toast('구글 로그인이 아직 준비되지 않았어요.'); return; }
+      return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } }).then(function (r) { if (r.error) throw r.error; });
+    }).catch(function (e) { console.error(e); toast('로그인하지 못했어요. 다시 시도해 주세요.'); });
+  }
+
+  function note(text) { return '<main class="wrap"><p class="empty" role="status">' + text + '</p></main>'; }
+  var LOAD_FAIL = '회원 정보를 불러오지 못했어요. 새로고침해 주세요. <button type="button" class="btn ghost small" data-act="logout">로그아웃</button>';
+  function viewLogin() {
+    if (M.state === 'in' || (M.state === 'loading' && M.user)) return note('로그인하는 중이에요…');
+    if (M.state === 'error') return note(LOAD_FAIL);
+    var url = location.origin + '/#login';
+    var body = inApp()
+      ? '<p class="note"><b>지금 앱에서는 구글 로그인이 막혀 있어요.</b> 크롬이나 사파리에서 열어 주세요.</p>' +
+        (/KAKAOTALK/i.test(navigator.userAgent) ? '<a class="btn" href="kakaotalk://web/openExternal?url=' + encodeURIComponent(url) + '">다른 브라우저로 열기</a>' : '<p class="note">주소: ' + esc(url) + '</p>')
+      : '<button type="button" class="btn" data-act="login">Google로 계속하기</button>';
+    return '<main class="wrap login"><div><h1 class="hd">로그인</h1><p class="note">마음에 드는 옷을 저장해 두고, 어느 기기에서든 다시 볼 수 있어요.</p></div>' + body +
+      '<p class="fine">처음이라면 자동으로 가입돼요. 계속하면 <a href="#terms">이용약관</a>과 <a href="#privacy">개인정보처리방침</a>에 동의하게 돼요. 만 14세 이상만 가입할 수 있어요.</p>' +
+      '<a class="more" href="#home">로그인 없이 둘러보기</a></main>';
+  }
+  function byIds(ids) {
+    var map = {};
+    S.products.forEach(function (p) { map[p.id] = p; });
+    return ids.map(function (id) { return map[id]; }).filter(Boolean);
+  }
+  function lineOf(list) { return '<div class="line">' + list.map(function (p) { return card(p, false); }).join('') + '</div>'; }
+  function viewMy() {
+    if (M.state === 'error') return note(LOAD_FAIL);
+    if (M.state === 'out') return note('로그인하면 볼 수 있어요. <a href="#login">로그인하기</a>');
+    if (M.state !== 'in') return note('불러오는 중이에요…');
+    var meta = M.user.user_metadata || {};
+    var name = meta.full_name || meta.name || '회원';
+    var likes = byIds(M.likes), recent = byIds(M.recent);
+    var all = M.brands.slice();
+    S.products.forEach(function (p) { if (all.indexOf(p.brand) < 0) all.push(p.brand); });
+    all.sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+    var mine = newest(S.products.filter(function (p) { return M.brands.indexOf(p.brand) > -1; })).slice(0, 12);
+    var wait = ctx.status === 'loading' ? emptyText('') : '';
+    function sec(id, title, sub, side, body) {
+      return '<section class="mysec" aria-labelledby="' + id + '"><div class="sec-head"><div class="stack-tight"><h2 class="hd" id="' + id + '" tabindex="-1">' + title + '</h2><span class="mysub">' + sub + '</span></div>' + side + '</div>' + body + '</section>';
+    }
+    return '<main class="wrap my"><div class="sec-head"><div class="stack-tight"><h1 class="hd">마이페이지</h1><span><b>' + esc(name) + '</b>님 · ' + esc(M.user.email || '') + '</span></div><button type="button" class="btn ghost small" data-act="logout">로그아웃</button></div>' +
+      sec('my-likes', '찜한 상품', likes.length + '개 · 하트를 누르면 목록에서 빠져요', '',
+        likes.length ? lineOf(likes) : '<p class="mynone">' + (wait || '아직 찜한 상품이 없어요. <a href="#browse">상품 둘러보기</a>') + '</p>') +
+      sec('my-recent', '최근 본 상품', '구매처로 이동했던 상품이에요', recent.length ? '<button type="button" class="btn ghost small" data-act="norecent">기록 지우기</button>' : '',
+        recent.length ? lineOf(recent) : '<p class="mynone">' + (wait || '최근 본 상품이 없어요.') + '</p>') +
+      sec('my-brands', '관심 브랜드', '브랜드를 고르면 새 상품을 여기서 모아 볼 수 있어요', '',
+        (all.length ? '<div class="frow" role="group" aria-label="관심 브랜드 고르기">' + all.map(function (b) { return chip(b, M.brands.indexOf(b) > -1, 'data-act="brand" data-v="' + esc(b) + '"'); }).join('') + '</div>' : '<p class="mynone">' + (wait || '아직 등록된 브랜드가 없어요.') + '</p>') + (mine.length ? lineOf(mine) : '')) +
+      sec('my-sizes', '내 사이즈', '쇼핑몰에서 사이즈를 고를 때 참고하세요. 브랜드마다 조금씩 달라요', '',
+        '<div class="sizes">' + SIZES.map(function (z) {
+          return '<div><label for="' + z[0] + '">' + z[1] + '</label><select id="' + z[0] + '" data-size="' + z[0] + '"><option value="">선택 안 함</option>' +
+            z[2].map(function (v) { return '<option' + (M.sizes[z[0]] === v ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select></div>';
+        }).join('') + '</div>') +
+      '<section class="mysec leave" aria-label="회원 탈퇴"><p>' + (M.leaving ? '찜, 최근 본 상품, 관심 브랜드, 사이즈와 계정이 모두 지워지고 되돌릴 수 없어요.' : '탈퇴하면 저장한 내용이 모두 지워져요.') + '</p><div>' +
+      (M.leaving ? '<button type="button" class="btn ghost small" data-act="stay">취소</button>' : '') +
+      '<button type="button" class="danger" data-act="leave">' + (M.leaving ? '탈퇴하고 모두 지우기' : '회원 탈퇴') + '</button></div></section></main>';
+  }
+
+  /* [ ] 안의 내용은 운영자가 확인하고 채워야 해요. 로그인을 공개하기 전에 꼭 검토하세요. */
+  var DOCS = {
+    terms: ['이용약관', [
+      ['서비스 내용', '윤님은 여러 쇼핑몰의 의류 상품을 모아 보여주고, 상품을 누르면 해당 쇼핑몰의 판매 페이지로 연결해요.'],
+      ['판매와 결제', '윤님은 상품을 직접 판매하지 않아요. 주문, 결제, 배송, 교환과 환불은 각 쇼핑몰과 이용자 사이에서 이루어져요. 가격과 재고는 쇼핑몰에서 바뀔 수 있으니 구매 전에 판매 페이지에서 확인해 주세요.'],
+      ['제휴와 수수료', '[제휴 링크로 수수료를 받는지 여부와 내용 입력]'],
+      ['회원 가입과 탈퇴', '만 14세 이상이면 구글 계정으로 가입할 수 있어요. 마이페이지에서 언제든 탈퇴할 수 있고, 탈퇴하면 저장한 내용이 지워져요.'],
+      ['금지하는 행동', '다른 사람의 계정을 쓰거나, 서비스를 방해하거나, 법을 어기는 목적으로 이용하면 안 돼요.'],
+      ['서비스 변경과 중단', '서비스를 바꾸거나 멈춰야 하면 사이트에 미리 알려요. 갑작스러운 장애처럼 미리 알릴 수 없으면 나중에 알려요.'],
+      ['약관 변경', '약관을 바꾸면 시행일 7일 전부터 사이트에 알려요. 이용자에게 불리한 변경은 30일 전부터 알려요.'],
+      ['문의', '윤님 · 대표이사 윤혜원 · hyewonyun5@gmail.com'],
+      ['시행일', '[시행일 입력]']
+    ]],
+    privacy: ['개인정보처리방침', [
+      ['처리 목적', '회원 확인과 로그인 유지, 찜한 상품·최근 본 상품·관심 브랜드·사이즈 저장, 문의 응대에만 개인정보를 써요.'],
+      ['처리하는 항목', '구글 로그인으로 받는 정보: 이름, 이메일 주소, 프로필 사진 주소, 구글 계정 식별값. 이용하면서 저장하는 정보: 찜한 상품, 최근 본 상품, 관심 브랜드, 사이즈. 자동으로 생기는 정보: 로그인 시각, 접속 IP 주소, 브라우저 정보.'],
+      ['보유 기간', '회원 탈퇴 때까지 보관하고, 탈퇴하면 바로 지워요. 최근 본 상품은 최신 20개만 남겨요. 접속 기록은 [Supabase와 Vercel의 기록 보관 기간 확인 후 입력]. 법에서 보관하라고 정한 정보는 그 기간 동안 따로 보관해요.'],
+      ['제3자 제공', '이용자의 개인정보를 다른 곳에 팔거나 제공하지 않아요. 법에 따라 요구받은 경우는 예외예요.'],
+      ['처리 위탁과 국외 이전', 'Supabase Inc.에 회원 정보 저장과 로그인 처리를, Vercel Inc.에 사이트 운영을 맡겨요. 저장 위치와 이전 국가: [Supabase 프로젝트 지역 확인 후 입력]. 이전 항목은 위 "처리하는 항목"과 같고, 서비스를 이용할 때 인터넷을 통해 전송돼요. 국외 이전을 원하지 않으면 로그인하지 않고 이용할 수 있어요. [각 회사의 연락처와 보유 기간 입력]'],
+      ['파기 방법', '보유 기간이 끝나거나 탈퇴하면 데이터베이스에서 복구할 수 없게 지워요.'],
+      ['이용자의 권리', '마이페이지에서 내 정보를 보고, 고치고, 지울 수 있어요. 열람, 정정, 삭제, 처리 정지와 동의 철회는 아래 연락처로도 요청할 수 있어요.'],
+      ['만 14세 미만', '만 14세 미만은 가입할 수 없어요. 가입한 사실을 알게 되면 계정과 정보를 지워요.'],
+      ['브라우저에 저장하는 정보', '로그인 유지와 빠른 화면 표시를 위해 브라우저 저장 공간(localStorage)을 써요. 브라우저 설정에서 지울 수 있고, 지우면 로그아웃돼요. 글꼴과 프로그램 파일을 불러올 때 Google Fonts와 jsDelivr에 접속해요.'],
+      ['안전하게 지키는 방법', '비밀번호를 받거나 저장하지 않아요. 정보는 암호화해서 주고받고, 회원은 본인 정보에만 접근할 수 있어요.'],
+      ['개인정보 보호책임자', '[이름과 직책 확인 후 입력] · hyewonyun5@gmail.com'],
+      ['피해 구제', '개인정보 침해신고센터 118 (privacy.kisa.or.kr), 개인정보 분쟁조정위원회 1833-6972 (kopico.go.kr)'],
+      ['변경과 시행일', '내용을 바꾸면 사이트에 알려요. [시행일 입력]']
+    ]]
+  };
+  function viewDoc(key) {
+    var d = DOCS[key];
+    return '<main class="wrap doc"><h1 class="hd">' + d[0] + '</h1>' + (LOGIN_OPEN ? '' : '<p class="note"><b>검토 중인 초안이에요.</b> 아직 시행되지 않았어요.</p>') +
+      d[1].map(function (s, i) { return '<section><h2>' + (i + 1) + '. ' + s[0] + '</h2><p>' + esc(s[1]) + '</p></section>'; }).join('') + '</main>';
+  }
+
+  /* 눌러서 처리했으면 true */
+  function memberClick(act, el) {
+    if (act === 'like') {
+      var id = el.getAttribute('data-id');
+      if (M.state === 'in') {
+        setLike(id, M.likes.indexOf(id) < 0);
+        if (routeNow() === 'my') document.getElementById('my-likes').focus({ preventScroll: true });
+      } else if (M.state === 'out') {
+        keep('yunnim-want', id);
+        keep('yunnim-back', location.hash || '#home');
+        location.hash = 'login';
+        toast('로그인하면 찜할 수 있어요.');
+      } else toast('잠시 후 다시 눌러 주세요.');
+      return true;
+    }
+    if (act === 'login') { signIn(); return true; }
+    if (act === 'logout') {
+      if (!sb) { location.reload(); return true; }
+      sb.auth.signOut({ scope: 'local' }).then(function () { onSession(null); location.hash = 'home'; toast('로그아웃했어요.'); });
+      return true;
+    }
+    if (M.state !== 'in') return false;
+    if (act === 'brand') {
+      var v = el.getAttribute('data-v');
+      setBrand(v, M.brands.indexOf(v) < 0);
+      document.querySelectorAll('[data-act="brand"]').forEach(function (b) { if (b.getAttribute('data-v') === v) b.focus({ preventScroll: true }); });
+      return true;
+    }
+    if (act === 'norecent') {
+      var m = M, old = M.recent;
+      M.recent = []; render();
+      document.getElementById('my-recent').focus({ preventScroll: true });
+      save(sb.from('recent_views').delete().eq('user_id', M.user.id), function () { m.recent = old; render(); });
+      return true;
+    }
+    if (act === 'stay') { M.leaving = false; render(); app.querySelector('[data-act="leave"]').focus(); return true; }
+    if (act === 'leave') {
+      if (!M.leaving) { M.leaving = true; render(); app.querySelector('[data-act="stay"]').focus(); return true; }
+      el.disabled = true;
+      sb.rpc('delete_my_account').then(function (r) {
+        if (r.error) throw r.error;
+        return sb.auth.signOut({ scope: 'local' }).catch(function () {}).then(function () { onSession(null); location.hash = 'home'; toast('탈퇴했어요. 저장한 내용을 모두 지웠어요.'); });
+      }).catch(function (e) { console.error(e); el.disabled = false; toast('탈퇴하지 못했어요. 잠시 후 다시 해 주세요.'); });
+      return true;
+    }
+    return false;
+  }
+  document.addEventListener('change', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-size');
+    if (!k || M.state !== 'in') return;
+    var m = M, el = e.target, old = M.sizes[k] || '', row = { user_id: M.user.id };
+    M.sizes[k] = el.value;
+    SIZES.forEach(function (z) { row[z[0]] = M.sizes[z[0]] || ''; });
+    save(sb.from('sizes').upsert(row), function () { m.sizes[k] = old; el.value = old; }).then(function (ok) { if (ok) toast('저장했어요.'); });
+  });
+  /* 구매처로 이동한 상품을 최근 본 상품에 남겨요 (휠 클릭으로 새 탭을 열어도) */
+  function seen(e) { var a = e.target.closest && e.target.closest('a.card[data-id]'); if (a && (e.type === 'click' || e.button === 1)) addRecent(a.getAttribute('data-id')); }
+  document.addEventListener('click', seen);
+  document.addEventListener('auxclick', seen);
+
   function render() {
     var parts = location.hash.slice(1).split('?');
     var route = parts[0] || 'home';
     var body;
+    if (route === 'login' && !memberOn) { keep('yunnim-login-test', '1'); memberOn = true; startMember(); }
     if (route === 'browse') body = viewBrowse();
+    else if (route === 'login') body = viewLogin();
+    else if (route === 'my' && memberOn) body = viewMy();
+    else if (DOCS[route]) body = viewDoc(route);
     else if (ROUTES[route]) body = viewList(route, parts[1] || '');
     else body = viewHome();
     app.innerHTML = header() + body + footer();
@@ -433,6 +750,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
     var el = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!el) return;
     var act = el.getAttribute('data-act');
+    if (memberClick(act, el)) return;
     if (act === 'hero') { showHero(Number(el.getAttribute('data-i')) || 0); startHero(); return; }
     if (act === 'play') { setPlaying(!playing); return; }
     if (act === 'menu') { openMenu(); return; }
@@ -452,7 +770,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
       return;
     }
   });
-  window.addEventListener('hashchange', function () { closeMenu(false); render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () {
+    closeMenu(false);
+    M.leaving = false;
+    /* 찜하려다 로그인을 그만두고 다른 곳으로 가면 잊어요 */
+    if (['login', 'terms', 'privacy'].indexOf(routeNow()) < 0) { keep('yunnim-want', ''); keep('yunnim-back', ''); }
+    if (routeNow() === 'login' && M.state === 'in') { location.replace('#my'); return; }
+    render();
+    window.scrollTo(0, 0);
+  });
 
   /* 지난번 목록을 먼저 보여주고, 시트의 최신 목록이 오면 바꿔요 */
   var last = '';
@@ -460,6 +786,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
   if (last) {
     try { S.products = JSON.parse(last) || []; ctx.status = S.products.length ? 'ready' : 'loading'; } catch (e) { last = ''; }
   }
+  if (memberOn) startMember();
   render();
   startHero();
   fetch(API).then(function (r) {
