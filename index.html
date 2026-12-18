@@ -157,6 +157,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .search button{width:50px;padding:0;border:0;background:var(--fg);color:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .found{padding-top:32px;padding-bottom:40px;display:flex;flex-direction:column;gap:20px}
 .found p{margin:0;font-size:18px;font-weight:700}
+.rel{display:flex;flex-direction:column;gap:12px}
+.rel h2{margin:0;font-size:16px;font-weight:700}
+.rel ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rel button{min-height:44px;max-width:100%;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.rel button:hover{background:var(--accent);color:var(--bg)}
 .subnav{background:var(--accent)}
 .subnav .wrap{display:flex;gap:0 28px;overflow-x:auto}
 .subnav a{flex:none;display:inline-flex;align-items:center;min-height:48px;color:var(--bg);font-size:15px;font-weight:700;text-decoration:none}
@@ -634,16 +639,56 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   }
 
   /* ---- 검색: 홈은 문을 연 모든 매장, 매장 안에서는 그 매장 상품만 찾아요. 검색창은 그대로 두고 결과 칸만 바꿔요 (한글 입력이 끊기지 않게) ---- */
+  /* 한글을 자음과 모음으로 풀어요. '코트'를 치는 중간 글자인 '콭'이나 첫 자음 'ㅋ'만 쳐도 찾을 수 있게 해요. */
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG = 'ㅏ,ㅐ,ㅑ,ㅒ,ㅓ,ㅔ,ㅕ,ㅖ,ㅗ,ㅗㅏ,ㅗㅐ,ㅗㅣ,ㅛ,ㅜ,ㅜㅓ,ㅜㅔ,ㅜㅣ,ㅠ,ㅡ,ㅡㅣ,ㅣ'.split(','), JONG = ',ㄱ,ㄲ,ㄱㅅ,ㄴ,ㄴㅈ,ㄴㅎ,ㄷ,ㄹ,ㄹㄱ,ㄹㅁ,ㄹㅂ,ㄹㅅ,ㄹㅌ,ㄹㅍ,ㄹㅎ,ㅁ,ㅂ,ㅂㅅ,ㅅ,ㅆ,ㅇ,ㅈ,ㅊ,ㅋ,ㅌ,ㅍ,ㅎ'.split(',');
+  function jamo(t) {
+    return t.replace(/[가-힣]/g, function (c) { var n = c.charCodeAt(0) - 44032; return CHO[Math.floor(n / 588)] + JUNG[Math.floor(n % 588 / 28)] + JONG[n % 28]; });
+  }
+  /* 마지막 글자가 자음만 있거나 받침이 있으면 아직 치는 중일 수 있어요 */
+  function midTyping(c) { return /[ㄱ-ㅣ]/.test(c) || (/[가-힣]/.test(c) && (c.charCodeAt(0) - 44032) % 28 > 0); }
+  function typingHit(text, word) {
+    if (!midTyping(word.slice(-1))) return false;
+    var w = jamo(word);
+    return text.split(/\s+/).some(function (x) { return jamo(x.slice(0, word.length + 1)).indexOf(w) === 0; });
+  }
+  function hayOf(p) {
+    return [p.name, p.brand, p.cat, p.sub, p.mood, p.skin, storeOf(p)].concat([p.cat, p.sub, p.mood, storeOf(p)].concat(skinsOf(p)).map(function (v) { return v ? tr(v) : ''; })).join(' ').toLowerCase();
+  }
+  /* 글자가 그대로 맞는 상품을 먼저 찾고, 하나도 없을 때만 아직 덜 쓴 글자로 봐요 */
+  function findHits(list, key) {
+    var words = key.split(/\s+/), hays = list.map(hayOf);
+    function by(test) { return list.filter(function (p, i) { return words.every(function (w) { return test(hays[i], w); }); }); }
+    var hits = by(function (h, w) { return h.indexOf(w) > -1; });
+    return hits.length ? hits : by(function (h, w) { return h.indexOf(w) > -1 || typingHit(h, w); });
+  }
+  /* 관련검색어: 찾은 상품의 이름, 종류, 브랜드, 무드, 피부 타입에서 골라요. 그래서 누르면 항상 상품이 나와요. */
+  function relatedTerms(hits, key) {
+    var found = {}, order = 0;
+    function add(v, base, raw) {
+      v = (v || '').trim();
+      var label = raw ? v : tr(v), low = label.toLowerCase();
+      if (!v || low === key) return;
+      var at = low.indexOf(key), soft = at < 0 && typingHit(low, key);
+      if (base === 0 && at < 0 && !soft) return;
+      var t = found[low] || (found[low] = { v: v, raw: raw, n: 0, i: order++, r: at === 0 ? 0 : at > 0 || soft ? 1 : 2 });
+      t.n++;
+    }
+    hits.forEach(function (p) {
+      var w = p.name.split(/\s+/);
+      w.forEach(function (x, i) { if (/\d/.test(x)) return; add(x, 0, true); if (w[i + 1] && !/\d/.test(w[i + 1])) add(x + ' ' + w[i + 1], 0, true); });
+      add(p.sub, 1); add(p.cat, 1); add(p.mood, 1); skinsOf(p).forEach(function (v) { add(v, 1); }); add(p.brand, 1, true);
+    });
+    return Object.keys(found).map(function (k) { return found[k]; }).sort(function (x, y) { return x.r - y.r || y.n - x.n || x.i - y.i; }).slice(0, 10);
+  }
   function foundHtml() {
     var key = ctx.q.trim().toLowerCase();
     if (!key) return '';
     var home = !shopAt(routeNow());
-    var hits = popFirst(hereList()).filter(function (p) {
-      return key.split(/\s+/).every(function (w) { return [p.name, p.brand, p.cat, p.sub, p.mood, p.skin, storeOf(p)].concat([p.cat, p.sub, p.mood, storeOf(p)].concat(skinsOf(p)).map(function (v) { return v ? tr(v) : ''; })).join(' ').toLowerCase().indexOf(w) > -1; });
-    });
+    var hits = findHits(popFirst(hereList()), key), terms = relatedTerms(hits, key);
     var none = S.products.length ? '에 맞는 상품이 없어요. 다른 말로 찾아보세요.' : '';
     return '<section class="wrap found" aria-label="검색 결과"><p>' + (hits.length ? "'" + esc(ctx.q.trim()) + "' 검색 결과 " + hits.length + '개' : none ? "'" + esc(ctx.q.trim()) + "'" + none : emptyText('아직 등록된 상품이 없어요.')) + '</p>' +
-      (hits.length ? '<div class="line">' + hits.slice(0, 30).map(function (p) { return card(p, false, home); }).join('') + '</div>' : '') + '</section>';
+      (hits.length ? '<div class="line">' + hits.slice(0, 30).map(function (p) { return card(p, false, home); }).join('') + '</div>' : '') +
+      (terms.length ? '<div class="rel"><h2>관련검색어</h2><ul>' + terms.map(function (t) { return '<li><button type="button" data-act="term" data-v="' + esc(t.v) + '"' + (t.raw ? ' data-k="raw" translate="no"' : '') + '>' + esc(t.v) + '</button></li>'; }).join('') + '</ul></div>' : '') + '</section>';
   }
   function showFound() { var f = document.getElementById('found'); if (f) f.innerHTML = foundHtml(); }
   document.addEventListener('input', function (e) { if (e.target.id === 'q') { ctx.q = e.target.value; showFound(); } });
@@ -1201,6 +1246,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "개인정보처리방침": ["Privacy policy", "隐私政策", "プライバシーポリシー"],
     "운영자 페이지": ["Admin", "管理页面", "管理ページ"],
     "검색": ["Search", "搜索", "検索"],
+    "관련검색어": ["Related searches", "相关搜索", "関連キーワード"],
     "검색 결과": ["Search results", "搜索结果", "検索結果"],
     "상품 검색": ["Search products", "搜索商品", "商品検索"],
     "화장품, 브랜드 검색": ["Search beauty or brand", "搜索美妆、品牌", "コスメ・ブランドを検索"],
@@ -1572,6 +1618,15 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     if (act === 'korean') { setLang('ko'); return; }
     if (act === 'scene') { toggleScene(); return; }
     if (act === 'play') { setPlaying(!playing); return; }
+    if (act === 'term') {
+      var box = document.getElementById('q'), term = el.getAttribute('data-v');
+      ctx.q = box.value = el.getAttribute('data-k') === 'raw' ? term : tr(term);
+      showFound();
+      /* 키보드로 골랐을 때만 검색창으로 돌아가요. 휴대폰 자판이 다시 올라오지 않게 해요. */
+      if (!e.detail) box.focus();
+      document.getElementById('found').scrollIntoView({ block: 'nearest' });
+      return;
+    }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'mclose') { closeMenu(true); return; }
     if (act === 'mset') {
