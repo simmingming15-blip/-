@@ -18,9 +18,9 @@
 
 ## 회원 기능
 
-구글 로그인과 마이페이지(주문 내역, 배송지, 찜, 최근 본 상품, 관심 브랜드)는 Supabase를 써요.
+구글 로그인과 마이페이지(주문 내역, 배송지, 최근 본 상품, 관심 브랜드)는 Supabase를 써요.
 
-- `supabase/setup.sql`: 표와 권한 설정. (`sizes` 표는 지금 사이트에서 쓰지 않아요.) Supabase의 SQL Editor에 붙여 넣고 실행해요.
+- `supabase/setup.sql`: 표와 권한 설정. (`sizes`와 `likes` 표는 지금 사이트에서 쓰지 않아요.) Supabase의 SQL Editor에 붙여 넣고 실행해요.
 - `supabase/addresses.sql`: 배송지 저장. 같은 방법으로 실행해요. 실행하기 전에는 배송지 저장만 안 돼요.
 - `supabase/profiles.sql`: 회원가입할 때 적는 이름, 성별, 태어난 연도. 실행하기 전에는 회원가입 화면이 안 나오고 예전처럼 바로 가입돼요. 성별과 태어난 연도는 통계에 동의한 회원만 저장해요.
 - 주문 표는 운영자 모드(`yun-nim-admin`)의 `supabase.sql`이 만들어요.
