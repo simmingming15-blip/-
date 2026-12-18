@@ -799,8 +799,9 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   }
   /* ---- 배너 사진: 운영자가 올린 사진이 있으면 글과 그림 대신 사진만 가득 보여줘요. 누르면 원래 배너와 같은 곳으로 가요. 한 번 받은 사진은 브라우저에 두고 다시 써요. 표는 운영자 저장소의 banners.sql이 만들어요. ---- */
   [['home', HOME_BANNERS]].concat(Object.keys(SHOPS).map(function (k) { return [k, SHOPS[k].banners]; })).forEach(function (x) { x[1].forEach(function (b, i) { b.slot = x[0] + '-' + (i + 1); }); });
-  var PH = { ver: {}, img: {}, wait: {}, bad: {} }; /* bad: 못 불러온 사진. 원래 배너가 대신 나와요. */
+  var PH = { ver: {}, img: {}, wait: {}, bad: {}, link: {} }; /* link: 누르면 갈 곳, bad: 못 불러온 사진. 원래 배너가 대신 나와요. */
   try { PH.ver = JSON.parse(recall('yunnim-banners') || '{}') || {}; } catch (e) {}
+  try { PH.link = JSON.parse(recall('yunnim-banlinks') || '{}') || {}; } catch (e) {}
   function hasPhoto(b) { return !!PH.ver[b.slot] && !PH.bad[b.slot]; }
   function drawBanner() { var box = document.getElementById('banner'); if (box) box.outerHTML = bannerHtml(); }
   function askPhotos(q) { return fetch(SB_URL + '/rest/v1/banners?' + q, { headers: { apikey: SB_KEY } }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
@@ -829,19 +830,26 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   }
   function startPhotos() {
     getPhotos();
-    askPhotos('select=slot,ver').then(function (d) {
-      var now = {};
-      d.forEach(function (x) { now[x.slot] = x.ver; });
+    /* 링크 칸이 아직 없으면 사진만 불러와요 */
+    askPhotos('select=slot,ver,link').catch(function () { return askPhotos('select=slot,ver'); }).then(function (d) {
+      var now = {}, links = {};
+      d.forEach(function (x) { now[x.slot] = x.ver; if (x.link) links[x.slot] = x.link; });
+      var moved = JSON.stringify(links) !== JSON.stringify(PH.link);
+      PH.link = links; keep('yunnim-banlinks', JSON.stringify(links));
       var changed = Object.keys(PH.ver).concat(Object.keys(now)).filter(function (k) { return PH.ver[k] !== now[k]; });
       changed.forEach(function (k) { delete PH.img[k]; delete PH.bad[k]; });
       PH.ver = now; keep('yunnim-banners', JSON.stringify(now));
-      if (changed.length) { ctx.ban = 0; drawBanner(); }
+      if (changed.length) ctx.ban = 0;
+      if (changed.length || moved) drawBanner();
       getPhotos();
     }).catch(function (e) { console.error('배너 사진 목록을 불러오지 못했어요:', e); });
   }
   function slide(b, moved) {
     if (hasPhoto(b)) {
       var pic = PH.img[b.slot] ? '<img alt="" src="' + PH.img[b.slot] + '">' : '', cls = 'full' + (moved ? ' in' : '');
+      var to = String(PH.link[b.slot] || '');
+      if (to.indexOf(location.origin + '/') === 0) to = '#' + (to.split('#')[1] || 'home'); /* 우리 사이트 주소는 화면만 바꿔요 */
+      if (/^#[A-Za-z0-9?=&%._~-]+$/.test(to) || /^https:\/\/[^\s"<>]+$/.test(to)) return '<a class="' + cls + '" href="' + esc(to) + '"' + (to.charAt(0) === '#' ? '' : ' target="_blank" rel="noopener"') + ' aria-label="자세히 보기">' + pic + '</a>';
       return b.href ? '<a class="' + cls + '" href="' + b.href + '" aria-label="' + b.btn + '">' + pic + '</a>' : '<button type="button" class="' + cls + '" data-act="goto" data-to="' + b.to + '" aria-label="' + b.btn + '">' + pic + '</button>';
     }
     return '<div class="slide' + (moved ? ' in' : '') + '"><div class="txt"><h2 class="hd">' + b.title + '</h2><p>' + b.text + '</p>' +
@@ -2214,6 +2222,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "가구, 조명, 주방, 소품": ["Furniture, lighting, kitchen, decor", "家具、灯具、厨房、家居饰品", "家具、照明、キッチン、雑貨"],
     "매장 네 곳이 모두 열렸어요": ["All four stores are open", "四家店铺全部开业", "4つのショップがすべてオープン"],
     "패션부터 홈·리빙, 디지털, 뷰티까지 한곳에서 둘러보세요.": ["Browse fashion, home & living, digital and beauty in one place.", "时尚、家居、数码、美妆，一处逛遍。", "ファッションからホーム＆リビング、デジタル、ビューティーまで一か所で見られます。"],
+    "자세히 보기": ["View details", "查看详情", "詳しく見る"],
     "불러오는 중이에요…": ["Loading…", "加载中…", "読み込んでいます…"],
     "회원": ["Member", "会员", "会員"],
     "님": ["", "", "さん"],
