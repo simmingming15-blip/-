@@ -18,9 +18,9 @@
 
 ## 회원 기능
 
-구글 로그인과 마이페이지(찜, 최근 본 상품, 관심 브랜드, 사이즈)는 Supabase를 써요.
+구글 로그인과 마이페이지(찜, 최근 본 상품, 관심 브랜드)는 Supabase를 써요.
 
-- `supabase/setup.sql`: 표와 권한 설정. Supabase의 SQL Editor에 붙여 넣고 실행해요.
+- `supabase/setup.sql`: 표와 권한 설정. (`sizes` 표는 지금 사이트에서 쓰지 않아요.) Supabase의 SQL Editor에 붙여 넣고 실행해요.
 - `index.html`의 `LOGIN_OPEN`: `false`면 방문자에게 로그인이 안 보여요. 주소 뒤에 `#login`을 붙여 연 브라우저에서만 시험할 수 있어요.
 - `index.html`의 `TRIAL`: 시범 운영 안내를 보여줘요. `DOCS`(이용약관, 개인정보처리방침)에서 정하는 중인 내용을 채우고 검토한 뒤 `false`로 바꿔요.
 - Secret key(service_role)와 데이터베이스 비밀번호는 이 저장소에 절대 올리지 않아요.
