@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title id="app-title">윤님</title>
-<meta name="description" content="윤님이 직접 고른 패션, 뷰티 상품을 만나 보세요. 윤님 패션과 윤님 뷰티 매장이 열려 있어요.">
+<meta name="description" content="윤님이 직접 고른 패션, 홈·리빙, 디지털, 뷰티 상품을 만나 보세요.">
 <link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style id="app-style">
 /* Layout: header with stacked YUN/NIM logo, hero (text + spotlight card), product rows by category, how-to band, black footer.
@@ -139,6 +139,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .doc{max-width:760px;margin-block:48px 64px;padding:40px clamp(16px,4vw,40px);background:var(--bg);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;gap:28px}
 .doc h2{margin:0 0 8px;font-size:18px;font-weight:700}
 .doc p{margin:0;font-size:15px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+#added{width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:32px 24px 24px;border:1px solid #000;border-radius:4px;background:#fff;color:#000;text-align:center}
+#added::backdrop{background:rgba(0,0,0,.45)}
+#added .in{display:flex;flex-direction:column;align-items:center;gap:16px}
+#added h2{margin:0;font-size:22px;line-height:1.4;font-weight:700;word-break:keep-all}
+#added p{margin:0;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+#added .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}
+#added .btn{width:100%;padding:0 8px}
+#added .ok{width:84px;height:84px}
+#added .ok circle{fill:#1B7A3D}
+#added .ok path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60}
+@media (prefers-reduced-motion:no-preference){#added[open] .ok circle{transform-origin:center;animation:okpop .3s ease-out}#added[open] .ok path{animation:okdraw .35s .2s ease-out backwards}@keyframes okpop{from{transform:scale(.4);opacity:0}}@keyframes okdraw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;max-width:calc(100vw - 32px);width:max-content;padding:14px 20px;border-radius:4px;border:1px solid #fff;background:var(--fg);color:var(--bg);font-size:15px;font-weight:700;visibility:hidden}
 #toast.on{visibility:visible}
 @media (prefers-reduced-motion:no-preference){.hcard.in>*{animation:hin .45s ease}@keyframes hin{from{opacity:0;transform:translateX(16px)}}}
@@ -180,6 +191,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .slide h2{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.25;font-weight:900;word-break:keep-all}
 .slide p{margin:0;font-size:18px;line-height:1.7;max-width:400px;word-break:keep-all}
 .slide svg{flex:0 1 520px;min-width:0;width:100%;height:auto}
+.slide .ph{flex:0 1 520px;min-width:0;width:100%;aspect-ratio:400 / 232;object-fit:cover;border-radius:4px;display:block}
 .slide .go2{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:0;background:var(--ink);color:var(--bg2);border-radius:4px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
 .bctl{display:flex;align-items:center;gap:8px}
 .bctl b{margin-right:auto;font-size:15px}
@@ -233,6 +245,8 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
 @media (prefers-reduced-motion:no-preference){.store .arrow{transition:opacity .15s,transform .15s}.slide.in{animation:hin2 .5s ease}#adslot.mv>*{animation:adup .4s ease}@keyframes hin2{from{opacity:0;transform:translateX(16px)}}@keyframes adup{from{opacity:0;transform:translateY(100%)}}}
 .doc .more{border:0;background:transparent;text-decoration:underline;cursor:pointer}
 .moodbtn span span{padding:0}
+/* 화면이 좁으면 매장 이름은 홈과 메뉴 안에서만 보여요 */
+@media (max-width:1180px){nav.main a.st{display:none}}
 /* ---- 상품 상세, 장바구니, 주문, 배송지 ---- */
 .shopping{padding-top:48px;display:flex;flex-direction:column;gap:32px}
 .shopping h1.hd{margin:0;font-size:36px;line-height:1.3;font-weight:700}
@@ -308,6 +322,8 @@ nav.main a.bag{gap:6px}
 #bagn{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--fg);color:var(--bg);font-size:12px;line-height:20px;text-align:center}
 /* ---- 매장마다 다른 색 ---- */
 .s-fashion{--fg:#14274E;--accent:#14274E;--rail:#E4ECF8;--line:#14274E;--soft:#E4ECF8;--foot:#0C1833;--q2:#E4ECF8}
+.s-living{--fg:#3B200D;--accent:#7A4521;--rail:#EFDDC3;--line:#3B200D;--soft:#F3E4CF;--foot:#2B1708;--q1:#EFDDC3;--q2:#F3E4CF}
+.s-digital{--fg:#0A1E5E;--accent:#1446E0;--rail:#DFEBFF;--line:#0A1E5E;--soft:#DCE8FF;--foot:#06123D;--q1:#DFEBFF;--q2:#DCE8FF}
 .s-beauty{--accent:#C92F68;--soft:#FFF6D6;--rail:#FDE7EE;--q1:#FDE7EE;--q2:#FFF6D6}
 /* ---- 뒤에 깔리는 풍경 ---- */
 #app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
@@ -342,8 +358,6 @@ html[lang|=zh] body *,html[lang=ja] body *{word-break:normal}
 .search input{min-height:42px}
 nav.main{gap:0 10px}
 nav.main a.wide{display:none}
-/* 휴대폰에서는 자리가 좁아서 매장 이름을 홈과 메뉴 안에서만 보여요 */
-nav.main a.st{display:none}
 .bag svg{display:block}
 .bag span{display:none}
 nav.main a.bag{position:relative;min-width:30px;justify-content:center}
@@ -362,12 +376,13 @@ html:not([lang=ko]) .menubtn span{font-size:0}
 <div id="scene"></div>
 <div id="app"></div>
 <div id="drawer"></div>
+<dialog id="added" aria-labelledby="added-t"></dialog>
 <div id="toast" role="status"></div>
 <script id="app-code">
 (function () {
   'use strict';
   /* 사진이 없는 상품 칸의 바탕색. 매장마다 달라요. */
-  var TINTS = { '패션': ['#EAF0FA', '#DCE6F5', '#E4ECF8', '#D3DFF2'], '뷰티': ['#FDE7EE', '#FFF6D6', '#FBDCE6', '#FFEFB8'], '': ['#F0F0F0', '#E8E8E8', '#EDEDED', '#E4E4E4'] };
+  var TINTS = { '패션': ['#EAF0FA', '#DCE6F5', '#E4ECF8', '#D3DFF2'], '뷰티': ['#FDE7EE', '#FFF6D6', '#FBDCE6', '#FFEFB8'], '홈·리빙': ['#F3E4CF', '#EAD3B1', '#F7ECDC', '#E3C7A0'], '디지털': ['#DCE8FF', '#CDE9FF', '#E6EDFF', '#BFD6FF'], '': ['#F0F0F0', '#E8E8E8', '#EDEDED', '#E4E4E4'] };
   function tint(p) { return (TINTS[storeOf(p)] || TINTS[''])[hash(p.brand) % 4]; }
   var ROUTES = {
     all: { t: '전체 상품' },
@@ -378,6 +393,15 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     tops: { t: '상의', c: '상의' },
     bottoms: { t: '하의', c: '하의' },
     acc: { t: '액세서리', c: '액세서리' },
+    'living-all': { t: '홈·리빙 상품', s: 'living' },
+    furniture: { t: '가구', c: '가구', s: 'living' },
+    lighting: { t: '조명', c: '조명', s: 'living' },
+    kitchen: { t: '주방', c: '주방', s: 'living' },
+    decor: { t: '소품', c: '소품', s: 'living' },
+    'digital-all': { t: '디지털 상품', s: 'digital' },
+    audio: { t: '음향', c: '음향', s: 'digital' },
+    computer: { t: '컴퓨터', c: '컴퓨터', s: 'digital' },
+    charging: { t: '충전', c: '충전', s: 'digital' },
     'beauty-all': { t: '뷰티 상품', s: 'beauty' },
     skincare: { t: '스킨케어', c: '스킨케어', s: 'beauty' },
     makeup: { t: '메이크업', c: '메이크업', s: 'beauty' },
@@ -426,6 +450,57 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     ] }
   ];
 
+  /* 홈·리빙, 디지털 메뉴. 세부 이름은 Code.gs의 SUBS와 같아야 해요. */
+  var LIVING_MENU = [
+    { name: '가구', key: 'furniture', subs: [
+      { name: '소파', g: '', d: 'M10 24V14H38V24M6 22H12V30H36V22H42V38H6ZM10 38V42M38 38V42M24 14V30' },
+      { name: '의자', g: '', d: 'M14 6V42M34 26V42M14 26H34M14 8H20V26M14 16H20' },
+      { name: '테이블', g: '', d: 'M4 16H44V22H4ZM10 22L7 42M38 22L41 42M14 30H34' },
+      { name: '선반', g: '', d: 'M8 6V42M40 6V42M8 12H40M8 24H40M8 36H40M14 12V6H19V12M30 24V18H35V24M15 36V29H25V36' },
+      { name: '침대', g: '', d: 'M5 10V42M5 34H43V42M43 34V26C43 23 41 22 38 22H5M11 22V17H21V22' }
+    ] },
+    { name: '조명', key: 'lighting', subs: [
+      { name: '테이블 램프', g: '', d: 'M17 6H31L38 22H10ZM24 22V40M14 42H34' },
+      { name: '장스탠드', g: '', d: 'M17 5H31L36 17H12ZM24 17V42M15 43H33' },
+      { name: '펜던트 조명', g: '', d: 'M24 4V16M10 32C10 22 16 16 24 16S38 22 38 32ZM20 32C20 38 28 38 28 32' },
+      { name: '무드등', g: '', d: 'M24 8A14 14 0 1 0 24 36A14 14 0 1 0 24 8ZM15 36H33V42H15ZM19 17C21 14 23 13 25 13' }
+    ] },
+    { name: '주방', key: 'kitchen', subs: [
+      { name: '컵', g: '', d: 'M10 14H32V34C32 38 30 40 26 40H16C12 40 10 38 10 34ZM32 19H36C42 19 42 31 36 31H32M17 5V9M25 5V9' },
+      { name: '그릇', g: '', d: 'M5 20H43C43 32 35 38 24 38S5 32 5 20ZM17 38V42H31V38' },
+      { name: '냄비', g: '', d: 'M9 18H39V36C39 39 37 41 34 41H14C11 41 9 39 9 36ZM9 23H4M39 23H44M9 18C12 12 36 12 39 18M24 13V9' },
+      { name: '커피용품', g: '', d: 'M12 8H36L28 22H20ZM15 24H33L36 42H12ZM33 28H39V36H35' }
+    ] },
+    { name: '소품', key: 'decor', subs: [
+      { name: '시계', g: '', d: 'M24 6A18 18 0 1 0 24 42A18 18 0 1 0 24 6ZM24 14V24L31 28' },
+      { name: '화분', g: '', d: 'M14 28H34L31 42H17ZM24 28V14M24 20C16 20 13 15 13 9C20 9 24 13 24 20ZM24 16C24 10 28 6 35 6C35 12 31 16 24 16' },
+      { name: '러그', g: '', d: 'M8 12H40V36H8ZM14 18H34V30H14ZM8 12V8M16 12V8M24 12V8M32 12V8M40 12V8M8 36V40M16 36V40M24 36V40M32 36V40M40 36V40' },
+      { name: '향초', g: '', d: 'M12 22H36V42H12ZM24 22V17M24 17C19 14 22 9 24 5C26 9 29 14 24 17M12 29H36' },
+      { name: '거울', g: '', d: 'M24 5C33 5 38 12 38 21S33 37 24 37S10 30 10 21S15 5 24 5ZM24 37V43M16 43H32M18 16L23 11' }
+    ] }
+  ];
+  var DIGITAL_MENU = [
+    { name: '음향', key: 'audio', subs: [
+      { name: '헤드폰', g: '', d: 'M8 30V24C8 7 40 7 40 24V30M8 28H14V40H8ZM34 28H40V40H34Z' },
+      { name: '이어폰', g: '', d: 'M10 10C16 6 22 10 21 17C20 21 16 22 16 22V38H11V20C6 18 6 13 10 10ZM38 10C32 6 26 10 27 17C28 21 32 22 32 22V38H37V20C42 18 42 13 38 10Z' },
+      { name: '스피커', g: '', d: 'M13 5H35V43H13ZM24 22A7 7 0 1 0 24 36A7 7 0 1 0 24 22ZM24 11A3 3 0 1 0 24 17A3 3 0 1 0 24 11Z' },
+      { name: '마이크', g: '', d: 'M18 6H30V26H18ZM12 22C12 38 36 38 36 22M24 34V42M16 42H32M18 13H23M18 19H23' }
+    ] },
+    { name: '컴퓨터', key: 'computer', subs: [
+      { name: '모니터', g: '', d: 'M5 9H43V33H5ZM24 33V41M15 41H33' },
+      { name: '키보드', g: '', d: 'M4 15H44V35H4ZM10 21H12M17 21H19M24 21H26M31 21H33M38 21H39M10 29H12M18 29H31M37 29H39' },
+      { name: '마우스', g: '', d: 'M24 6C15 6 13 12 13 20V30C13 38 17 42 24 42S35 38 35 30V20C35 12 33 6 24 6ZM13 21H35M24 6V21' },
+      { name: '거치대', g: '', d: 'M8 10H40V30H8ZM8 30L4 34H44L40 30M16 34L12 42H36L32 34' },
+      { name: '웹캠', g: '', d: 'M24 6A13 13 0 1 0 24 32A13 13 0 1 0 24 6ZM24 13A6 6 0 1 0 24 25A6 6 0 1 0 24 13ZM18 31L14 42H34L30 31' }
+    ] },
+    { name: '충전', key: 'charging', subs: [
+      { name: '보조 배터리', g: '', d: 'M14 8H34V42H14ZM20 8V4H28V8M26 16L20 26H28L22 35' },
+      { name: '충전기', g: '', d: 'M12 16H36V40H12ZM18 16V7M30 16V7M25 21L20 29H28L23 36' },
+      { name: '케이블', g: '', d: 'M8 6H18V16H8ZM13 16V30C13 44 35 44 35 30V24M30 12H40V24H30ZM33 12V6M37 12V6' },
+      { name: '무선 충전기', g: '', d: 'M24 30C13 30 6 33 6 36S13 42 24 42S42 39 42 36S35 30 24 30ZM25 6L19 16H28L22 26M12 12C9 16 9 20 12 24M36 12C39 16 39 20 36 24' }
+    ] }
+  ];
+
   /* 뷰티 메뉴. 세부 이름은 Code.gs의 SUBS와 같아야 해요. */
   var BEAUTY_MENU = [
     { name: '스킨케어', key: 'skincare', subs: [
@@ -462,12 +537,12 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     { name: '패션', key: 'fashion', open: true, text: '아우터, 상의, 하의, 이너웨어, 액세서리', bg: '#14274E', fg: '#FFFFFF',
       icon: 'M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6M18 6L24 20L30 6M24 20V44M18 6H30M20 27h.01M20 33h.01',
       art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M96 250V66H384V250" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M158 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M240 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M322 66V82" stroke="#FFFFFF" stroke-width="5"/><path transform="translate(102 66) scale(2.35)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path transform="translate(186 62) scale(2.25)" d="M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8C28 13 20 13 18 8Z" fill="#FFFFFF"/><path transform="translate(268 68) scale(2.25)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/>' },
-    { name: '홈·리빙', key: 'living', open: false, text: '가구, 조명, 주방', bg: '#5A2E2E', fg: '#FFFFFF',
+    { name: '홈·리빙', key: 'living', open: true, text: '가구, 조명, 주방, 소품', bg: '#6B3F1D', fg: '#FFFFFF',
       icon: 'M17 6H31L38 22H10ZM24 22V40M14 42H34',
-      art: '<rect x="90" y="250" width="300" height="10" fill="#FFFFFF"/><rect x="118" y="118" width="6" height="126" rx="0" fill="#FFFFFF"/><path d="M98 120L110 70H132L144 120Z" fill="#F2D9A8"/><rect x="104" y="242" width="34" height="8" rx="0" fill="#FFFFFF"/><rect x="172" y="150" width="190" height="66" rx="10" fill="#F2D9A8"/><rect x="160" y="176" width="28" height="60" rx="8" fill="#FFFFFF"/><rect x="346" y="176" width="28" height="60" rx="8" fill="#FFFFFF"/><rect x="188" y="196" width="158" height="40" rx="4" fill="#FFFFFF"/><rect x="174" y="236" width="8" height="14" rx="0" fill="#F2D9A8"/><rect x="352" y="236" width="8" height="14" rx="0" fill="#F2D9A8"/><rect x="214" y="164" width="42" height="34" rx="4" fill="#5A2E2E"/><rect x="278" y="164" width="42" height="34" rx="4" fill="#5A2E2E"/>' },
-    { name: '디지털', key: 'digital', open: false, text: '음향, 컴퓨터, 충전', bg: '#2F4A3A', fg: '#FFFFFF',
+      art: '<rect x="90" y="250" width="300" height="10" rx="0" fill="#E5C597"/><rect x="118" y="118" width="6" height="126" rx="0" fill="#FFF4E3"/><path d="M98 120L110 70H132L144 120Z" fill="#E5C597"/><rect x="104" y="242" width="34" height="8" rx="0" fill="#FFF4E3"/><rect x="172" y="150" width="190" height="66" rx="10" fill="#B57A45"/><rect x="160" y="176" width="28" height="60" rx="8" fill="#E5C597"/><rect x="346" y="176" width="28" height="60" rx="8" fill="#E5C597"/><rect x="188" y="196" width="158" height="40" rx="4" fill="#FFF4E3"/><rect x="174" y="236" width="8" height="14" rx="0" fill="#B57A45"/><rect x="352" y="236" width="8" height="14" rx="0" fill="#B57A45"/><rect x="214" y="164" width="42" height="34" rx="4" fill="#6B3F1D"/><rect x="278" y="164" width="42" height="34" rx="4" fill="#E5C597"/>' },
+    { name: '디지털', key: 'digital', open: true, text: '음향, 컴퓨터, 충전', bg: '#0D2FA8', fg: '#FFFFFF',
       icon: 'M8 30V24C8 7 40 7 40 24V30M8 28H14V40H8ZM34 28H40V40H34Z',
-      art: '<rect x="90" y="250" width="300" height="10" fill="#FFFFFF"/><rect x="160" y="82" width="170" height="112" rx="6" fill="#FFFFFF"/><rect x="172" y="94" width="146" height="88" rx="0" fill="#2F4A3A"/><path d="M172 182L214 132L244 160L276 118L318 182Z" fill="#C9D3C4"/><rect x="236" y="194" width="18" height="40" rx="0" fill="#FFFFFF"/><rect x="206" y="232" width="78" height="18" rx="4" fill="#FFFFFF"/><rect x="102" y="146" width="42" height="104" rx="6" fill="#C9D3C4"/><circle cx="123" cy="174" r="11" fill="#2F4A3A"/><circle cx="123" cy="216" r="15" fill="#2F4A3A"/><path d="M346 222V204A14 14 0 0 1 374 204V222" fill="none" stroke="#FFFFFF" stroke-width="5"/><rect x="340" y="218" width="12" height="32" rx="4" fill="#C9D3C4"/><rect x="368" y="218" width="12" height="32" rx="4" fill="#C9D3C4"/>' },
+      art: '<rect x="90" y="250" width="300" height="10" rx="0" fill="#5CE1FF"/><rect x="160" y="82" width="170" height="112" rx="6" fill="#FFFFFF"/><rect x="172" y="94" width="146" height="88" rx="0" fill="#081C66"/><path d="M182 162L206 130L228 152L256 112L280 140L308 110" fill="none" stroke="#5CE1FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="236" y="194" width="18" height="40" rx="0" fill="#FFFFFF"/><rect x="206" y="232" width="78" height="18" rx="4" fill="#FFFFFF"/><rect x="102" y="146" width="42" height="104" rx="6" fill="#A9CBFF"/><circle cx="123" cy="174" r="11" fill="#0D2FA8"/><circle cx="123" cy="216" r="15" fill="#0D2FA8"/><path d="M346 222V204A14 14 0 0 1 374 204V222" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="340" y="218" width="12" height="32" rx="4" fill="#5CE1FF"/><rect x="368" y="218" width="12" height="32" rx="4" fill="#5CE1FF"/>' },
     { name: '뷰티', key: 'beauty', open: true, text: '스킨케어, 메이크업, 바디케어, 향수', bg: '#F9C6D6', fg: '#4A1028',
       icon: 'M17 20H31V42H17ZM20 20V14H28V20M22 14V6H26V14M17 28H31',
       art: '<rect x="90" y="250" width="300" height="10" fill="#C92F68"/><rect x="112" y="132" width="66" height="118" rx="8" fill="#C92F68"/><rect x="126" y="106" width="38" height="26" rx="0" fill="#FFFFFF"/><rect x="134" y="76" width="22" height="30" rx="4" fill="#C92F68"/><rect x="124" y="166" width="42" height="46" rx="0" fill="#FFDF6B"/><rect x="204" y="186" width="40" height="64" rx="0" fill="#C92F68"/><rect x="210" y="156" width="28" height="30" rx="0" fill="#FFFFFF"/><path d="M212 156V116L236 98V156Z" fill="#4A1028"/><rect x="272" y="150" width="96" height="100" rx="12" fill="#FFFFFF"/><rect x="306" y="124" width="28" height="26" rx="0" fill="#C92F68"/><rect x="298" y="96" width="44" height="28" rx="4" fill="#C92F68"/><path d="M284 196H356V230A8 8 0 0 1 348 238H292A8 8 0 0 1 284 230Z" fill="#4A1028"/>' }
@@ -487,16 +562,39 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     { name: '복합성', text: '부위마다 다른 편', art: '<rect width="280" height="130" fill="#FFDF6B"/><path d="M0 0H140V130H0Z" fill="#C92F68"/><path d="M140 25A40 40 0 0 0 140 105Z" fill="#FFFFFF"/><path d="M140 25A40 40 0 0 1 140 105Z" fill="#C92F68"/>' },
     { name: '민감성', text: '자극에 예민한 편', art: '<rect width="280" height="130" fill="#FDE7EE"/><path d="M-10 30C40 8 90 52 140 30S240 8 290 30" fill="none" stroke="#F08CAE" stroke-width="9"/><path d="M-10 65C40 43 90 87 140 65S240 43 290 65" fill="none" stroke="#FFDF6B" stroke-width="9"/><path d="M-10 100C40 78 90 122 140 100S240 78 290 100" fill="none" stroke="#F08CAE" stroke-width="9"/>' }
   ];
+  /* 공간과 쓰임새 이름은 Code.gs의 TAGS와 같아야 해요 */
+  var ROOMS = [
+    { name: '거실', text: '함께 쉬는 곳', art: '<rect width="280" height="130" fill="#F3E4CF"/><rect x="62" y="52" width="156" height="44" rx="10" fill="#B57A45"/><rect x="46" y="66" width="28" height="40" rx="8" fill="#7A4521"/><rect x="206" y="66" width="28" height="40" rx="8" fill="#7A4521"/><rect x="74" y="76" width="132" height="28" rx="4" fill="#FFF4E3"/><rect x="0" y="106" width="280" height="24" rx="0" fill="#E5C597"/>' },
+    { name: '침실', text: '푹 자는 곳', art: '<rect width="280" height="130" fill="#7A4521"/><circle cx="226" cy="34" r="16" fill="#E5C597"/><rect x="40" y="36" width="14" height="70" rx="0" fill="#E5C597"/><rect x="40" y="72" width="180" height="34" rx="6" fill="#FFF4E3"/><rect x="60" y="58" width="50" height="20" rx="6" fill="#FFFFFF"/><rect x="110" y="64" width="110" height="30" rx="6" fill="#B57A45"/><rect x="0" y="106" width="280" height="24" rx="0" fill="#6B3F1D"/>' },
+    { name: '다이닝', text: '같이 먹는 곳', art: '<rect width="280" height="130" fill="#E5C597"/><path d="M140 0V22" fill="none" stroke="#3B200D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 50C108 32 122 22 140 22S172 32 172 50Z" fill="#7A4521"/><rect x="52" y="78" width="176" height="12" rx="0" fill="#7A4521"/><rect x="70" y="90" width="10" height="40" rx="0" fill="#7A4521"/><rect x="200" y="90" width="10" height="40" rx="0" fill="#7A4521"/><path d="M84 64H120C120 74 112 78 102 78S84 74 84 64Z" fill="#FFFFFF"/><rect x="160" y="60" width="18" height="18" rx="3" fill="#FFFFFF"/>' },
+    { name: '서재', text: '혼자 집중하는 곳', art: '<rect width="280" height="130" fill="#FFF4E3"/><rect x="28" y="58" width="224" height="8" rx="0" fill="#7A4521"/><rect x="28" y="116" width="224" height="8" rx="0" fill="#7A4521"/><rect x="40" y="18" width="14" height="40" rx="0" fill="#7A4521"/><rect x="56" y="24" width="12" height="34" rx="0" fill="#B57A45"/><rect x="70" y="12" width="16" height="46" rx="0" fill="#E5C597"/><rect x="88" y="20" width="12" height="38" rx="0" fill="#7A4521"/><rect x="170" y="14" width="14" height="44" rx="0" fill="#B57A45"/><rect x="186" y="22" width="16" height="36" rx="0" fill="#7A4521"/><rect x="204" y="16" width="12" height="42" rx="0" fill="#E5C597"/><rect x="44" y="80" width="16" height="36" rx="0" fill="#E5C597"/><rect x="62" y="74" width="12" height="42" rx="0" fill="#7A4521"/><rect x="120" y="76" width="14" height="40" rx="0" fill="#B57A45"/><rect x="136" y="82" width="16" height="34" rx="0" fill="#7A4521"/><rect x="154" y="72" width="12" height="44" rx="0" fill="#E5C597"/><rect x="214" y="78" width="16" height="38" rx="0" fill="#B57A45"/>' }
+  ];
+  var USES = [
+    { name: '업무·공부', text: '집중이 필요할 때', art: '<rect width="280" height="130" fill="#DCE8FF"/><rect x="84" y="22" width="112" height="68" rx="5" fill="#0A1E5E"/><rect x="92" y="30" width="96" height="52" rx="0" fill="#FFFFFF"/><path d="M102 44H150M102 56H176M102 68H138" fill="none" stroke="#1446E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="132" y="90" width="16" height="16" rx="0" fill="#0A1E5E"/><rect x="0" y="106" width="280" height="24" rx="0" fill="#A9CBFF"/>' },
+    { name: '게임', text: '실감 나게 즐길 때', art: '<rect width="280" height="130" fill="#081C66"/><rect x="66" y="38" width="148" height="62" rx="30" fill="#1446E0"/><path d="M104 56V82M91 69H117" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="168" cy="78" r="8" fill="#5CE1FF"/><circle cx="188" cy="60" r="8" fill="#5CE1FF"/><path d="M0 20H40V50M280 110H240V84" fill="none" stroke="#5CE1FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' },
+    { name: '음악 감상', text: '소리에 집중할 때', art: '<rect width="280" height="130" fill="#A9CBFF"/><rect x="22" y="53.0" width="10" height="24" rx="5" fill="#1446E0"/><rect x="42" y="39.0" width="10" height="52" rx="5" fill="#FFFFFF"/><rect x="62" y="23.0" width="10" height="84" rx="5" fill="#1446E0"/><rect x="82" y="35.0" width="10" height="60" rx="5" fill="#0A1E5E"/><rect x="102" y="15.0" width="10" height="100" rx="5" fill="#FFFFFF"/><rect x="122" y="29.0" width="10" height="72" rx="5" fill="#1446E0"/><rect x="142" y="43.0" width="10" height="44" rx="5" fill="#0A1E5E"/><rect x="162" y="20.0" width="10" height="90" rx="5" fill="#FFFFFF"/><rect x="182" y="36.0" width="10" height="58" rx="5" fill="#1446E0"/><rect x="202" y="25.0" width="10" height="80" rx="5" fill="#0A1E5E"/><rect x="222" y="47.0" width="10" height="36" rx="5" fill="#FFFFFF"/><rect x="242" y="55.0" width="10" height="20" rx="5" fill="#1446E0"/>' },
+    { name: '이동 중', text: '밖에서 쓸 때', art: '<rect width="280" height="130" fill="#1446E0"/><path d="M0 108C70 108 70 40 140 40S210 96 280 96" fill="none" stroke="#A9CBFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="114" y="16" width="52" height="92" rx="10" fill="#081C66"/><rect x="122" y="26" width="36" height="70" rx="0" fill="#FFFFFF"/><path d="M144 36L130 62H140L136 84L152 56H142Z" fill="#1446E0"/>' }
+  ];
   /* 배너: href는 이동할 주소, to는 같은 화면에서 내려갈 위치예요 */
   var HOME_BANNERS = [
     { bg: '#14274E', ink: '#FFFFFF', shop: '패션', title: '윤님 패션, 문을 열었어요', text: '마음에 드는 옷을 고르고, 한 번에 주문하세요.', btn: '패션 매장 들어가기', href: '#fashion', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M96 250V66H384V250" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M158 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M240 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M322 66V82" stroke="#FFFFFF" stroke-width="5"/><path transform="translate(102 66) scale(2.35)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path transform="translate(186 62) scale(2.25)" d="M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8C28 13 20 13 18 8Z" fill="#FFFFFF"/><path transform="translate(268 68) scale(2.25)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/>' },
-    { bg: '#F9C6D6', ink: '#4A1028', shop: '뷰티', title: '윤님 뷰티도 열었어요', text: '스킨케어부터 향수까지, 내 피부 타입에 맞는 제품을 골라 보세요.', btn: '뷰티 매장 들어가기', href: '#beauty', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#C92F68"/><rect x="92" y="130" width="84" height="120" rx="10" fill="#C92F68"/><rect x="114" y="100" width="40" height="32" rx="0" fill="#FFFFFF"/><rect x="124" y="62" width="20" height="40" rx="6" fill="#C92F68"/><rect x="112" y="168" width="44" height="48" rx="0" fill="#FFDF6B"/><rect x="204" y="178" width="130" height="72" rx="14" fill="#FFFFFF"/><rect x="196" y="152" width="146" height="34" rx="6" fill="#C92F68"/><rect x="228" y="204" width="82" height="22" rx="4" fill="#FFDF6B"/><path transform="translate(386 96) scale(1.9)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#FFFFFF"/><path transform="translate(352 60) scale(1)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><path transform="translate(414 170) scale(1.2)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><rect x="362" y="206" width="56" height="44" rx="8" fill="#C92F68"/><rect x="370" y="192" width="40" height="16" rx="0" fill="#FFFFFF"/>' },
+    { bg: '#6B3F1D', ink: '#FFFFFF', title: '매장 네 곳이 모두 열렸어요', text: '패션부터 홈·리빙, 디지털, 뷰티까지 한곳에서 둘러보세요.', btn: '매장 둘러보기', to: 'shops', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#E5C597"/><rect x="82" y="96" width="8" height="150" rx="0" fill="#FFF4E3"/><path d="M54 98L72 44H100L118 98Z" fill="#E5C597"/><rect x="64" y="242" width="44" height="8" rx="0" fill="#FFF4E3"/><rect x="168" y="128" width="214" height="86" rx="16" fill="#B57A45"/><rect x="146" y="166" width="36" height="74" rx="12" fill="#E5C597"/><rect x="368" y="166" width="36" height="74" rx="12" fill="#E5C597"/><rect x="182" y="188" width="186" height="50" rx="8" fill="#FFF4E3"/><path d="M275 190V236" fill="none" stroke="#B57A45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="238" width="10" height="14" rx="0" fill="#B57A45"/><rect x="376" y="238" width="10" height="14" rx="0" fill="#B57A45"/><rect x="206" y="146" width="48" height="44" rx="8" fill="#6B3F1D"/><rect x="296" y="146" width="48" height="44" rx="8" fill="#E5C597"/><rect x="206" y="48" width="64" height="50" rx="0" fill="#FFF4E3"/><path d="M212 92V78L228 64L242 78L250 70L264 84V92Z" fill="#B57A45"/><rect x="290" y="60" width="44" height="38" rx="0" fill="#E5C597"/>' },
     { bg: '#2F4A3A', ink: '#FFFFFF', title: '지금 많이 찾는 상품', text: '매장마다 인기 있는 상품만 모았어요. 무엇을 살지 고민될 때 먼저 보세요.', btn: '인기 상품 보기', to: 'popular', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M62 142H158V250H62Z" fill="#C9D3C4"/><path d="M91 164V138A19 19 0 0 1 129 138V164" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><path d="M178 104H302V250H178Z" fill="#FFFFFF"/><path d="M215 126V100A25 25 0 0 1 265 100V126" fill="none" stroke="#C9D3C4" stroke-width="6" stroke-linecap="round"/><path d="M322 158H414V250H322Z" fill="#E8D3B4"/><path d="M350 180V154A18 18 0 0 1 386 154V180" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>' }
   ];
   var FASHION_BANNERS = [
     { bg: '#14274E', ink: '#FFFFFF', title: '겨울 코트 모음', text: '싱글부터 트렌치까지, 오래 입을 코트를 브랜드별로 비교해 보세요.', btn: '아우터 보러 가기', href: '#outer', art: '<circle cx="70" cy="70" r="6" fill="#FFFFFF"/><circle cx="112" cy="132" r="5" fill="#FFFFFF"/><circle cx="84" cy="196" r="7" fill="#FFFFFF"/><circle cx="138" cy="60" r="4" fill="#FFFFFF"/><circle cx="352" cy="62" r="5" fill="#FFFFFF"/><circle cx="394" cy="112" r="7" fill="#FFFFFF"/><circle cx="366" cy="176" r="5" fill="#FFFFFF"/><circle cx="418" cy="210" r="6" fill="#FFFFFF"/><circle cx="420" cy="56" r="4" fill="#FFFFFF"/><path transform="translate(142 36) scale(4.3)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path d="M245 100V222" stroke="#14274E" stroke-width="4"/><circle cx="258" cy="140" r="5" fill="#14274E"/><circle cx="258" cy="170" r="5" fill="#14274E"/>' },
     { bg: '#CFDDF3', ink: '#14274E', title: '포근한 니트의 계절', text: '가볍게 걸치는 가디건과 매일 입기 좋은 니트를 모았어요.', btn: '상의 보러 가기', href: '#tops', art: '<path transform="translate(132 24) scale(4.7)" d="M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8C28 13 20 13 18 8Z" fill="#14274E"/><path d="M200 130L216 112L232 130L248 112L264 130L280 112M200 156L216 138L232 156L248 138L264 156L280 138" fill="none" stroke="#A9C4E8" stroke-width="7" stroke-linejoin="round"/><path d="M198 204H292" stroke="#A9C4E8" stroke-width="5"/>' },
     { bg: '#2C4A86', ink: '#FFFFFF', title: '매일 입는 바지', text: '데님, 치노, 슬랙스. 내 스타일에 맞는 바지를 찾아보세요.', btn: '하의 보러 가기', href: '#bottoms', art: '<path transform="translate(64 34) scale(4.9)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/><path transform="translate(214 34) scale(4.9)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#FFFFFF"/><path d="M133 88H231M283 88H381" stroke="#2C4A86" stroke-width="5"/>' }
+  ];
+  var LIVING_BANNERS = [
+    { bg: '#6B3F1D', ink: '#FFFFFF', title: '나무가 있는 따뜻한 거실', text: '소파, 테이블, 선반. 오래 쓸 가구를 천천히 골라 보세요.', btn: '가구 보러 가기', href: '#furniture', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#E5C597"/><rect x="82" y="96" width="8" height="150" rx="0" fill="#FFF4E3"/><path d="M54 98L72 44H100L118 98Z" fill="#E5C597"/><rect x="64" y="242" width="44" height="8" rx="0" fill="#FFF4E3"/><rect x="168" y="128" width="214" height="86" rx="16" fill="#B57A45"/><rect x="146" y="166" width="36" height="74" rx="12" fill="#E5C597"/><rect x="368" y="166" width="36" height="74" rx="12" fill="#E5C597"/><rect x="182" y="188" width="186" height="50" rx="8" fill="#FFF4E3"/><path d="M275 190V236" fill="none" stroke="#B57A45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="238" width="10" height="14" rx="0" fill="#B57A45"/><rect x="376" y="238" width="10" height="14" rx="0" fill="#B57A45"/><rect x="206" y="146" width="48" height="44" rx="8" fill="#6B3F1D"/><rect x="296" y="146" width="48" height="44" rx="8" fill="#E5C597"/><rect x="206" y="48" width="64" height="50" rx="0" fill="#FFF4E3"/><path d="M212 92V78L228 64L242 78L250 70L264 84V92Z" fill="#B57A45"/><rect x="290" y="60" width="44" height="38" rx="0" fill="#E5C597"/>' },
+    { bg: '#E5C597', ink: '#3B200D', title: '매일 쓰는 주방 도구', text: '손이 자주 가는 컵과 그릇, 냄비를 모았어요.', btn: '주방 보러 가기', href: '#kitchen', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#6B3F1D"/><path d="M250 30V56" fill="none" stroke="#6B3F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M208 92C208 68 226 56 250 56S292 68 292 92Z" fill="#7A4521"/><circle cx="250" cy="94" r="9" fill="#FFFFFF"/><path d="M82 208C48 196 46 162 54 144C74 156 84 180 82 208ZM82 208C116 196 120 158 112 136C90 150 80 178 82 208Z" fill="#5E7A4A"/><path d="M58 208H106L99 250H65Z" fill="#6B3F1D"/><path d="M392 112H404V250H394V200H392Z" fill="#6B3F1D"/><rect x="352" y="196" width="52" height="10" rx="0" fill="#6B3F1D"/><rect x="354" y="200" width="10" height="50" rx="0" fill="#6B3F1D"/><path d="M140 188H156L146 250H132ZM334 188H350L358 250H344Z" fill="#7A4521"/><rect x="118" y="168" width="254" height="22" rx="4" fill="#7A4521"/><path d="M138 179H210M232 179H300" fill="none" stroke="#B57A45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 140H222C222 158 208 168 186 168S150 158 150 140Z" fill="#FFFFFF"/><rect x="240" y="130" width="28" height="38" rx="4" fill="#B57A45"/><rect x="286" y="122" width="44" height="46" rx="6" fill="#FFFFFF"/><path d="M330 132H337C350 132 350 156 337 156H330" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' },
+    { bg: '#8A5A2E', ink: '#FFFFFF', title: '작은 소품 하나로', text: '시계, 화분, 향초. 방 분위기를 바꿔 줄 소품을 찾아보세요.', btn: '소품 보러 가기', href: '#decor', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#FFF4E3"/><rect x="96" y="44" width="10" height="206" rx="0" fill="#E5C597"/><rect x="374" y="44" width="10" height="206" rx="0" fill="#E5C597"/><rect x="86" y="104" width="308" height="12" rx="0" fill="#E5C597"/><rect x="86" y="176" width="308" height="12" rx="0" fill="#E5C597"/><circle cx="150" cy="76" r="27" fill="#FFF4E3"/><path d="M150 60V76L162 82" fill="none" stroke="#6B3F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="206" y="56" width="16" height="48" rx="0" fill="#FFF4E3"/><rect x="224" y="64" width="14" height="40" rx="0" fill="#B57A45"/><rect x="240" y="50" width="18" height="54" rx="0" fill="#6B3F1D"/><path d="M262 104L276 60L290 64L276 104Z" fill="#E5C597"/><path d="M338 76C322 72 318 58 322 48C332 52 340 62 338 76ZM338 76C354 72 360 54 356 44C344 48 336 62 338 76Z" fill="#A9BD8B"/><path d="M324 76H352L348 104H328Z" fill="#FFF4E3"/><path d="M130 176V146H176V176Z" fill="#FFF4E3"/><path d="M153 146C146 140 150 132 153 124C156 132 160 140 153 146Z" fill="#E5C597"/><rect x="214" y="138" width="64" height="38" rx="4" fill="#B57A45"/><circle cx="246" cy="157" r="9" fill="#FFF4E3"/><path d="M306 140H366C366 162 356 176 336 176S306 162 306 140Z" fill="#FFF4E3"/><rect x="128" y="206" width="96" height="44" rx="0" fill="#FFF4E3"/><path d="M146 219H171M186 219H202M158 236H195" fill="none" stroke="#E5C597" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="254" y="206" width="96" height="44" rx="0" fill="#B57A45"/><path d="M272 219H297M312 219H328M284 236H321" fill="none" stroke="#E5C597" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' }
+  ];
+  var DIGITAL_BANNERS = [
+    { bg: '#0D2FA8', ink: '#FFFFFF', title: '책상 위를 새롭게', text: '모니터, 키보드, 마우스. 매일 쓰는 장비를 한곳에서 골라 보세요.', btn: '컴퓨터 보러 가기', href: '#computer', art: '<path d="M40 70H110V130M440 60H390V120M40 210H74V170M440 200H410V168" fill="none" stroke="#5CE1FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="130" r="6" fill="#5CE1FF"/><circle cx="390" cy="120" r="6" fill="#5CE1FF"/><circle cx="74" cy="170" r="6" fill="#5CE1FF"/><circle cx="410" cy="168" r="6" fill="#5CE1FF"/><rect x="40" y="250" width="400" height="10" rx="0" fill="#5CE1FF"/><rect x="142" y="62" width="200" height="132" rx="8" fill="#FFFFFF"/><rect x="154" y="74" width="176" height="100" rx="0" fill="#081C66"/><path d="M166 150L196 116L220 138L252 96L282 128L318 92" fill="none" stroke="#5CE1FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="232" y="194" width="20" height="38" rx="0" fill="#FFFFFF"/><rect x="202" y="232" width="80" height="18" rx="4" fill="#FFFFFF"/><rect x="100" y="222" width="82" height="28" rx="5" fill="#A9CBFF"/><path d="M112 232H118M128 232H134M144 232H150M160 232H168M120 242H160" fill="none" stroke="#0D2FA8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="308" y="220" width="28" height="30" rx="12" fill="#FFFFFF"/><path d="M322 222V232" fill="none" stroke="#0D2FA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="356" y="150" width="40" height="100" rx="6" fill="#A9CBFF"/><circle cx="376" cy="178" r="10" fill="#0D2FA8"/><circle cx="376" cy="218" r="14" fill="#0D2FA8"/>' },
+    { bg: '#A9CBFF', ink: '#0A1E5E', title: '소리에 빠지는 시간', text: '헤드폰부터 스피커까지, 내 귀에 맞는 소리를 찾아보세요.', btn: '음향 보러 가기', href: '#audio', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#1446E0"/><path d="M166 170V140C166 62 314 62 314 140V170" fill="none" stroke="#0A1E5E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><rect x="142" y="160" width="44" height="78" rx="14" fill="#1446E0"/><rect x="294" y="160" width="44" height="78" rx="14" fill="#1446E0"/><rect x="180" y="168" width="14" height="62" rx="6" fill="#0A1E5E"/><rect x="286" y="168" width="14" height="62" rx="6" fill="#0A1E5E"/><rect x="52" y="182.0" width="9" height="36" rx="4" fill="#1446E0"/><rect x="70" y="162.0" width="9" height="76" rx="4" fill="#FFFFFF"/><rect x="88" y="156.0" width="9" height="88" rx="4" fill="#1446E0"/><rect x="106" y="170.0" width="9" height="60" rx="4" fill="#FFFFFF"/><rect x="124" y="185.0" width="9" height="30" rx="4" fill="#1446E0"/><rect x="347" y="185.0" width="9" height="30" rx="4" fill="#1446E0"/><rect x="365" y="167.0" width="9" height="66" rx="4" fill="#FFFFFF"/><rect x="383" y="156.0" width="9" height="88" rx="4" fill="#1446E0"/><rect x="401" y="164.0" width="9" height="72" rx="4" fill="#FFFFFF"/><rect x="419" y="183.0" width="9" height="34" rx="4" fill="#1446E0"/>' },
+    { bg: '#1446E0', ink: '#FFFFFF', title: '방전 걱정 없이', text: '보조 배터리와 충전기를 미리 챙겨 두세요.', btn: '충전 보러 가기', href: '#charging', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#A9CBFF"/><path d="M130 96H92V196H60M350 96H392V190H424" fill="none" stroke="#5CE1FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="196" r="7" fill="#5CE1FF"/><circle cx="424" cy="190" r="7" fill="#5CE1FF"/><rect x="178" y="48" width="124" height="202" rx="16" fill="#081C66"/><rect x="190" y="64" width="100" height="158" rx="4" fill="#FFFFFF"/><path d="M248 82L212 150H238L228 206L270 132H244Z" fill="#1446E0"/><rect x="226" y="232" width="28" height="6" rx="3" fill="#A9CBFF"/><rect x="88" y="206" width="70" height="44" rx="8" fill="#FFFFFF"/><path d="M158 228H178" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="100" y="220" width="28" height="10" rx="3" fill="#1446E0"/><rect x="322" y="176" width="60" height="74" rx="8" fill="#A9CBFF"/><path d="M340 176V160M364 176V160" fill="none" stroke="#A9CBFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M356 188L340 214H352L346 238L366 208H354Z" fill="#0D2FA8"/>' }
   ];
   var BEAUTY_BANNERS = [
     { bg: '#F9C6D6', ink: '#4A1028', title: '건조한 계절, 보습부터', text: '토너, 세럼, 크림. 겨울에 자주 찾는 보습 제품을 한곳에서 비교해 보세요.', btn: '스킨케어 보러 가기', href: '#skincare', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#C92F68"/><rect x="92" y="130" width="84" height="120" rx="10" fill="#C92F68"/><rect x="114" y="100" width="40" height="32" rx="0" fill="#FFFFFF"/><rect x="124" y="62" width="20" height="40" rx="6" fill="#C92F68"/><rect x="112" y="168" width="44" height="48" rx="0" fill="#FFDF6B"/><rect x="204" y="178" width="130" height="72" rx="14" fill="#FFFFFF"/><rect x="196" y="152" width="146" height="34" rx="6" fill="#C92F68"/><rect x="228" y="204" width="82" height="22" rx="4" fill="#FFDF6B"/><path transform="translate(386 96) scale(1.9)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#FFFFFF"/><path transform="translate(352 60) scale(1)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><path transform="translate(414 170) scale(1.2)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><rect x="362" y="206" width="56" height="44" rx="8" fill="#C92F68"/><rect x="370" y="192" width="40" height="16" rx="0" fill="#FFFFFF"/>' },
@@ -510,7 +608,15 @@ html:not([lang=ko]) .menubtn span{font-size:0}
       banners: FASHION_BANNERS, quick: ['코트', '패딩', '니트', '후드', '데님', '슬랙스', '가방', '모자'], tabs: ['전체', '남성', '여성'].concat(CATS), find: '옷, 브랜드 검색',
       picks: MOODS, pickTitle: '무드별 모아보기', pickText: '좋아하는 분위기를 고르면 어울리는 옷만 모아 보여줘요', pickLabel: '무드 고르기', has: function (p, v) { return p.mood === v; },
       how: ['마음에 드는 옷 고르기', '종류와 브랜드로 골라서 옷을 한눈에 볼 수 있어요.'] },
-    beauty: { name: '뷰티', menu: BEAUTY_MENU, all: 'beauty-all', fresh: 'beauty-new', nav: ['skincare', 'makeup', 'bodycare', 'fragrance'], navLabel: '뷰티 카테고리',
+    living: { name: '홈·리빙', menu: LIVING_MENU, all: 'living-all', fresh: 'living-new', nav: ['furniture', 'lighting', 'kitchen', 'decor'], navLabel: '홈·리빙 카테고리',
+      banners: LIVING_BANNERS, quick: ['소파', '의자', '테이블', '테이블 램프', '컵', '냄비', '화분', '러그'], tabs: ['전체', '가구', '조명', '주방', '소품'], find: '가구, 브랜드 검색', tag: '공간',
+      picks: ROOMS, pickTitle: '공간별 모아보기', pickText: '공간을 고르면 어울리는 상품만 모아 보여줘요', pickLabel: '공간 고르기', has: function (p, v) { return skinsOf(p).indexOf(v) > -1; },
+      how: ['마음에 드는 상품 고르기', '종류와 공간으로 골라서 상품을 한눈에 볼 수 있어요.'] },
+    digital: { name: '디지털', menu: DIGITAL_MENU, all: 'digital-all', fresh: 'digital-new', nav: ['audio', 'computer', 'charging'], navLabel: '디지털 카테고리',
+      banners: DIGITAL_BANNERS, quick: ['헤드폰', '이어폰', '스피커', '모니터', '키보드', '마우스', '보조 배터리', '충전기'], tabs: ['전체', '음향', '컴퓨터', '충전'], find: '전자기기, 브랜드 검색', tag: '쓰임새',
+      picks: USES, pickTitle: '쓰임새별 모아보기', pickText: '언제 쓸지 고르면 어울리는 상품만 모아 보여줘요', pickLabel: '쓰임새 고르기', has: function (p, v) { return skinsOf(p).indexOf(v) > -1; },
+      how: ['마음에 드는 상품 고르기', '종류와 쓰임새로 골라서 상품을 한눈에 볼 수 있어요.'] },
+    beauty: { name: '뷰티', tag: '피부 타입', menu: BEAUTY_MENU, all: 'beauty-all', fresh: 'beauty-new', nav: ['skincare', 'makeup', 'bodycare', 'fragrance'], navLabel: '뷰티 카테고리',
       banners: BEAUTY_BANNERS, quick: ['토너', '세럼', '크림', '선크림', '립', '쿠션', '향수', '핸드크림'], tabs: ['전체', '스킨케어', '메이크업', '바디케어', '향수'], find: '화장품, 브랜드 검색',
       picks: SKINS, pickTitle: '피부 타입별 모아보기', pickText: '내 피부 타입을 고르면 맞춰 나온 제품만 모아 보여줘요', pickLabel: '피부 타입 고르기', has: function (p, v) { return skinsOf(p).indexOf(v) > -1; },
       how: ['마음에 드는 제품 고르기', '종류와 피부 타입으로 골라서 화장품을 한눈에 볼 수 있어요.'] }
@@ -525,7 +631,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   if (['en', 'zh', 'ja'].indexOf(lang) < 0) lang = 'ko';
 
   var app = document.getElementById('app');
-  var ctx = { status: 'loading', routeKey: '', f: { gender: '전체', cat: '전체', sub: '전체', brand: '전체', skin: '전체', sort: '인기순' }, hero: 0, ban: 0, ad: 0, q: '', tab: '전체', pick: { fashion: MOODS[0].name, beauty: SKINS[0].name }, menu: { open: false, cat: '전체', gender: '전체' } };
+  var ctx = { status: 'loading', routeKey: '', f: { gender: '전체', cat: '전체', sub: '전체', brand: '전체', skin: '전체', sort: '인기순' }, hero: 0, ban: 0, ad: 0, q: '', tab: '전체', pick: { fashion: MOODS[0].name, beauty: SKINS[0].name, living: ROOMS[0].name, digital: USES[0].name }, menu: { open: false, cat: '전체', gender: '전체' } };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -541,6 +647,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   function storeOf(p) { return p.store || FASHION; }
   function inStore(name) { return S.products.filter(function (p) { return storeOf(p) === name; }); }
   /* 피부 타입은 시트에 '건성, 민감성'처럼 쉼표로 여러 개 적을 수 있어요 */
+  /* 피부 타입, 공간, 쓰임새는 모두 skin 칸에 쉼표로 적혀 있어요 */
   function skinsOf(p) { return String(p.skin || '').split(',').map(function (v) { return v.trim(); }).filter(Boolean); }
   /* 지금 주소가 어느 매장 안인지. 매장 밖(홈, 로그인, 약관)이면 '' */
   function shopAt(route) {
@@ -678,10 +785,52 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     if (X) return X.banners;
     return HOME_BANNERS.filter(function (b) { return !b.shop || openStores().some(function (t) { return t.name === b.shop; }); });
   }
+  /* ---- 배너 사진: 운영자가 올린 사진이 있으면 그림 대신 보여줘요. 한 번 받은 사진은 브라우저에 두고 다시 써요. 표는 운영자 저장소의 banners.sql이 만들어요. ---- */
+  [['home', HOME_BANNERS]].concat(Object.keys(SHOPS).map(function (k) { return [k, SHOPS[k].banners]; })).forEach(function (x) { x[1].forEach(function (b, i) { b.slot = x[0] + '-' + (i + 1); }); });
+  var PH = { ver: {}, img: {}, wait: {} };
+  try { PH.ver = JSON.parse(recall('yunnim-banners') || '{}') || {}; } catch (e) {}
+  function banArt(b) {
+    return PH.img[b.slot] ? '<img class="ph" alt="" src="' + PH.img[b.slot] + '">' : '<svg class="art" aria-hidden="true" viewBox="40 30 400 232">' + b.art + '</svg>';
+  }
+  function paintPhoto(slot) {
+    var b = banners()[ctx.ban], old = document.querySelector('#slide .ph, #slide .art');
+    if (b && b.slot === slot && old) old.outerHTML = banArt(b);
+  }
+  function askPhotos(q) { return fetch(SB_URL + '/rest/v1/banners?' + q, { headers: { apikey: SB_KEY } }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+  function photoBox() { return window.caches ? caches.open('yunnim-banners').catch(function () { return null; }) : Promise.resolve(null); }
+  function getPhotos() {
+    banners().forEach(function (b) {
+      var slot = b.slot, v = PH.ver[slot], id = slot + '-' + v;
+      if (!v || PH.img[slot] || PH.wait[id]) return;
+      PH.wait[id] = 1;
+      photoBox().then(function (box) {
+        return (box ? box.match('/photo/' + id).then(function (r) { return r ? r.text() : ''; }) : Promise.resolve('')).then(function (had) {
+          return had || askPhotos('select=img&slot=eq.' + slot).then(function (d) {
+            var img = (d[0] && d[0].img) || '';
+            if (img && box) box.keys().then(function (ks) { ks.forEach(function (k) { if (k.url.indexOf('/photo/' + slot + '-') > -1) box.delete(k); }); return box.put('/photo/' + id, new Response(img)); }).catch(function () {});
+            return img;
+          });
+        });
+      }).then(function (img) {
+        if (PH.ver[slot] !== v || !/^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/.test(img)) return;
+        PH.img[slot] = img; paintPhoto(slot);
+      }).catch(function (e) { console.error('배너 사진을 불러오지 못했어요:', e); }).then(function () { delete PH.wait[id]; });
+    });
+  }
+  function startPhotos() {
+    getPhotos();
+    askPhotos('select=slot,ver').then(function (d) {
+      var now = {};
+      d.forEach(function (x) { now[x.slot] = x.ver; });
+      Object.keys(PH.ver).concat(Object.keys(now)).forEach(function (k) { if (PH.ver[k] !== now[k]) { delete PH.img[k]; if (!now[k]) { PH.ver[k] = 0; paintPhoto(k); } } });
+      PH.ver = now; keep('yunnim-banners', JSON.stringify(now));
+      getPhotos();
+    }).catch(function (e) { console.error('배너 사진 목록을 불러오지 못했어요:', e); });
+  }
   function slide(b, moved) {
     return '<div class="slide' + (moved ? ' in' : '') + '"><div class="txt"><h2 class="hd">' + b.title + '</h2><p>' + b.text + '</p>' +
       (b.href ? '<a class="go2" href="' + b.href + '">' + b.btn + '</a>' : '<button type="button" class="go2" data-act="goto" data-to="' + b.to + '">' + b.btn + '</button>') +
-      '</div><svg aria-hidden="true" viewBox="40 30 400 232">' + b.art + '</svg></div>';
+      '</div>' + banArt(b) + '</div>';
   }
   function bannerHtml() {
     var list = banners();
@@ -819,7 +968,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     return html + '</div>' + howHtml('마음에 드는 상품 고르기', '매장별로 나눠서 상품을 한눈에 볼 수 있어요.');
   }
 
-  /* ---- 매장 첫 화면 (패션, 뷰티) ---- */
+  /* ---- 매장 첫 화면 ---- */
   function row6(list, none) { return list.length ? list.slice(0, 6).map(function (p) { return card(p, false); }).join('') : '<p class="mynone">' + none + '</p>'; }
   function tabRow(X) {
     var t = ctx.tab;
@@ -856,7 +1005,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
       '<div style="padding-top:24px">' + (list.length ? '<div class="grid">' + list.map(function (p) { return card(p, true); }).join('') + '</div>' : '<p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p>') + '</div></main>';
   }
   function subsOf(cat) {
-    var m = MENU.concat(BEAUTY_MENU).filter(function (c) { return c.name === cat; })[0];
+    var m = MENU.concat(LIVING_MENU, DIGITAL_MENU, BEAUTY_MENU).filter(function (c) { return c.name === cat; })[0];
     return m ? m.subs.map(function (b) { return b.name; }) : [];
   }
   function viewList(key, query) {
@@ -883,7 +1032,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     }
     return '<main class="wrap"><div class="page-title"><h1 class="hd">' + esc(R.t) + (/상품$/.test(R.t) ? '' : ' 상품') + '</h1>' +
       '<p style="margin:0;font-size:15px">' + shown.length + '개 상품</p></div>' +
-      '<div class="filters">' + (fashion ? row('성별', 'gender', GENDERS) : '') + row('카테고리', 'cat', ['전체'].concat(X.menu.map(function (c) { return c.name; }))) + (f.cat === '전체' ? '' : row('세부', 'sub', ['전체'].concat(subsOf(f.cat)))) + (fashion ? '' : row('피부 타입', 'skin', ['전체'].concat(SKINS.map(function (m) { return m.name; })))) + row('브랜드', 'brand', brands) + row('정렬', 'sort', ['인기순', '최신순']) + '</div>' +
+      '<div class="filters">' + (fashion ? row('성별', 'gender', GENDERS) : '') + row('카테고리', 'cat', ['전체'].concat(X.menu.map(function (c) { return c.name; }))) + (f.cat === '전체' ? '' : row('세부', 'sub', ['전체'].concat(subsOf(f.cat)))) + (fashion ? '' : row(X.tag, 'skin', ['전체'].concat(X.picks.map(function (m) { return m.name; })))) + row('브랜드', 'brand', brands) + row('정렬', 'sort', ['인기순', '최신순']) + '</div>' +
       (shown.length ? '<div class="grid">' + shown.map(function (p) { return card(p, true); }).join('') + '</div>' : '<p class="empty" role="status">' + emptyText('조건에 맞는 상품이 없어요.') + '</p>') +
       '</main>';
   }
@@ -942,6 +1091,8 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     if (!user) {
       if (M.state === 'out') return;
       M = blank('out');
+      /* 계정 장바구니는 로그아웃하면 이 기기에서 비워요 */
+      if (cartBase()) { putCart([]); keep('yunnim-cart-base', ''); keep('yunnim-buy', ''); }
       render();
       return;
     }
@@ -969,6 +1120,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
       M.recent = r[0].data.map(function (x) { return x.product_id; });
       M.brands = r[1].data.map(function (x) { return x.brand; });
       M.state = 'in';
+      syncCart();
       /* 로그인하기 전에 보던 곳으로 돌아가요 */
       var back = recall('yunnim-back'), just = recall('yunnim-just');
       keep('yunnim-just', '');
@@ -1143,13 +1295,13 @@ html:not([lang=ko]) .menubtn span{font-size:0}
         recent.length ? lineOf(recent) : '<p class="mynone">' + (wait || '최근 본 상품이 없어요.') + '</p>') +
       sec('my-brands', '관심 브랜드', '브랜드를 고르면 새 상품을 여기서 모아 볼 수 있어요', '',
         (all.length ? '<div class="frow" role="group" aria-label="관심 브랜드 고르기">' + all.map(function (b) { return chip(b, M.brands.indexOf(b) > -1, 'data-act="brand" data-v="' + esc(b) + '"', true); }).join('') + '</div>' : '<p class="mynone">' + (wait || '아직 등록된 브랜드가 없어요.') + '</p>') + (mine.length ? lineOf(mine) : '')) +
-      '<section class="mysec leave" aria-label="회원 탈퇴"><p>' + (M.leaving ? '내 정보, 최근 본 상품, 관심 브랜드, 배송지와 계정이 모두 지워지고 되돌릴 수 없어요.' : '탈퇴하면 저장한 내용이 모두 지워져요. 주문 기록은 법에 따라 보관해요.') + '</p><div>' +
+      '<section class="mysec leave" aria-label="회원 탈퇴"><p>' + (M.leaving ? '내 정보, 장바구니, 최근 본 상품, 관심 브랜드, 배송지와 계정이 모두 지워지고 되돌릴 수 없어요.' : '탈퇴하면 저장한 내용이 모두 지워져요. 주문 기록은 법에 따라 보관해요.') + '</p><div>' +
       (M.leaving ? '<button type="button" class="btn ghost small" data-act="stay">취소</button>' : '') +
       '<button type="button" class="danger" data-act="leave">' + (M.leaving ? '탈퇴하고 모두 지우기' : '회원 탈퇴') + '</button></div></section></main>';
   }
 
   /* ==== 장바구니, 상품 상세, 주문 ====
-     장바구니는 이 브라우저에만 저장하고, 가격은 늘 최신 상품 목록에서 읽어요. 배송지는 로그인한 회원만 Supabase에 저장해요. */
+     장바구니는 이 브라우저에 저장하고, 로그인하면 Supabase(supabase/cart.sql)와 맞춰서 모든 기기에 똑같이 보여요. 가격은 늘 최신 상품 목록에서 읽어요. 배송지는 로그인한 회원만 Supabase에 저장해요. */
   /* PAY_OPEN: 결제 회사를 연결하기 전에는 꼭 false로 둬요. false면 주문 버튼이 막혀 있어요. */
   var PAY_OPEN = false;
   var FEE = 3000, FREE = 30000; /* 배송비, 무료 배송 기준 */
@@ -1167,6 +1319,67 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     try { var c = JSON.parse(recall('yunnim-cart') || '[]'); return Array.isArray(c) ? c.filter(function (x) { return x && x.id && x.n > 0; }) : []; } catch (e) { return []; }
   }
   function writeCart(c) {
+    putCart(c);
+    clearTimeout(cartTimer);
+    cartTimer = setTimeout(syncCart, 300);
+  }
+
+  /* ---- 장바구니 맞추기: 마지막으로 맞춘 내용(base)과 달라진 것만 보내요. 그래서 두 기기에서 같이 담아도 서로 지우지 않아요.
+     base가 없으면 로그인하기 전에 담은 것이라, 계정에 있던 장바구니와 합쳐요. ---- */
+  var cartTimer = 0, cartJob = null, cartAgain = false;
+  function cartKey(x) { return x.id + '\n' + (x.size || ''); }
+  function cartBase() { try { var b = JSON.parse(recall('yunnim-cart-base') || 'null'); return b && b.u && Array.isArray(b.c) ? b : null; } catch (e) { return null; } }
+  function cartDiff(from, to) {
+    var a = {}, b = {};
+    from.forEach(function (x) { a[cartKey(x)] = x.n; }); to.forEach(function (x) { b[cartKey(x)] = 1; });
+    return { up: to.filter(function (x) { return a[cartKey(x)] !== x.n; }), del: from.filter(function (x) { return !b[cartKey(x)]; }) };
+  }
+  function cartApply(list, d) {
+    var gone = {}, n = {};
+    d.del.forEach(function (x) { gone[cartKey(x)] = 1; }); d.up.forEach(function (x) { n[cartKey(x)] = x.n; });
+    var out = list.filter(function (x) { return !gone[cartKey(x)]; }).map(function (x) { var k = cartKey(x), v = n[k] || x.n; delete n[k]; return { id: x.id, size: x.size || '', n: v }; });
+    return out.concat(d.up.filter(function (x) { return n[cartKey(x)]; }).map(function (x) { return { id: x.id, size: x.size || '', n: x.n }; }));
+  }
+  function syncCart() {
+    if (!sb || M.state !== 'in') return Promise.resolve();
+    if (cartJob) { cartAgain = true; return cartJob; }
+    var me = M.user.id, base = cartBase();
+    if (base && base.u !== me) { putCart([]); keep('yunnim-cart-base', ''); base = null; }
+    var mine = readCart(), table = function () { return sb.from('cart_items'); };
+    cartJob = table().select('product_id,size,n').order('created_at').then(function (r) {
+      if (r.error) throw r.error;
+      var there = r.data.map(function (x) { return { id: x.product_id, size: x.size, n: x.n }; }), d;
+      if (base) d = cartDiff(base.c, mine);
+      else {
+        var had = {};
+        there.forEach(function (x) { had[cartKey(x)] = x.n; });
+        d = { up: mine.filter(function (x) { return !(had[cartKey(x)] >= x.n); }), del: [] };
+      }
+      var jobs = d.del.map(function (x) { return table().delete().eq('product_id', x.id).eq('size', x.size || ''); });
+      if (d.up.length) jobs.push(table().upsert(d.up.map(function (x) { return { product_id: x.id, size: x.size || '', n: Math.min(99, Math.floor(x.n)) }; }), { onConflict: 'user_id,product_id,size' }));
+      return Promise.all(jobs).then(function (all) {
+        all.forEach(function (x) { if (x.error) throw x.error; });
+        if (M.state !== 'in' || M.user.id !== me) return;
+        /* 맞추는 사이에 또 담았으면 그것도 살려요 */
+        var now = readCart(), fresh = cartApply(there, d), late = cartDiff(mine, now), next = cartApply(fresh, late);
+        keep('yunnim-cart-base', JSON.stringify({ u: me, c: fresh }));
+        if (late.up.length || late.del.length) cartAgain = true;
+        if (JSON.stringify(next) === JSON.stringify(now.map(function (x) { return { id: x.id, size: x.size || '', n: x.n }; }))) return;
+        putCart(next);
+        if (routeNow() === 'cart' || (routeNow() === 'checkout' && !A.form)) render();
+        if (ctx.status === 'ready') tidyCart();
+      });
+    }).catch(function (e) { console.error('장바구니를 맞추지 못했어요:', e); }).then(function () {
+      cartJob = null;
+      if (cartAgain) { cartAgain = false; return syncCart(); }
+    });
+    return cartJob;
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) syncCart(); });
+  window.addEventListener('online', function () { syncCart(); });
+  setInterval(function () { if (!document.hidden) syncCart(); }, 30000);
+
+  function putCart(c) {
     keep('yunnim-cart', c.length ? JSON.stringify(c) : '');
     var b = document.getElementById('bagn');
     if (b) b.textContent = bagText();
@@ -1366,7 +1579,19 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   document.addEventListener('submit', function (e) { if (e.target.id === 'addrform') { e.preventDefault(); saveAddr(); } });
 
   /* 눌러서 처리했으면 true */
+  /* 담았다고 크게 알려줘요. 손님이 닫을 때까지 그대로 있어요. */
+  function showAdded(p, x, full) {
+    var d = document.getElementById('added');
+    d.innerHTML = '<div class="in"><svg class="ok" aria-hidden="true" viewBox="0 0 84 84"><circle cx="42" cy="42" r="42"/><path d="M25 43L37 55L60 31"/></svg>' +
+      '<h2 id="added-t">' + (full ? '살 수 있는 만큼 모두 담았어요.' : '장바구니에 담았어요!') + '</h2><p><span translate="no">' + esc(p.name) + '</span>' + (x.size ? '<br><span>사이즈 ' + esc(x.size) + '</span>' : '') + '</p>' +
+      '<div class="two"><button type="button" class="btn ghost" data-act="addedoff">계속 쇼핑하기</button><a class="btn" href="#cart">장바구니 보기</a></div></div>';
+    if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
+  }
+  function hideAdded() { var d = document.getElementById('added'); if (d.close) { if (d.open) d.close(); } else d.removeAttribute('open'); }
+  document.getElementById('added').addEventListener('click', function (e) { if (e.target === this) hideAdded(); });
+
   function shopClick(act, el) {
+    if (act === 'addedoff') { hideAdded(); return true; }
     var at = el.getAttribute('data-at'), id = el.getAttribute('data-id'), c;
     if (act === 'size') {
       I.size = el.getAttribute('data-v');
@@ -1403,7 +1628,8 @@ html:not([lang=ko]) .menubtn span{font-size:0}
       else if (c.length >= 50) { toast('장바구니에는 50가지까지 담을 수 있어요.'); return true; }
       else c.push(one);
       writeCart(c);
-      document.getElementById('itemmsg').innerHTML = '<p class="msg"><span>' + (full ? '살 수 있는 만큼 모두 담았어요.' : '장바구니에 담았어요.') + '</span> <a href="#cart">장바구니 보기</a></p>';
+      document.getElementById('itemmsg').innerHTML = '';
+      showAdded(findItem(one.id), one, full);
       return true;
     }
     if (act === 'drop') {
@@ -1451,7 +1677,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   /* 아직 채울 것: 개인정보 보호책임자, 서버 국가, 시행일 2곳, 결제 회사와 반품 방법, 사업자등록번호. 다 채우고 검토한 뒤 TRIAL을 false로 바꿔요. */
   var DOCS = {
     terms: ['이용약관', [
-      ['서비스 내용', '윤님은 패션, 뷰티 상품을 직접 판매하는 온라인 쇼핑몰이에요.'],
+      ['서비스 내용', '윤님은 패션, 홈·리빙, 디지털, 뷰티 상품을 직접 판매하는 온라인 쇼핑몰이에요.'],
       ['주문과 결제', '지금은 결제를 준비하고 있어서 주문을 받지 않아요. 결제를 열면 주문 방법, 결제 수단과 결제 회사를 여기에 적어요.'],
       ['배송, 교환과 환불', '배송비는 3,000원이고, 30,000원 이상 주문하면 무료예요. 상품을 받은 날부터 7일 안에 교환이나 환불을 신청할 수 있어요. 상품이 표시나 광고와 다르면 받은 날부터 3개월 안, 그 사실을 안 날부터 30일 안에 신청할 수 있어요. 신청 방법과 반품 배송비는 결제를 열기 전에 여기에 적어요.'],
       ['회원 가입과 탈퇴', '만 14세 이상이면 구글 계정으로 가입할 수 있어요. 마이페이지에서 언제든 탈퇴할 수 있고, 탈퇴하면 저장한 내용이 지워져요. 주문 기록은 법에 따라 정해진 기간 동안 보관해요.'],
@@ -1462,8 +1688,8 @@ html:not([lang=ko]) .menubtn span{font-size:0}
       ['시행일', '정식 시행일은 정해지면 여기에 적어요.']
     ]],
     privacy: ['개인정보처리방침', [
-      ['처리 목적', '회원 확인과 로그인 유지, 최근 본 상품·관심 브랜드·배송지 저장, 주문과 배송 처리, 문의 응대에 개인정보를 써요. 성별과 태어난 연도는 동의한 회원의 것만 이용자 통계에 써요.'],
-      ['처리하는 항목', '구글 로그인으로 받는 정보: 이름, 이메일 주소, 프로필 사진 주소, 구글 계정 식별값. 가입할 때 적는 정보: 이름(필수), 성별과 태어난 연도(선택), 배송지(선택). 이용하면서 저장하는 정보: 최근 본 상품, 관심 브랜드, 배송지(받는 분 이름, 휴대폰 번호, 주소). 자동으로 생기는 정보: 로그인 시각, 접속 IP 주소, 브라우저 정보.'],
+      ['처리 목적', '회원 확인과 로그인 유지, 장바구니·최근 본 상품·관심 브랜드·배송지 저장, 주문과 배송 처리, 문의 응대에 개인정보를 써요. 성별과 태어난 연도는 동의한 회원의 것만 이용자 통계에 써요.'],
+      ['처리하는 항목', '구글 로그인으로 받는 정보: 이름, 이메일 주소, 프로필 사진 주소, 구글 계정 식별값. 가입할 때 적는 정보: 이름(필수), 성별과 태어난 연도(선택), 배송지(선택). 이용하면서 저장하는 정보: 장바구니, 최근 본 상품, 관심 브랜드, 배송지(받는 분 이름, 휴대폰 번호, 주소). 자동으로 생기는 정보: 로그인 시각, 접속 IP 주소, 브라우저 정보.'],
       ['보유 기간', '회원 탈퇴 때까지 보관하고, 탈퇴하면 바로 지워요. 성별과 태어난 연도는 통계 동의를 취소해도 바로 지워요. 최근 본 상품은 최신 20개만 남겨요. 회원 기능의 접속 기록은 Supabase에 1일 동안 남아요. 사이트 접속 기록은 Cloudflare에 최대 7일 동안 남아요. 주문을 받기 시작하면 계약, 결제와 상품 공급 기록은 전자상거래법에 따라 5년, 소비자 불만과 분쟁 처리 기록은 3년 동안 따로 보관해요.'],
       ['제3자 제공', '이용자의 개인정보를 다른 곳에 팔거나 제공하지 않아요. 법에 따라 요구받은 경우는 예외예요.'],
       ['처리 위탁과 국외 이전', 'Supabase Pte. Ltd.에 회원 정보 저장과 로그인 처리를, Cloudflare, Inc.에 사이트 운영을 맡겨요. 회원 정보가 저장되는 서버의 국가는 확인 중이고, 확인하면 여기에 적어요. 이전 항목은 위 "처리하는 항목"과 같고, 서비스를 이용할 때 인터넷을 통해 전송돼요. 국외 이전을 원하지 않으면 로그인하지 않고 이용할 수 있어요. 연락처: Supabase privacy@supabase.com, Cloudflare dpo@cloudflare.com. 두 회사는 위 "보유 기간" 동안 정보를 보관해요.'],
@@ -1478,7 +1704,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     ]]
   };
   /* 약관과 개인정보처리방침의 번역. 위 한국어 내용을 바꾸면 여기도 같이 바꿔 주세요. 기준은 한국어예요. */
-  var DOCS_L = {"en": {"note": "This translation is for reference. The Korean version is the one that applies.", "terms": ["Terms of use", [["About the service", "YUN NIM is an online store that sells fashion and beauty products directly."], ["Orders and payment", "We are still setting up payment, so we are not taking orders yet. When payment opens, we will post how to order, the payment methods and the payment company here."], ["Delivery, exchanges and refunds", "Shipping is ₩3,000, or free for orders of ₩30,000 or more. You can request an exchange or refund within 7 days of receiving the product. If the product differs from its description or advertising, you can request one within 3 months of receiving it and within 30 days of learning of the difference. We will post how to apply and the return shipping cost here before payment opens."], ["Joining and leaving", "Anyone aged 14 or older can join with a Google account. You can delete your account at any time on My page, and what you saved is erased when you do. Order records are kept for the period the law requires."], ["What is not allowed", "Do not use someone else’s account, disrupt the service, or use it for anything illegal."], ["Changes and interruptions", "If we need to change or stop the service, we will post a notice on the site beforehand. If we cannot, as with a sudden outage, we will post it afterwards."], ["Changes to these terms", "We post changes to these terms at least 7 days before they take effect, or 30 days before if a change is unfavorable to you."], ["Contact", "YUN NIM · CEO YUN HYE WON · hyewonyun5@gmail.com"], ["Effective date", "The official effective date will be posted here once it is set."]]], "privacy": ["Privacy policy", [["Why we use your data", "We use personal data to identify members and keep them logged in, to save your recently viewed items, favorite brands and delivery addresses, to process orders and deliveries, and to answer inquiries. We use gender and birth year for visitor statistics, only for members who agreed."], ["What we process", "From Google login: name, email address, profile photo address and Google account identifier. Entered when joining: name (required), gender and birth year (optional), delivery address (optional). Saved as you use the site: recently viewed items, favorite brands, delivery addresses (recipient name, mobile number, address). Created automatically: login time, IP address and browser information."], ["How long we keep it", "We keep it until you delete your account, then erase it right away. Gender and birth year are also erased right away if you withdraw consent to statistics. Only the latest 20 recently viewed items are kept. Access logs for member features stay at Supabase for 1 day. Site access logs stay at Cloudflare for up to 7 days. Once we start taking orders, records of contracts, payment and supply are stored separately for 5 years, and records of complaints and disputes for 3 years, under the Korean E-Commerce Act."], ["Sharing with third parties", "We do not sell or give your personal data to anyone, except when required by law."], ["Processors and transfer abroad", "Supabase Pte. Ltd. stores member data and handles login, and Cloudflare, Inc. runs the site. We are confirming the country of the server that stores member data and will post it here. The items transferred are the same as in “What we process” above, sent over the internet when you use the service. If you do not want your data transferred abroad, you can use the site without logging in. Contact: Supabase privacy@supabase.com, Cloudflare dpo@cloudflare.com. Both companies keep the data for the period in “How long we keep it” above."], ["How we delete it", "When the retention period ends or you delete your account, we erase the data from the database so that it cannot be recovered."], ["Your rights", "You can view, correct and delete your information on My page, and withdraw consent to statistics there. You can also use the contact below to ask for access, correction, deletion or a stop to processing, or to withdraw consent."], ["Under 14", "Children under 14 cannot join. If we learn that one has joined, we delete the account and data."], ["Stored in your browser", "We use browser storage (localStorage) to keep you logged in, show pages quickly, and remember your cart, language and background settings. You can clear it in your browser settings, which logs you out. Loading fonts and program files connects to Google Fonts and jsDelivr, and “Find address” connects to the Kakao postcode service."], ["How we protect it", "We do not receive or store passwords. Data is encrypted in transit, and members can access only their own information."], ["Privacy officer", "We are still appointing one. Please send privacy inquiries to hyewonyun5@gmail.com."], ["Getting help", "In Korea: Personal Information Infringement Report Center 118 (privacy.kisa.or.kr), Personal Information Dispute Mediation Committee 1833-6972 (kopico.go.kr)"], ["Changes and effective date", "We will post any changes on the site. The official effective date will be posted here once it is set."]]]}, "zh": {"note": "本译文仅供参考，以韩文版本为准。", "terms": ["使用条款", [["服务内容", "YUN NIM 是直接销售时尚与美妆商品的网上商店。"], ["订购与付款", "目前正在准备付款功能，暂不接受订单。开放付款后，将在此说明订购方法、付款方式和支付公司。"], ["配送、换货与退款", "运费为 ₩3,000，订单满 ₩30,000 免运费。收到商品之日起 7 天内可申请换货或退款。商品与标示或广告不符时，可在收到之日起 3 个月内、且知悉该事实之日起 30 天内申请。申请方法和退货运费将在开放付款前在此说明。"], ["注册与注销", "年满 14 周岁即可使用 Google 账号注册。可随时在“我的页面”注销，注销后保存的内容将被删除。订单记录将按法律规定的期限保存。"], ["禁止行为", "不得使用他人账号、妨碍服务，或将服务用于违法目的。"], ["服务的变更与中断", "如需变更或暂停服务，我们会提前在网站上通知。如遇突发故障等无法提前通知的情况，将在事后通知。"], ["条款变更", "条款变更时，我们会在生效日前至少 7 天在网站上通知；对用户不利的变更至少提前 30 天通知。"], ["联系方式", "YUN NIM · 代表 YUN HYE WON · hyewonyun5@gmail.com"], ["生效日期", "正式生效日期确定后将在此注明。"]]], "privacy": ["隐私政策", [["处理目的", "个人信息用于会员确认与保持登录，保存最近浏览、关注的品牌和收货地址，处理订单与配送，以及回复咨询。性别和出生年份仅限已同意的会员，用于用户统计。"], ["处理的项目", "通过 Google 登录获取：姓名、电子邮箱、头像地址、Google 账号识别值。注册时填写：姓名（必填）、性别和出生年份（选填）、收货地址（选填）。使用过程中保存：最近浏览、关注的品牌、收货地址（收件人姓名、手机号码、地址）。自动生成：登录时间、访问 IP 地址、浏览器信息。"], ["保存期限", "保存至会员注销为止，注销后立即删除。撤回统计同意时，性别和出生年份也会立即删除。最近浏览仅保留最新 20 件。会员功能的访问记录在 Supabase 保留 1 天，网站访问记录在 Cloudflare 最多保留 7 天。开始接受订单后，合同、付款和商品供应记录将依据韩国《电子商务法》另行保存 5 年，消费者投诉与纠纷处理记录保存 3 年。"], ["向第三方提供", "我们不会出售或向他人提供用户的个人信息，法律要求的情况除外。"], ["委托处理与境外传输", "会员信息的存储与登录处理委托 Supabase Pte. Ltd.，网站运营委托 Cloudflare, Inc.。存储会员信息的服务器所在国家正在确认中，确认后将在此注明。传输项目与上方“处理的项目”相同，在使用服务时通过互联网传输。如不希望信息传输至境外，可不登录使用。联系方式：Supabase privacy@supabase.com，Cloudflare dpo@cloudflare.com。两家公司在上方“保存期限”内保存信息。"], ["销毁方法", "保存期限结束或注销后，将从数据库中删除，且无法恢复。"], ["用户的权利", "可在“我的页面”查看、更正和删除自己的信息，并可撤回统计同意。也可通过下方联系方式申请查阅、更正、删除、停止处理或撤回同意。"], ["未满 14 周岁", "未满 14 周岁者不能注册。如发现已注册，将删除其账号和信息。"], ["保存在浏览器中的信息", "为保持登录、快速显示页面以及记住购物车、语言和背景设置，我们使用浏览器存储空间（localStorage）。可在浏览器设置中清除，清除后将退出登录。加载字体和程序文件时会连接 Google Fonts 和 jsDelivr，点击“查找地址”时会连接 Kakao 邮政编码服务。"], ["安全措施", "我们不接收也不保存密码。信息经加密传输，会员只能访问本人的信息。"], ["个人信息保护负责人", "正在确定负责人。个人信息相关咨询请发送至 hyewonyun5@gmail.com。"], ["权益救济", "韩国：个人信息侵害举报中心 118 (privacy.kisa.or.kr)，个人信息纠纷调解委员会 1833-6972 (kopico.go.kr)"], ["变更与生效日期", "内容变更时将在网站上通知。正式生效日期确定后将在此注明。"]]]}, "ja": {"note": "この翻訳は参考用です。韓国語版が優先されます。", "terms": ["利用規約", [["サービスの内容", "YUN NIMは、ファッションとビューティー商品を直接販売するオンラインショップです。"], ["注文とお支払い", "現在お支払い機能を準備中のため、注文を受け付けていません。開始時に、注文方法、お支払い方法と決済会社をここに記載します。"], ["配送、交換・返金", "送料は₩3,000で、₩30,000以上のご注文は無料です。商品を受け取った日から7日以内に交換や返金を申請できます。商品が表示や広告と異なる場合は、受け取った日から3か月以内、その事実を知った日から30日以内に申請できます。申請方法と返品送料は、お支払い開始前にここに記載します。"], ["会員登録と退会", "満14歳以上であればGoogleアカウントで登録できます。マイページからいつでも退会でき、退会すると保存した内容は削除されます。注文記録は法律で定められた期間保管します。"], ["禁止事項", "他人のアカウントの使用、サービスの妨害、法律に反する目的での利用は禁止します。"], ["サービスの変更と中断", "サービスを変更または停止する場合は、事前にサイトでお知らせします。突然の障害など事前にお知らせできない場合は、後からお知らせします。"], ["規約の変更", "規約を変更する場合は、施行日の7日前までにサイトでお知らせします。お客様に不利な変更は30日前までにお知らせします。"], ["お問い合わせ", "YUN NIM · 代表 YUN HYE WON · hyewonyun5@gmail.com"], ["施行日", "正式な施行日は、決まり次第ここに記載します。"]]], "privacy": ["プライバシーポリシー", [["利用目的", "個人情報は、会員の確認とログインの維持、最近見た商品・お気に入りブランド・お届け先の保存、注文と配送の処理、お問い合わせへの対応に利用します。性別と生まれた年は、同意した会員のものだけを利用者の統計に使います。"], ["取り扱う項目", "Googleログインで受け取る情報：氏名、メールアドレス、プロフィール写真のアドレス、Googleアカウントの識別値。登録時に入力する情報：お名前（必須）、性別と生まれた年（任意）、お届け先（任意）。利用中に保存する情報：最近見た商品、お気に入りブランド、お届け先（受取人名、携帯電話番号、住所）。自動的に生成される情報：ログイン時刻、接続IPアドレス、ブラウザ情報。"], ["保有期間", "退会まで保管し、退会するとすぐに削除します。性別と生まれた年は、統計への同意を取り消した場合もすぐに削除します。最近見た商品は最新20件のみ残します。会員機能の接続記録はSupabaseに1日間、サイトの接続記録はCloudflareに最大7日間残ります。注文の受付を始めると、契約・お支払い・商品供給の記録は韓国の電子商取引法に基づき5年間、苦情や紛争処理の記録は3年間、別に保管します。"], ["第三者への提供", "お客様の個人情報を販売したり他者に提供したりしません。法律に基づいて求められた場合は例外です。"], ["委託と国外移転", "会員情報の保存とログイン処理をSupabase Pte. Ltd.に、サイトの運営をCloudflare, Inc.に委託しています。会員情報を保存するサーバーの国は確認中で、確認でき次第ここに記載します。移転する項目は上の「取り扱う項目」と同じで、サービスの利用時にインターネットを通じて送信されます。国外移転を希望しない場合は、ログインせずに利用できます。連絡先：Supabase privacy@supabase.com、Cloudflare dpo@cloudflare.com。両社は上の「保有期間」の間、情報を保管します。"], ["破棄の方法", "保有期間が終わるか退会すると、データベースから復元できないように削除します。"], ["お客様の権利", "マイページで自分の情報を確認、修正、削除でき、統計への同意も取り消せます。閲覧、訂正、削除、処理の停止、同意の撤回は、下の連絡先でも受け付けます。"], ["満14歳未満", "満14歳未満の方は登録できません。登録が判明した場合は、アカウントと情報を削除します。"], ["ブラウザに保存する情報", "ログインの維持、画面の素早い表示、カート、言語と背景の設定の記憶のために、ブラウザの保存領域（localStorage）を使います。ブラウザの設定で削除でき、削除するとログアウトされます。フォントやプログラムファイルの読み込み時にGoogle FontsとjsDelivrに、「住所を検索」を押すとKakao郵便番号サービスに接続します。"], ["安全管理", "パスワードを受け取ったり保存したりしません。情報は暗号化して送受信し、会員は本人の情報にのみアクセスできます。"], ["個人情報保護責任者", "担当者を決めているところです。個人情報に関するお問い合わせは hyewonyun5@gmail.com までお送りください。"], ["被害の救済", "韓国：個人情報侵害申告センター 118 (privacy.kisa.or.kr)、個人情報紛争調停委員会 1833-6972 (kopico.go.kr)"], ["変更と施行日", "内容を変更する場合はサイトでお知らせします。正式な施行日は、決まり次第ここに記載します。"]]]}};
+  var DOCS_L = {"en": {"note": "This translation is for reference. The Korean version is the one that applies.", "terms": ["Terms of use", [["About the service", "YUN NIM is an online store that sells fashion, home & living, digital and beauty products directly."], ["Orders and payment", "We are still setting up payment, so we are not taking orders yet. When payment opens, we will post how to order, the payment methods and the payment company here."], ["Delivery, exchanges and refunds", "Shipping is ₩3,000, or free for orders of ₩30,000 or more. You can request an exchange or refund within 7 days of receiving the product. If the product differs from its description or advertising, you can request one within 3 months of receiving it and within 30 days of learning of the difference. We will post how to apply and the return shipping cost here before payment opens."], ["Joining and leaving", "Anyone aged 14 or older can join with a Google account. You can delete your account at any time on My page, and what you saved is erased when you do. Order records are kept for the period the law requires."], ["What is not allowed", "Do not use someone else’s account, disrupt the service, or use it for anything illegal."], ["Changes and interruptions", "If we need to change or stop the service, we will post a notice on the site beforehand. If we cannot, as with a sudden outage, we will post it afterwards."], ["Changes to these terms", "We post changes to these terms at least 7 days before they take effect, or 30 days before if a change is unfavorable to you."], ["Contact", "YUN NIM · CEO YUN HYE WON · hyewonyun5@gmail.com"], ["Effective date", "The official effective date will be posted here once it is set."]]], "privacy": ["Privacy policy", [["Why we use your data", "We use personal data to identify members and keep them logged in, to save your cart, recently viewed items, favorite brands and delivery addresses, to process orders and deliveries, and to answer inquiries. We use gender and birth year for visitor statistics, only for members who agreed."], ["What we process", "From Google login: name, email address, profile photo address and Google account identifier. Entered when joining: name (required), gender and birth year (optional), delivery address (optional). Saved as you use the site: cart, recently viewed items, favorite brands, delivery addresses (recipient name, mobile number, address). Created automatically: login time, IP address and browser information."], ["How long we keep it", "We keep it until you delete your account, then erase it right away. Gender and birth year are also erased right away if you withdraw consent to statistics. Only the latest 20 recently viewed items are kept. Access logs for member features stay at Supabase for 1 day. Site access logs stay at Cloudflare for up to 7 days. Once we start taking orders, records of contracts, payment and supply are stored separately for 5 years, and records of complaints and disputes for 3 years, under the Korean E-Commerce Act."], ["Sharing with third parties", "We do not sell or give your personal data to anyone, except when required by law."], ["Processors and transfer abroad", "Supabase Pte. Ltd. stores member data and handles login, and Cloudflare, Inc. runs the site. We are confirming the country of the server that stores member data and will post it here. The items transferred are the same as in “What we process” above, sent over the internet when you use the service. If you do not want your data transferred abroad, you can use the site without logging in. Contact: Supabase privacy@supabase.com, Cloudflare dpo@cloudflare.com. Both companies keep the data for the period in “How long we keep it” above."], ["How we delete it", "When the retention period ends or you delete your account, we erase the data from the database so that it cannot be recovered."], ["Your rights", "You can view, correct and delete your information on My page, and withdraw consent to statistics there. You can also use the contact below to ask for access, correction, deletion or a stop to processing, or to withdraw consent."], ["Under 14", "Children under 14 cannot join. If we learn that one has joined, we delete the account and data."], ["Stored in your browser", "We use browser storage (localStorage) to keep you logged in, show pages quickly, and remember your cart, language and background settings. You can clear it in your browser settings, which logs you out. Loading fonts and program files connects to Google Fonts and jsDelivr, and “Find address” connects to the Kakao postcode service."], ["How we protect it", "We do not receive or store passwords. Data is encrypted in transit, and members can access only their own information."], ["Privacy officer", "We are still appointing one. Please send privacy inquiries to hyewonyun5@gmail.com."], ["Getting help", "In Korea: Personal Information Infringement Report Center 118 (privacy.kisa.or.kr), Personal Information Dispute Mediation Committee 1833-6972 (kopico.go.kr)"], ["Changes and effective date", "We will post any changes on the site. The official effective date will be posted here once it is set."]]]}, "zh": {"note": "本译文仅供参考，以韩文版本为准。", "terms": ["使用条款", [["服务内容", "YUN NIM 是直接销售时尚、家居、数码与美妆商品的网上商店。"], ["订购与付款", "目前正在准备付款功能，暂不接受订单。开放付款后，将在此说明订购方法、付款方式和支付公司。"], ["配送、换货与退款", "运费为 ₩3,000，订单满 ₩30,000 免运费。收到商品之日起 7 天内可申请换货或退款。商品与标示或广告不符时，可在收到之日起 3 个月内、且知悉该事实之日起 30 天内申请。申请方法和退货运费将在开放付款前在此说明。"], ["注册与注销", "年满 14 周岁即可使用 Google 账号注册。可随时在“我的页面”注销，注销后保存的内容将被删除。订单记录将按法律规定的期限保存。"], ["禁止行为", "不得使用他人账号、妨碍服务，或将服务用于违法目的。"], ["服务的变更与中断", "如需变更或暂停服务，我们会提前在网站上通知。如遇突发故障等无法提前通知的情况，将在事后通知。"], ["条款变更", "条款变更时，我们会在生效日前至少 7 天在网站上通知；对用户不利的变更至少提前 30 天通知。"], ["联系方式", "YUN NIM · 代表 YUN HYE WON · hyewonyun5@gmail.com"], ["生效日期", "正式生效日期确定后将在此注明。"]]], "privacy": ["隐私政策", [["处理目的", "个人信息用于会员确认与保持登录，保存购物车、最近浏览、关注的品牌和收货地址，处理订单与配送，以及回复咨询。性别和出生年份仅限已同意的会员，用于用户统计。"], ["处理的项目", "通过 Google 登录获取：姓名、电子邮箱、头像地址、Google 账号识别值。注册时填写：姓名（必填）、性别和出生年份（选填）、收货地址（选填）。使用过程中保存：购物车、最近浏览、关注的品牌、收货地址（收件人姓名、手机号码、地址）。自动生成：登录时间、访问 IP 地址、浏览器信息。"], ["保存期限", "保存至会员注销为止，注销后立即删除。撤回统计同意时，性别和出生年份也会立即删除。最近浏览仅保留最新 20 件。会员功能的访问记录在 Supabase 保留 1 天，网站访问记录在 Cloudflare 最多保留 7 天。开始接受订单后，合同、付款和商品供应记录将依据韩国《电子商务法》另行保存 5 年，消费者投诉与纠纷处理记录保存 3 年。"], ["向第三方提供", "我们不会出售或向他人提供用户的个人信息，法律要求的情况除外。"], ["委托处理与境外传输", "会员信息的存储与登录处理委托 Supabase Pte. Ltd.，网站运营委托 Cloudflare, Inc.。存储会员信息的服务器所在国家正在确认中，确认后将在此注明。传输项目与上方“处理的项目”相同，在使用服务时通过互联网传输。如不希望信息传输至境外，可不登录使用。联系方式：Supabase privacy@supabase.com，Cloudflare dpo@cloudflare.com。两家公司在上方“保存期限”内保存信息。"], ["销毁方法", "保存期限结束或注销后，将从数据库中删除，且无法恢复。"], ["用户的权利", "可在“我的页面”查看、更正和删除自己的信息，并可撤回统计同意。也可通过下方联系方式申请查阅、更正、删除、停止处理或撤回同意。"], ["未满 14 周岁", "未满 14 周岁者不能注册。如发现已注册，将删除其账号和信息。"], ["保存在浏览器中的信息", "为保持登录、快速显示页面以及记住购物车、语言和背景设置，我们使用浏览器存储空间（localStorage）。可在浏览器设置中清除，清除后将退出登录。加载字体和程序文件时会连接 Google Fonts 和 jsDelivr，点击“查找地址”时会连接 Kakao 邮政编码服务。"], ["安全措施", "我们不接收也不保存密码。信息经加密传输，会员只能访问本人的信息。"], ["个人信息保护负责人", "正在确定负责人。个人信息相关咨询请发送至 hyewonyun5@gmail.com。"], ["权益救济", "韩国：个人信息侵害举报中心 118 (privacy.kisa.or.kr)，个人信息纠纷调解委员会 1833-6972 (kopico.go.kr)"], ["变更与生效日期", "内容变更时将在网站上通知。正式生效日期确定后将在此注明。"]]]}, "ja": {"note": "この翻訳は参考用です。韓国語版が優先されます。", "terms": ["利用規約", [["サービスの内容", "YUN NIMは、ファッション、ホーム＆リビング、デジタル、ビューティー商品を直接販売するオンラインショップです。"], ["注文とお支払い", "現在お支払い機能を準備中のため、注文を受け付けていません。開始時に、注文方法、お支払い方法と決済会社をここに記載します。"], ["配送、交換・返金", "送料は₩3,000で、₩30,000以上のご注文は無料です。商品を受け取った日から7日以内に交換や返金を申請できます。商品が表示や広告と異なる場合は、受け取った日から3か月以内、その事実を知った日から30日以内に申請できます。申請方法と返品送料は、お支払い開始前にここに記載します。"], ["会員登録と退会", "満14歳以上であればGoogleアカウントで登録できます。マイページからいつでも退会でき、退会すると保存した内容は削除されます。注文記録は法律で定められた期間保管します。"], ["禁止事項", "他人のアカウントの使用、サービスの妨害、法律に反する目的での利用は禁止します。"], ["サービスの変更と中断", "サービスを変更または停止する場合は、事前にサイトでお知らせします。突然の障害など事前にお知らせできない場合は、後からお知らせします。"], ["規約の変更", "規約を変更する場合は、施行日の7日前までにサイトでお知らせします。お客様に不利な変更は30日前までにお知らせします。"], ["お問い合わせ", "YUN NIM · 代表 YUN HYE WON · hyewonyun5@gmail.com"], ["施行日", "正式な施行日は、決まり次第ここに記載します。"]]], "privacy": ["プライバシーポリシー", [["利用目的", "個人情報は、会員の確認とログインの維持、カート・最近見た商品・お気に入りブランド・お届け先の保存、注文と配送の処理、お問い合わせへの対応に利用します。性別と生まれた年は、同意した会員のものだけを利用者の統計に使います。"], ["取り扱う項目", "Googleログインで受け取る情報：氏名、メールアドレス、プロフィール写真のアドレス、Googleアカウントの識別値。登録時に入力する情報：お名前（必須）、性別と生まれた年（任意）、お届け先（任意）。利用中に保存する情報：カート、最近見た商品、お気に入りブランド、お届け先（受取人名、携帯電話番号、住所）。自動的に生成される情報：ログイン時刻、接続IPアドレス、ブラウザ情報。"], ["保有期間", "退会まで保管し、退会するとすぐに削除します。性別と生まれた年は、統計への同意を取り消した場合もすぐに削除します。最近見た商品は最新20件のみ残します。会員機能の接続記録はSupabaseに1日間、サイトの接続記録はCloudflareに最大7日間残ります。注文の受付を始めると、契約・お支払い・商品供給の記録は韓国の電子商取引法に基づき5年間、苦情や紛争処理の記録は3年間、別に保管します。"], ["第三者への提供", "お客様の個人情報を販売したり他者に提供したりしません。法律に基づいて求められた場合は例外です。"], ["委託と国外移転", "会員情報の保存とログイン処理をSupabase Pte. Ltd.に、サイトの運営をCloudflare, Inc.に委託しています。会員情報を保存するサーバーの国は確認中で、確認でき次第ここに記載します。移転する項目は上の「取り扱う項目」と同じで、サービスの利用時にインターネットを通じて送信されます。国外移転を希望しない場合は、ログインせずに利用できます。連絡先：Supabase privacy@supabase.com、Cloudflare dpo@cloudflare.com。両社は上の「保有期間」の間、情報を保管します。"], ["破棄の方法", "保有期間が終わるか退会すると、データベースから復元できないように削除します。"], ["お客様の権利", "マイページで自分の情報を確認、修正、削除でき、統計への同意も取り消せます。閲覧、訂正、削除、処理の停止、同意の撤回は、下の連絡先でも受け付けます。"], ["満14歳未満", "満14歳未満の方は登録できません。登録が判明した場合は、アカウントと情報を削除します。"], ["ブラウザに保存する情報", "ログインの維持、画面の素早い表示、カート、言語と背景の設定の記憶のために、ブラウザの保存領域（localStorage）を使います。ブラウザの設定で削除でき、削除するとログアウトされます。フォントやプログラムファイルの読み込み時にGoogle FontsとjsDelivrに、「住所を検索」を押すとKakao郵便番号サービスに接続します。"], ["安全管理", "パスワードを受け取ったり保存したりしません。情報は暗号化して送受信し、会員は本人の情報にのみアクセスできます。"], ["個人情報保護責任者", "担当者を決めているところです。個人情報に関するお問い合わせは hyewonyun5@gmail.com までお送りください。"], ["被害の救済", "韓国：個人情報侵害申告センター 118 (privacy.kisa.or.kr)、個人情報紛争調停委員会 1833-6972 (kopico.go.kr)"], ["変更と施行日", "内容を変更する場合はサイトでお知らせします。正式な施行日は、決まり次第ここに記載します。"]]]}};
   function viewDoc(key) {
     var T = DOCS_L[lang], d = T ? T[key] : DOCS[key];
     return '<main class="wrap doc"><h1 class="hd">' + d[0] + '</h1>' + (T ? '<p class="note">' + T.note + ' <button type="button" class="more" translate="no" data-act="korean">한국어로 보기</button></p>' : '') + (TRIAL ? '<p class="note"><b>시범 운영 중이에요.</b> 일부 내용은 아직 정하는 중이고, 확정되면 이 화면에 알려요.</p>' : '') +
@@ -1490,7 +1716,8 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     if (act === 'login') { signIn(); return true; }
     if (act === 'logout') {
       if (!sb) { location.reload(); return true; }
-      sb.auth.signOut({ scope: 'local' }).then(function () { onSession(null); location.hash = 'home'; toast('로그아웃했어요.'); });
+      clearTimeout(cartTimer);
+      syncCart().then(function () { return sb.auth.signOut({ scope: 'local' }); }).then(function () { onSession(null); location.hash = 'home'; toast('로그아웃했어요.'); });
       return true;
     }
     if (M.state !== 'in') return false;
@@ -1551,21 +1778,22 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   };
   const SHELF = [['perfume', -20, 290], ['lip', 150, 270], ['dropper', 250, 230], ['jar', 385, 330], ['tube', 580, 220], ['perfume', 710, 280], ['lip', 880, 260], ['jar', 975, 330], ['dropper', 1160, 220], ['tube', 1295, 250], ['lip', 1420, 280]].map(([k, x, y]) => SHAPES[k](x, y));
   const pick = (n) => SHELF.map((p) => p[n]).join('');
-  // 홈·리빙: 지붕이 있는 마을
-  const HOUSES = [[40, 290, 150], [230, 250, 130], [400, 300, 170], [620, 260, 140], [800, 300, 160], [1000, 250, 140], [1180, 290, 170]];
-  const VILLAGE = HOUSES.map(([x, y, w]) => box(x, y, w, 190) + box(x + w * 0.7, y - 84, 20, 60)).join('');
-  const ROOFS = HOUSES.map(([x, y, w]) => 'M' + (x - 16) + ' ' + (y + 6) + 'L' + (x + w / 2) + ' ' + (y - 74) + 'L' + (x + w + 16) + ' ' + (y + 6) + 'Z').join('');
-  const PANES = HOUSES.map(([x, y, w]) => box(x + w * 0.16, y + 34, 32, 36) + box(x + w * 0.58, y + 34, 32, 36)).join('');
-  // 디지털: 각진 산과 떠 있는 공
-  const PEAKS = 'M-40 480L150 170L300 360L470 120L690 400L860 190L1030 380L1230 130L1480 480Z';
-  const PEAKS_BACK = 'M-40 480L60 240L240 110L420 330L620 130L800 320L980 90L1160 330L1340 160L1480 300V480Z';
-  const TIPS = 'M150 170L184 224L150 246L117 224ZM470 120L514 176L470 204L434 180ZM860 190L896 230L860 252L826 232ZM1230 130L1272 188L1230 214L1190 182Z';
-  const ORBS = [[90, 90, 20], [360, 50, 30], [560, 110, 16], [760, 60, 24], [1100, 50, 18], [1370, 70, 30]].map((b) => ball(...b)).join('');
+  // 홈·리빙: 통나무집과 나무가 있는 숲속 마을
+  const CABINS = [[60, 300, 190], [400, 270, 210], [780, 310, 190], [1130, 280, 210]];
+  const LOGS = CABINS.map(([x, y, w]) => box(x, y, w, 190) + box(x + w * 0.7, y - 96, 24, 70)).join('');
+  const CABIN_ROOF = CABINS.map(([x, y, w]) => 'M' + (x - 24) + ' ' + (y + 8) + 'L' + (x + w / 2) + ' ' + (y - 92) + 'L' + (x + w + 24) + ' ' + (y + 8) + 'Z').join('');
+  const CABIN_LINES = CABINS.map(([x, y, w]) => [44, 78, 112].map((d) => box(x, y + d, w, 7)).join('') + box(x + w * 0.16, y + 30, 44, 46) + box(x + w * 0.6, y + 30, 44, 46)).join('');
+  const TIMBER = [[10, 250], [330, 200], [690, 220], [1040, 190], [1400, 230]].map(([x, y]) => 'M' + x + ' ' + (y - 110) + 'L' + (x - 62) + ' ' + (y + 40) + 'H' + (x + 62) + 'ZM' + x + ' ' + (y - 40) + 'L' + (x - 84) + ' ' + (y + 150) + 'H' + (x + 84) + 'Z' + box(x - 10, y + 150, 20, 90)).join('');
+  // 디지털: 빛이 흐르는 회로
+  const CHIPS = [[110, 250, 150], [430, 190, 130], [700, 270, 170], [1010, 200, 140], [1270, 260, 130]];
+  const CHIP = CHIPS.map(([x, y, w]) => box(x, y, w, w * 0.8)).join('') + CHIPS.map(([x, y, w]) => [0.2, 0.5, 0.8].map((k) => box(x + w * k - 6, y - 22, 12, 22) + box(x + w * k - 6, y + w * 0.8, 12, 22) + box(x - 22, y + w * 0.8 * k - 6, 22, 12) + box(x + w, y + w * 0.8 * k - 6, 22, 12)).join('')).join('');
+  const WIRES = [[0, 90, 330], [260, 60, 380], [560, 120, 420], [880, 70, 350], [1130, 130, 320]].map(([x, y, w]) => box(x, y, w, 9) + box(x + w - 9, y, 9, 150) + box(x + w * 0.35, y, 9, 260)).join('') + box(0, 400, 1440, 9);
+  const NODES = [[330, 94, 15], [640, 64, 15], [115, 94, 12], [980, 124, 15], [1230, 74, 15], [1450, 134, 15], [395, 320, 12], [707, 380, 12], [1004, 330, 12]].map((b) => ball(...b)).join('') + CHIPS.map(([x, y, w]) => box(x + w * 0.28, y + w * 0.2, w * 0.44, w * 0.4)).join('');
   const VIEWS = {
     fashion: { tint: '#BCCCEB', k: 0.8, back: CITY_BACK, trees: CITY.map(([x, y, w]) => box(x, y, w, 400)).join(''), lights: CITY_LIGHT, caps: CITY.map(([x, y, w]) => box(x - 5, y - 10, w + 10, 20)).join(''), cBack: '#C1CFEA', cTree: '#B0C1E3', cLight: '#C8D5EE' },
     beauty: { tint: '#FBC9DB', k: 0.88, back: pick(1), trees: pick(0), lights: pick(2), caps: '', cBack: '#F6C6D7', cTree: '#F8CFDD', cLight: '#FBDFE8' },
-    living: { tint: '#FADFBF', k: 0.82, back: ROOFS, trees: VILLAGE, lights: PANES, caps: ROOFS, cBack: '#D79A78', cTree: '#EBCBA8', cLight: '#FFE28A' },
-    digital: { tint: '#D3C8F5', k: 0.6, back: PEAKS_BACK, trees: PEAKS, lights: ORBS, caps: TIPS, cBack: '#CBC2EE', cTree: '#AFA6E0', cLight: '#B9F0EC' },
+    living: { tint: '#E4C79F', k: 0.86, back: TIMBER + CABIN_ROOF, trees: LOGS, lights: CABIN_LINES, caps: CABIN_ROOF, cBack: '#D6B78E', cTree: '#CFA877', cLight: '#ECD0A4', cCap: '#F4E6D2' },
+    digital: { tint: '#A9C9FF', k: 0.84, back: WIRES, trees: CHIP, lights: NODES, caps: '', cBack: '#98C2FF', cTree: '#A3C3FA', cLight: '#C6F3FF' },
   };
   const GROUND = { winter: '#FFFFFF', spring: '#D3E6BC', summer: '#B5DFC0', autumn: '#EBC588' };
   const mix = (a, b, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * k + parseInt(b.slice(i, i + 2), 16) * (1 - k)).toString(16).padStart(2, '0')).join('');
@@ -1576,7 +1804,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     const name = byDate(), T = THEMES[name];
     const V = VIEWS[shop];
     const hex = T.sky.match(/#[0-9A-F]{6}/g);
-    const P = V ? { sky: 'linear-gradient(' + mix(V.tint, hex[0], V.k) + ',' + mix(mix(V.tint, '#FFFFFF', 0.3), hex[1], V.k) + ')', far: HILL, back: V.back, trees: V.trees, lights: V.lights, caps: name === 'winter' ? V.caps : '', near: FRONT, soft: '5px', cFar: mix(mix(V.tint, GROUND[name], 0.2), '#FFFFFF', 0.7), cBack: V.cBack, cTree: V.cTree, cLight: V.cLight, cCap: '#FFFFFF', cNear: name === 'winter' ? '#FFFFFF' : mix(V.tint, GROUND[name], 0.12) }
+    const P = V ? { sky: 'linear-gradient(' + mix(V.tint, hex[0], V.k) + ',' + mix(mix(V.tint, '#FFFFFF', 0.3), hex[1], V.k) + ')', far: HILL, back: V.back, trees: V.trees, lights: V.lights, caps: name === 'winter' ? V.caps : '', near: FRONT, soft: '5px', cFar: mix(mix(V.tint, GROUND[name], 0.2), '#FFFFFF', 0.7), cBack: V.cBack, cTree: V.cTree, cLight: V.cLight, cCap: V.cCap || '#FFFFFF', cNear: name === 'winter' ? '#FFFFFF' : mix(V.tint, GROUND[name], 0.12) }
       : { sky: T.sky, far: T.far, back: '', trees: T.trees, lights: '', caps: '', near: T.near, soft: '9px', cFar: T.c[0], cBack: 'none', cTree: T.c[1], cLight: 'none', cCap: 'none', cNear: T.c[2] };
     const bits = Array.from({ length: T.n }, (_, i) => {
       const a = ((i * 61) % 97) / 97, z = ((i * 37) % 89) / 89, k = T.cols[i % T.cols.length];
@@ -1874,6 +2102,102 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "고치기": ["Edit", "修改", "変更"],
     "나이": ["Age", "年龄", "年齢"],
     "안 적음": ["Not given", "未填写", "未入力"],
+    "장바구니에 담았어요!": ["Added to your cart!", "已加入购物车！", "カートに入れました！"],
+    "계속 쇼핑하기": ["Keep shopping", "继续购物", "買い物を続ける"],
+    "윤님 홈·리빙": ["YUN NIM Home & Living", "YUN NIM 家居生活", "YUN NIM ホーム＆リビング"],
+    "윤님 디지털": ["YUN NIM Digital", "YUN NIM 数码", "YUN NIM デジタル"],
+    "소파": ["Sofa", "沙发", "ソファ"],
+    "의자": ["Chair", "椅子", "チェア"],
+    "테이블": ["Table", "桌子", "テーブル"],
+    "선반": ["Shelf", "置物架", "シェルフ"],
+    "침대": ["Bed", "床", "ベッド"],
+    "테이블 램프": ["Table lamp", "台灯", "テーブルランプ"],
+    "장스탠드": ["Floor lamp", "落地灯", "フロアランプ"],
+    "펜던트 조명": ["Pendant light", "吊灯", "ペンダントライト"],
+    "무드등": ["Night light", "氛围灯", "ムードライト"],
+    "컵": ["Cup", "杯子", "カップ"],
+    "그릇": ["Bowl", "碗碟", "食器"],
+    "냄비": ["Pot", "锅具", "鍋"],
+    "커피용품": ["Coffee gear", "咖啡用品", "コーヒー用品"],
+    "시계": ["Clock", "时钟", "時計"],
+    "화분": ["Planter", "花盆", "植木鉢"],
+    "러그": ["Rug", "地毯", "ラグ"],
+    "향초": ["Candle", "香薰蜡烛", "キャンドル"],
+    "거울": ["Mirror", "镜子", "ミラー"],
+    "헤드폰": ["Headphones", "头戴式耳机", "ヘッドホン"],
+    "이어폰": ["Earphones", "耳机", "イヤホン"],
+    "스피커": ["Speaker", "音箱", "スピーカー"],
+    "마이크": ["Microphone", "麦克风", "マイク"],
+    "모니터": ["Monitor", "显示器", "モニター"],
+    "키보드": ["Keyboard", "键盘", "キーボード"],
+    "마우스": ["Mouse", "鼠标", "マウス"],
+    "거치대": ["Stand", "支架", "スタンド"],
+    "웹캠": ["Webcam", "摄像头", "ウェブカメラ"],
+    "보조 배터리": ["Power bank", "充电宝", "モバイルバッテリー"],
+    "충전기": ["Charger", "充电器", "充電器"],
+    "케이블": ["Cable", "数据线", "ケーブル"],
+    "무선 충전기": ["Wireless charger", "无线充电器", "ワイヤレス充電器"],
+    "나무가 있는 따뜻한 거실": ["A warm living room with wood", "有木质感的温暖客厅", "木のある暖かなリビング"],
+    "소파, 테이블, 선반. 오래 쓸 가구를 천천히 골라 보세요.": ["Sofas, tables and shelves. Take your time choosing furniture that lasts.", "沙发、桌子、置物架。慢慢挑选能长久使用的家具。", "ソファ、テーブル、シェルフ。長く使える家具をゆっくり選んでください。"],
+    "가구 보러 가기": ["Shop furniture", "去看家具", "家具を見る"],
+    "매일 쓰는 주방 도구": ["Everyday kitchen tools", "每天使用的厨房用具", "毎日使うキッチン道具"],
+    "손이 자주 가는 컵과 그릇, 냄비를 모았어요.": ["Cups, bowls and pots you will reach for every day.", "精选常用的杯子、碗碟和锅具。", "よく手が伸びるカップ、食器、鍋を集めました。"],
+    "주방 보러 가기": ["Shop kitchen", "去看厨房用品", "キッチン用品を見る"],
+    "작은 소품 하나로": ["One small piece is enough", "一件小物就够了", "小さな雑貨ひとつで"],
+    "시계, 화분, 향초. 방 분위기를 바꿔 줄 소품을 찾아보세요.": ["Clocks, planters and candles to change the mood of a room.", "时钟、花盆、香薰蜡烛。寻找能改变房间氛围的小物。", "時計、植木鉢、キャンドル。部屋の雰囲気を変える雑貨を探してみてください。"],
+    "소품 보러 가기": ["Shop decor", "去看家居饰品", "雑貨を見る"],
+    "책상 위를 새롭게": ["Refresh your desk", "焕新你的书桌", "デスクを新しく"],
+    "모니터, 키보드, 마우스. 매일 쓰는 장비를 한곳에서 골라 보세요.": ["Monitors, keyboards and mice. Choose your daily gear in one place.", "显示器、键盘、鼠标。在一处挑选每天使用的设备。", "モニター、キーボード、マウス。毎日使う機器を一か所で選べます。"],
+    "컴퓨터 보러 가기": ["Shop computer", "去看电脑用品", "パソコン用品を見る"],
+    "소리에 빠지는 시간": ["Time to get lost in sound", "沉浸在声音里的时间", "音に浸る時間"],
+    "헤드폰부터 스피커까지, 내 귀에 맞는 소리를 찾아보세요.": ["From headphones to speakers, find the sound that suits you.", "从耳机到音箱，找到适合你的声音。", "ヘッドホンからスピーカーまで、自分に合う音を見つけてください。"],
+    "음향 보러 가기": ["Shop audio", "去看音频设备", "オーディオを見る"],
+    "방전 걱정 없이": ["Never run out of power", "不再担心没电", "電池切れの心配なし"],
+    "보조 배터리와 충전기를 미리 챙겨 두세요.": ["Keep a power bank and charger ready.", "提前备好充电宝和充电器。", "モバイルバッテリーと充電器を用意しておきましょう。"],
+    "충전 보러 가기": ["Shop charging", "去看充电设备", "充電グッズを見る"],
+    "공간별 모아보기": ["Shop by room", "按空间选购", "空間別に見る"],
+    "공간을 고르면 어울리는 상품만 모아 보여줘요": ["Choose a room to see products that suit it", "选择空间，只看适合的商品", "空間を選ぶと、合う商品だけを表示します"],
+    "공간 고르기": ["Choose a room", "选择空间", "空間を選ぶ"],
+    "공간": ["Room", "空间", "空間"],
+    "공간 필터": ["Room filter", "空间筛选", "空間フィルター"],
+    "쓰임새별 모아보기": ["Shop by use", "按用途选购", "用途別に見る"],
+    "언제 쓸지 고르면 어울리는 상품만 모아 보여줘요": ["Choose a use to see products that suit it", "选择用途，只看适合的商品", "用途を選ぶと、合う商品だけを表示します"],
+    "쓰임새 고르기": ["Choose a use", "选择用途", "用途を選ぶ"],
+    "쓰임새": ["Use", "用途", "用途"],
+    "쓰임새 필터": ["Use filter", "用途筛选", "用途フィルター"],
+    "거실": ["Living room", "客厅", "リビング"],
+    "함께 쉬는 곳": ["Where you relax together", "一起休息的地方", "一緒にくつろぐ場所"],
+    "침실": ["Bedroom", "卧室", "寝室"],
+    "푹 자는 곳": ["Where you sleep well", "安睡的地方", "ぐっすり眠る場所"],
+    "다이닝": ["Dining", "餐厅", "ダイニング"],
+    "같이 먹는 곳": ["Where you eat together", "一起用餐的地方", "一緒に食べる場所"],
+    "서재": ["Study", "书房", "書斎"],
+    "혼자 집중하는 곳": ["Where you focus alone", "独自专注的地方", "一人で集中する場所"],
+    "업무·공부": ["Work & study", "办公学习", "仕事・勉強"],
+    "집중이 필요할 때": ["When you need to focus", "需要专注时", "集中したいとき"],
+    "게임": ["Gaming", "游戏", "ゲーム"],
+    "실감 나게 즐길 때": ["When you want to dive in", "想身临其境时", "臨場感を楽しみたいとき"],
+    "음악 감상": ["Music", "听音乐", "音楽鑑賞"],
+    "소리에 집중할 때": ["When sound matters", "专注聆听时", "音に集中したいとき"],
+    "이동 중": ["On the go", "外出途中", "移動中"],
+    "밖에서 쓸 때": ["When you are out", "在外使用时", "外で使うとき"],
+    "종류와 공간으로 골라서 상품을 한눈에 볼 수 있어요.": ["Filter products by type and room at a glance.", "按种类和空间筛选，一览所有商品。", "種類と空間で絞り込んで商品を一目で見られます。"],
+    "종류와 쓰임새로 골라서 상품을 한눈에 볼 수 있어요.": ["Filter products by type and use at a glance.", "按种类和用途筛选，一览所有商品。", "種類と用途で絞り込んで商品を一目で見られます。"],
+    "가구, 브랜드 검색": ["Search furniture or brand", "搜索家具或品牌", "家具・ブランドを検索"],
+    "전자기기, 브랜드 검색": ["Search electronics or brand", "搜索数码产品或品牌", "電子機器・ブランドを検索"],
+    "홈·리빙 카테고리": ["Home & Living categories", "家居生活分类", "ホーム＆リビングのカテゴリー"],
+    "디지털 카테고리": ["Digital categories", "数码分类", "デジタルのカテゴリー"],
+    "홈·리빙 상품": ["Home & Living products", "家居生活商品", "ホーム＆リビング商品"],
+    "디지털 상품": ["Digital products", "数码商品", "デジタル商品"],
+    "윤님 홈·리빙 매장 첫 화면": ["YUN NIM Home & Living main page", "YUN NIM 家居生活首页", "YUN NIM ホーム＆リビング トップ"],
+    "윤님 디지털 매장 첫 화면": ["YUN NIM Digital main page", "YUN NIM 数码首页", "YUN NIM デジタル トップ"],
+    "윤님 홈·리빙 인기 상품": ["Popular at YUN NIM Home & Living", "YUN NIM 家居生活热销商品", "YUN NIM ホーム＆リビングの人気商品"],
+    "윤님 디지털 인기 상품": ["Popular at YUN NIM Digital", "YUN NIM 数码热销商品", "YUN NIM デジタルの人気商品"],
+    "윤님 홈·리빙 더보기": ["More from YUN NIM Home & Living", "更多 YUN NIM 家居生活商品", "YUN NIM ホーム＆リビングをもっと見る"],
+    "윤님 디지털 더보기": ["More from YUN NIM Digital", "更多 YUN NIM 数码商品", "YUN NIM デジタルをもっと見る"],
+    "가구, 조명, 주방, 소품": ["Furniture, lighting, kitchen, decor", "家具、灯具、厨房、家居饰品", "家具、照明、キッチン、雑貨"],
+    "매장 네 곳이 모두 열렸어요": ["All four stores are open", "四家店铺全部开业", "4つのショップがすべてオープン"],
+    "패션부터 홈·리빙, 디지털, 뷰티까지 한곳에서 둘러보세요.": ["Browse fashion, home & living, digital and beauty in one place.", "时尚、家居、数码、美妆，一处逛遍。", "ファッションからホーム＆リビング、デジタル、ビューティーまで一か所で見られます。"],
     "불러오는 중이에요…": ["Loading…", "加载中…", "読み込んでいます…"],
     "회원": ["Member", "会员", "会員"],
     "님": ["", "", "さん"],
@@ -1998,7 +2322,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "배송지는 10개까지 저장할 수 있어요.": ["You can save up to 10 addresses.", "最多可保存 10 个地址。", "お届け先は10件まで保存できます。"],
     "지우지 못했어요. 잠시 후 다시 해 주세요.": ["Could not delete. Please try again in a moment.", "删除失败，请稍后重试。", "削除できませんでした。しばらくしてからお試しください。"],
     "탈퇴하면 저장한 내용이 모두 지워져요. 주문 기록은 법에 따라 보관해요.": ["Deleting your account erases everything you saved. Order records are kept as the law requires.", "注销后，已保存的内容将全部删除。订单记录依法保存。", "退会すると保存した内容がすべて消えます。注文記録は法律に従って保管します。"],
-    "내 정보, 최근 본 상품, 관심 브랜드, 배송지와 계정이 모두 지워지고 되돌릴 수 없어요.": ["Your information, history, brands, addresses and account will all be deleted. This cannot be undone.", "个人信息、最近浏览、关注的品牌、收货地址和账号将全部删除，且无法恢复。", "会員情報、閲覧履歴、ブランド、お届け先、アカウントがすべて消え、元に戻せません。"],
+    "내 정보, 장바구니, 최근 본 상품, 관심 브랜드, 배송지와 계정이 모두 지워지고 되돌릴 수 없어요.": ["Your information, cart, history, brands, addresses and account will all be deleted. This cannot be undone.", "个人信息、购物车、最近浏览、关注的品牌、收货地址和账号将全部删除，且无法恢复。", "会員情報、カート、閲覧履歴、ブランド、お届け先、アカウントがすべて消え、元に戻せません。"],
     "소재": ["Material", "材质", "素材"],
     "성분": ["Ingredients", "成分", "成分"],
     "용량": ["Volume", "容量", "容量"],
@@ -2225,6 +2549,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   document.addEventListener('change', function (e) { if (e.target.id === 'lang') setLang(e.target.value); });
   window.addEventListener('hashchange', function () {
     closeMenu(false);
+    hideAdded();
     ctx.tab = '전체';
     M.leaving = false;
     A.form = null; A.drop = ''; A.err = ''; J = null; I = { key: '', size: '', n: 1 };
@@ -2233,6 +2558,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     if (['login', 'join', 'terms', 'privacy'].indexOf(routeNow()) < 0) { keep('yunnim-back', ''); }
     if (routeNow() === 'login' && M.state === 'in') { location.replace('#my'); return; }
     render();
+    getPhotos();
     window.scrollTo(0, 0);
   });
 
@@ -2246,6 +2572,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   render();
   startHero();
   startBanner();
+  startPhotos();
   fetch(API).then(function (r) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
