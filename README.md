@@ -22,6 +22,7 @@
 
 - `supabase/setup.sql`: 표와 권한 설정. (`sizes` 표는 지금 사이트에서 쓰지 않아요.) Supabase의 SQL Editor에 붙여 넣고 실행해요.
 - `supabase/addresses.sql`: 배송지 저장. 같은 방법으로 실행해요. 실행하기 전에는 배송지 저장만 안 돼요.
+- `supabase/profiles.sql`: 회원가입할 때 적는 이름, 성별, 태어난 연도. 실행하기 전에는 회원가입 화면이 안 나오고 예전처럼 바로 가입돼요. 성별과 태어난 연도는 통계에 동의한 회원만 저장해요.
 - 주문 표는 운영자 모드(`yun-nim-admin`)의 `supabase.sql`이 만들어요.
 - `index.html`의 `LOGIN_OPEN`: `false`면 방문자에게 로그인이 안 보여요. 주소 뒤에 `#login`을 붙여 연 브라우저에서만 시험할 수 있어요.
 - `index.html`의 `TRIAL`: 시범 운영 안내를 보여줘요. `DOCS`(이용약관, 개인정보처리방침)에서 정하는 중인 내용을 채우고 검토한 뒤 `false`로 바꿔요.
