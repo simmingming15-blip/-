@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title id="app-title">윤님</title>
-<meta name="description" content="여러 쇼핑몰의 상품을 모아 보여주고, 누르면 각 쇼핑몰의 판매 페이지로 연결해 주는 쇼핑 모음 사이트입니다. 윤님 패션과 윤님 뷰티 매장이 열려 있어요.">
+<meta name="description" content="윤님이 직접 고른 패션, 뷰티 상품을 만나 보세요. 윤님 패션과 윤님 뷰티 매장이 열려 있어요.">
 <link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style id="app-style">
 /* Layout: header with stacked YUN/NIM logo, hero (text + spotlight card), product rows by category, how-to band, black footer.
@@ -56,9 +56,8 @@ nav.main a:hover,.flink:hover{text-decoration:underline}
 /* 좁은 화면: 이름이 한 줄이든 두 줄이든 추천 칸 높이가 같아야 아래 내용이 밀리지 않아요 */
 @media (max-width:640px){.pname.big{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.8em}}
 .price{font-weight:700}
-.go{font-size:14px;font-weight:700}
 .line .card{gap:10px;padding:10px}
-.line .th,.line .go{font-size:13px}
+.line .th{font-size:13px}
 .line .meta{font-size:12px}
 .line .pname{font-size:14px;word-break:keep-all}
 .line .price{font-size:15px}
@@ -238,6 +237,71 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
 @media (prefers-reduced-motion:no-preference){.store .arrow{transition:opacity .15s,transform .15s}.slide.in{animation:hin2 .5s ease}#adslot.mv>*{animation:adup .4s ease}@keyframes hin2{from{opacity:0;transform:translateX(16px)}}@keyframes adup{from{opacity:0;transform:translateY(100%)}}}
 .doc .more{border:0;background:transparent;text-decoration:underline;cursor:pointer}
 .moodbtn span span{padding:0}
+/* ---- 상품 상세, 장바구니, 주문, 배송지 ---- */
+.shopping{padding-top:48px;display:flex;flex-direction:column;gap:32px}
+.shopping h1.hd{margin:0;font-size:36px;line-height:1.3;font-weight:700}
+#carttop:focus{outline:none}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.box h2{margin:0;font-size:20px;line-height:1.4;font-weight:700}
+.box p{margin:0}
+.itemtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:32px 48px;align-items:start}
+.bigpic{aspect-ratio:4/5;max-height:640px;width:100%;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
+.bigpic img,.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.iname{margin:0;font-size:28px;line-height:1.4;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.iprice{font-size:26px;line-height:1.4}
+.kv{display:flex;justify-content:space-between;gap:16px;font-size:15px;line-height:1.6}
+.kv>:first-child{flex:none;min-width:0}
+.kv>:last-child{text-align:right;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.ci .kv>:first-child{flex:1 1 0}
+.ci .kv>.qty{flex:none}
+.kv.mid{align-items:center}
+.kv.big{border-top:1px solid var(--line);padding-top:16px;font-size:18px;font-weight:700}
+.rule{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.size{min-width:56px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-weight:700;cursor:pointer}
+.size[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.qty button{width:44px;height:44px;padding:0;border:0;background:transparent;font-size:20px;line-height:1;cursor:pointer}
+.qty span{min-width:32px;text-align:center;font-weight:700}
+.two-btn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.two-btn .btn{padding:0 12px}
+.msg{margin:0;font-size:15px;font-weight:700}
+.msg:empty{display:none}
+.msg.err{color:var(--err)}
+.desc{font-size:16px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
+.split{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px}
+.split>.main{flex:3 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.split>.side{flex:1 1 300px;min-width:0}
+@media (max-width:560px){.split>.main,.split>.side{flex-basis:100%}}
+.btn:disabled{opacity:1;background:var(--soft);color:#595959;border-color:#595959;cursor:default}
+.start{align-self:flex-start}
+.cartrow{flex-direction:row;padding:16px;gap:16px}
+.orow{display:flex;flex-direction:row;align-items:center;gap:16px}
+.orow .price{white-space:nowrap}
+.ci{flex:1 1 0;min-width:0}
+.cartrow .ci{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.pic{flex:none;width:80px;aspect-ratio:4/5;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700}
+.stack{display:flex;flex-direction:column;gap:12px}
+.tagbox{display:inline-flex;align-items:center;align-self:flex-start;min-height:28px;padding:0 10px;border:1px solid var(--line);border-radius:4px;font-size:13px;font-weight:700}
+#addrbox{display:flex;flex-direction:column;gap:20px}
+.arow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.arow .ci{flex:1 1 220px}
+.arow+.arow{border-top:1px solid var(--line);padding-top:12px}
+.pick{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid var(--line);border-radius:4px;font-size:15px;line-height:1.6;cursor:pointer;overflow-wrap:anywhere}
+.pick input,.chk input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--fg)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.chk input{margin:0}
+.aform{display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--line);padding-top:20px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.fld{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700;min-width:0}
+.fld input{width:100%;min-width:0;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.fld input.zip{width:130px}
+.fld .btn{min-height:48px}
+#postbox{height:440px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+#postbox[hidden]{display:none}
+nav.main a.bag{gap:6px}
+.bag svg{display:none}
+#bagn:empty{display:none}
+#bagn{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--fg);color:var(--bg);font-size:12px;line-height:20px;text-align:center}
 /* ---- 매장마다 다른 색 ---- */
 .s-fashion{--fg:#14274E;--accent:#14274E;--rail:#E4ECF8;--line:#14274E;--soft:#E4ECF8;--foot:#0C1833;--q2:#E4ECF8}
 .s-beauty{--accent:#C92F68;--soft:#FFF6D6;--rail:#FDE7EE;--q1:#FDE7EE;--q2:#FFF6D6}
@@ -274,6 +338,12 @@ html[lang|=zh] body *,html[lang=ja] body *{word-break:normal}
 .search input{min-height:42px}
 nav.main{gap:0 10px}
 nav.main a.wide{display:none}
+/* 영어와 일본어는 글자가 길어서, 휴대폰에서는 매장 이름을 메뉴 안에서만 보여요 */
+html[lang=en] nav.main a.st,html[lang=ja] nav.main a.st{display:none}
+.bag svg{display:block}
+.bag span{display:none}
+nav.main a.bag{position:relative;min-width:30px;justify-content:center}
+#bagn{position:absolute;top:2px;right:-6px;min-width:18px;height:18px;line-height:18px;font-size:11px}
 .lang{gap:3px;font-size:13px}
 .lang b{display:inline}
 .lang select{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}
@@ -415,7 +485,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   ];
   /* 배너: href는 이동할 주소, to는 같은 화면에서 내려갈 위치예요 */
   var HOME_BANNERS = [
-    { bg: '#14274E', ink: '#FFFFFF', shop: '패션', title: '윤님 패션, 문을 열었어요', text: '여러 쇼핑몰의 옷을 한곳에서 고르고, 마음에 들면 바로 구매처로 가세요.', btn: '패션 매장 들어가기', href: '#fashion', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M96 250V66H384V250" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M158 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M240 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M322 66V82" stroke="#FFFFFF" stroke-width="5"/><path transform="translate(102 66) scale(2.35)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path transform="translate(186 62) scale(2.25)" d="M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8C28 13 20 13 18 8Z" fill="#FFFFFF"/><path transform="translate(268 68) scale(2.25)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/>' },
+    { bg: '#14274E', ink: '#FFFFFF', shop: '패션', title: '윤님 패션, 문을 열었어요', text: '마음에 드는 옷을 고르고, 한 번에 주문하세요.', btn: '패션 매장 들어가기', href: '#fashion', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M96 250V66H384V250" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M158 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M240 66V82" stroke="#FFFFFF" stroke-width="5"/><path d="M322 66V82" stroke="#FFFFFF" stroke-width="5"/><path transform="translate(102 66) scale(2.35)" d="M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6L24 14Z" fill="#A9C4E8"/><path transform="translate(186 62) scale(2.25)" d="M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8C28 13 20 13 18 8Z" fill="#FFFFFF"/><path transform="translate(268 68) scale(2.25)" d="M14 6H34L38 42H28L24 18L20 42H10Z" fill="#A9C4E8"/>' },
     { bg: '#F9C6D6', ink: '#4A1028', shop: '뷰티', title: '윤님 뷰티도 열었어요', text: '스킨케어부터 향수까지, 내 피부 타입에 맞는 제품을 골라 보세요.', btn: '뷰티 매장 들어가기', href: '#beauty', art: '<rect x="40" y="250" width="400" height="10" rx="0" fill="#C92F68"/><rect x="92" y="130" width="84" height="120" rx="10" fill="#C92F68"/><rect x="114" y="100" width="40" height="32" rx="0" fill="#FFFFFF"/><rect x="124" y="62" width="20" height="40" rx="6" fill="#C92F68"/><rect x="112" y="168" width="44" height="48" rx="0" fill="#FFDF6B"/><rect x="204" y="178" width="130" height="72" rx="14" fill="#FFFFFF"/><rect x="196" y="152" width="146" height="34" rx="6" fill="#C92F68"/><rect x="228" y="204" width="82" height="22" rx="4" fill="#FFDF6B"/><path transform="translate(386 96) scale(1.9)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#FFFFFF"/><path transform="translate(352 60) scale(1)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><path transform="translate(414 170) scale(1.2)" d="M0 -20C10 -6 14 2 14 9A14 14 0 0 1 -14 9C-14 2 -10 -6 0 -20Z" fill="#C92F68"/><rect x="362" y="206" width="56" height="44" rx="8" fill="#C92F68"/><rect x="370" y="192" width="40" height="16" rx="0" fill="#FFFFFF"/>' },
     { bg: '#2F4A3A', ink: '#FFFFFF', title: '지금 많이 찾는 상품', text: '매장마다 인기 있는 상품만 모았어요. 무엇을 살지 고민될 때 먼저 보세요.', btn: '인기 상품 보기', to: 'popular', art: '<rect x="40" y="250" width="400" height="10" fill="#FFFFFF"/><path d="M62 142H158V250H62Z" fill="#C9D3C4"/><path d="M91 164V138A19 19 0 0 1 129 138V164" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><path d="M178 104H302V250H178Z" fill="#FFFFFF"/><path d="M215 126V100A25 25 0 0 1 265 100V126" fill="none" stroke="#C9D3C4" stroke-width="6" stroke-linecap="round"/><path d="M322 158H414V250H322Z" fill="#E8D3B4"/><path d="M350 180V154A18 18 0 0 1 386 154V180" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>' }
   ];
@@ -435,11 +505,11 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     fashion: { name: '패션', menu: MENU, all: 'all', fresh: 'browse', nav: ['men', 'women', 'outer', 'tops', 'bottoms', 'inner', 'acc'], navLabel: '패션 카테고리',
       banners: FASHION_BANNERS, quick: ['코트', '패딩', '니트', '후드', '데님', '슬랙스', '가방', '모자'], tabs: ['전체', '남성', '여성'].concat(CATS), find: '옷, 브랜드 검색',
       picks: MOODS, pickTitle: '무드별 모아보기', pickText: '좋아하는 분위기를 고르면 어울리는 옷만 모아 보여줘요', pickLabel: '무드 고르기', has: function (p, v) { return p.mood === v; },
-      how: ['마음에 드는 옷 고르기', '종류와 브랜드로 골라서 여러 쇼핑몰의 옷을 한눈에 볼 수 있어요.'] },
+      how: ['마음에 드는 옷 고르기', '종류와 브랜드로 골라서 옷을 한눈에 볼 수 있어요.'] },
     beauty: { name: '뷰티', menu: BEAUTY_MENU, all: 'beauty-all', fresh: 'beauty-new', nav: ['skincare', 'makeup', 'bodycare', 'fragrance'], navLabel: '뷰티 카테고리',
       banners: BEAUTY_BANNERS, quick: ['토너', '세럼', '크림', '선크림', '립', '쿠션', '향수', '핸드크림'], tabs: ['전체', '스킨케어', '메이크업', '바디케어', '향수'], find: '화장품, 브랜드 검색',
       picks: SKINS, pickTitle: '피부 타입별 모아보기', pickText: '내 피부 타입을 고르면 맞춰 나온 제품만 모아 보여줘요', pickLabel: '피부 타입 고르기', has: function (p, v) { return skinsOf(p).indexOf(v) > -1; },
-      how: ['마음에 드는 제품 고르기', '종류와 피부 타입으로 골라서 여러 쇼핑몰의 화장품을 한눈에 볼 수 있어요.'] }
+      how: ['마음에 드는 제품 고르기', '종류와 피부 타입으로 골라서 화장품을 한눈에 볼 수 있어요.'] }
   };
 
   /* 상품 목록 공개 주소 (Apps Script 웹 앱, 액세스 권한: 모든 사용자) */
@@ -460,9 +530,9 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   }
   function hash(s) { var n = 0; s = String(s); for (var i = 0; i < s.length; i++) n += s.charCodeAt(i); return n; }
   function gOf(p) { return p.gender || '공용'; }
-  function safeUrl(u) { return typeof u === 'string' && /^https:\/\//i.test(u) ? u : '#'; }
+  function itemUrl(p) { return '#item?id=' + encodeURIComponent(p.id); }
   function safeImg(u) { return typeof u === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u) ? u : ''; }
-  function priceText(p) { return p.price > 0 ? Number(p.price).toLocaleString('ko-KR') + '원' : '가격은 구매처에서 확인'; }
+  function priceText(p) { return p.price > 0 ? Number(p.price).toLocaleString('ko-KR') + '원' : '가격 준비 중'; }
   /* 매장 칸이 생기기 전에 등록한 상품은 패션이에요 */
   function storeOf(p) { return p.store || FASHION; }
   function inStore(name) { return S.products.filter(function (p) { return storeOf(p) === name; }); }
@@ -490,10 +560,10 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   function card(p, showGender, showStore) {
     var meta = showStore ? '윤님 ' + esc(storeOf(p)) + ' · ' + esc(p.cat) : (showGender && storeOf(p) === FASHION ? esc(gOf(p)) + ' · ' : '') + esc(p.cat) + (showGender && skinsOf(p).length === 1 ? ' · ' + esc(skinsOf(p)[0]) : '') + ' · ' + esc(p.brand);
     var heart = memberOn ? '<button type="button" class="heart" data-act="like" data-id="' + esc(p.id) + '" aria-pressed="' + (M.likes.indexOf(String(p.id)) > -1) + '" aria-label="' + esc(p.name) + ' 찜하기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8C2 5 4 3 7 3C9 3 11 4 12 6C13 4 15 3 17 3C20 3 22 5 22 8C22 12 19 15 12 21Z"/></svg></button>' : '';
-    return '<div class="cwrap"><a class="card" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
-      esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
+    return '<div class="cwrap"><a class="card" data-id="' + esc(p.id) + '" href="' + esc(itemUrl(p)) + '" aria-label="' +
+      esc(p.name + ', ' + p.brand + ' 상품 보기') + '">' +
       thumb(p, '4 / 5') +
-      '<div class="stack-tight"><span class="meta">' + meta + '</span><span class="pname" translate="no">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>' + heart + '</div>';
+      '<div class="stack-tight"><span class="meta">' + meta + '</span><span class="pname" translate="no">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span>' + (soldOut(p) ? '<span class="meta">품절</span>' : '') + '</div></a>' + heart + '</div>';
   }
 
   function icon(d, size, w) { return '<svg aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>'; }
@@ -507,18 +577,16 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     var logo = X ? '<a class="logo hd" href="#' + k + '" aria-label="윤님 ' + X.name + ' 매장 첫 화면">' : '<a class="logo hd" href="#home" aria-label="윤님 홈">';
     var links = X ? '<a class="homebtn" href="#home" aria-label="윤님 홈으로 가기" title="윤님 홈으로 가기">홈</a>' +
         (first ? '' : '<a class="wide" href="#' + k + '">' + X.name + '</a><a class="wide" href="#' + X.fresh + '">전체 둘러보기</a><a class="wide" href="#' + X.all + '">전체 상품</a>')
-      : openStores().map(function (t) { return '<a href="#' + t.key + '">' + t.name + '</a>'; }).join('');
+      : openStores().map(function (t) { return '<a class="st" href="#' + t.key + '">' + t.name + '</a>'; }).join('');
     return '<div class="topbar"><header class="top"><div class="wrap"><div class="brandbox">' + logo + '<span>YUN</span><span>NIM</span></a>' +
       (X && first ? '<a class="shopname hd" href="#' + k + '" aria-label="윤님 ' + X.name + ' 매장 첫 화면">' + X.name + '</a>' : '') + '</div>' +
       (first ? '<form class="search" id="search" role="search"><input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="상품 검색" placeholder="' + (X ? X.find : '상품, 브랜드 검색') + '" value="' + esc(ctx.q) + '"><button type="submit" aria-label="검색"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 2.5A6 6 0 1 0 8.5 14.5A6 6 0 1 0 8.5 2.5ZM13 13L18 18"/></svg></button></form>' : '') +
-      '<nav class="main" aria-label="주요 메뉴">' + links + (memberOn ? (M.user ? '<a href="#my">마이페이지</a>' : '<a href="#login">로그인</a>') : '') + langBox() + '<button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg><span>메뉴</span></button></nav></div></header>' +
+      '<nav class="main" aria-label="주요 메뉴">' + links + '<a class="bag" href="#cart" aria-label="장바구니"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M5 8H19L20 21H4ZM8.5 8V7A3.5 3.5 0 0 1 15.5 7V8"/></svg><span>장바구니</span><b id="bagn">' + bagText() + '</b></a>' + (memberOn ? (M.user ? '<a href="#my">마이페이지</a>' : '<a href="#login">로그인</a>') : '') + langBox() + '<button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg><span>메뉴</span></button></nav></div></header>' +
       (X && first ? '<nav class="subnav" aria-label="' + X.navLabel + '"><div class="wrap"><a href="#' + X.fresh + '">신상품</a><a href="#' + X.all + '">전체</a>' + X.nav.map(function (r) { return '<a href="#' + r + '">' + ROUTES[r].t + '</a>'; }).join('') + '</div></nav>' : '') + '</div>';
   }
 
-  /* ---- 광고 줄: 수수료 안내와 홍보 상품이 5초마다 번갈아 나와요 ----
-     상품이 나오는 모든 화면의 맨 위에 보여요. 앞의 '광고'와 수수료 안내 문장은 지우지 마세요 (공정위 추천·보증 심사지침).
-     홍보 상품은 운영자 모드에서 '홍보 줄에 표시'를 체크한 상품이에요. */
-  var AD = '윤님의 상품 링크로 구매하면 윤님이 쇼핑몰에서 수수료를 받아요.';
+  /* ---- 추천 줄: 안내 문장과 추천 상품이 5초마다 번갈아 나와요. 추천 상품은 운영자 모드에서 '홍보 줄에 표시'를 체크한 상품이에요. ---- */
+  var AD = '윤님이 직접 골라서 보내 드려요.';
   var AD_MS = 5000;
   /* 매장 안이면 그 매장 상품, 밖이면 문을 연 모든 매장의 상품 */
   function hereList() { var X = SHOPS[shopAt(routeNow())]; return X ? inStore(X.name) : visible(); }
@@ -527,11 +595,11 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     var list = adItems();
     if (!list.length || ctx.ad % 2 === 0) return '<p>' + AD + '</p>';
     var p = list[(ctx.ad - 1) / 2 % list.length], img = safeImg(p.img);
-    return '<a class="adlink" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' + (img ? '<img src="' + img + '" alt="">' : '') + '<span translate="no">' + esc(p.brand + ' ' + p.name) + '</span>' + (p.price > 0 ? '<b>' + esc(priceText(p)) + '</b>' : '') + '<i aria-hidden="true">→</i></a>';
+    return '<a class="adlink" data-id="' + esc(p.id) + '" href="' + esc(itemUrl(p)) + '" aria-label="' + esc(p.name + ', ' + p.brand + ' 상품 보기') + '">' + (img ? '<img src="' + img + '" alt="">' : '') + '<span translate="no">' + esc(p.brand + ' ' + p.name) + '</span>' + (p.price > 0 ? '<b>' + esc(priceText(p)) + '</b>' : '') + '<i aria-hidden="true">→</i></a>';
   }
   function adBar(route) {
-    if (route === 'login' || DOCS[route]) return '';
-    return '<aside class="ad" aria-label="광고 안내"><div class="wrap"><b class="tag">광고</b><div id="adslot">' + adSlot() + '</div></div></aside>';
+    if (['login', 'my', 'item', 'cart', 'checkout'].indexOf(route) > -1 || DOCS[route]) return '';
+    return '<aside class="ad" aria-label="추천 상품"><div class="wrap"><b class="tag">추천</b><div id="adslot">' + adSlot() + '</div></div></aside>';
   }
   /* 마우스를 올리거나 키보드로 고르고 있으면 넘기지 않아요 */
   function held(el) { return el.querySelector(':focus-visible') || (window.matchMedia('(hover: hover)').matches && el.matches(':hover')); }
@@ -566,9 +634,9 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     return out.slice(0, 6);
   }
   function spotCard(p, slide) {
-    return '<a class="card hcard' + (slide ? ' in' : '') + '" data-id="' + esc(p.id) + '" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name + ', ' + p.brand + ' 판매 페이지로 이동 (새 탭)') + '">' +
+    return '<a class="card hcard' + (slide ? ' in' : '') + '" data-id="' + esc(p.id) + '" href="' + esc(itemUrl(p)) + '" aria-label="' + esc(p.name + ', ' + p.brand + ' 상품 보기') + '">' +
       thumb(p, '1 / 1') +
-      '<div class="stack-tight"><span class="meta">추천 · 윤님 ' + esc(storeOf(p)) + '</span><span class="pname big" translate="no">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span><span class="go">구매처로 이동 →</span></div></a>';
+      '<div class="stack-tight"><span class="meta">추천 · 윤님 ' + esc(storeOf(p)) + '</span><span class="pname big" translate="no">' + esc(p.name) + '</span><span class="price">' + esc(priceText(p)) + '</span>' + (soldOut(p) ? '<span class="meta">품절</span>' : '') + '</div></a>';
   }
   function playInner() { return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="' + (playing ? 'M4 3H7.5V15H4ZM10.5 3H14V15H10.5Z' : 'M5 3L15 9L5 15Z') + '"/></svg>'; }
   function playLabel() { return playing ? '자동 넘김 멈추기' : '자동 넘김 시작'; }
@@ -708,8 +776,8 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   function howHtml(title, text) {
     return '<section class="how"><div class="wrap"><h2 class="hd">이용 방법</h2><div class="cols">' +
       '<div><h3>' + title + '</h3><p>' + text + '</p></div>' +
-      '<div><h3>누르면 판매 페이지로</h3><p>상품을 누르면 해당 브랜드 쇼핑몰의 판매 페이지가 새 탭으로 열려요.</p></div>' +
-      '<div><h3>결제는 해당 쇼핑몰에서</h3><p>결제, 배송, 교환·환불은 각 쇼핑몰에서 진행돼요. ' + AD + '</p></div>' +
+      '<div><h3>장바구니에 담고 결제하기</h3><p>배송지를 저장해 두면 다음부터 바로 주문할 수 있어요.</p></div>' +
+      '<div><h3>집에서 받아 보기</h3><p>주문한 상품이 어디까지 왔는지 마이페이지에서 볼 수 있어요.</p></div>' +
       '</div></div></section>';
   }
 
@@ -745,7 +813,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
         '<a class="more" href="#' + t.key + '" aria-label="윤님 ' + t.name + ' 더보기">더보기 →</a></div><div class="line">' +
         items.map(function (p) { return card(p, false); }).join('') + '</div></section>';
     });
-    return html + '</div>' + howHtml('마음에 드는 상품 고르기', '매장별로 나눠서 여러 쇼핑몰의 상품을 한눈에 볼 수 있어요.');
+    return html + '</div>' + howHtml('마음에 드는 상품 고르기', '매장별로 나눠서 상품을 한눈에 볼 수 있어요.');
   }
 
   /* ---- 매장 첫 화면 (패션, 뷰티) ---- */
@@ -811,7 +879,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
         values.map(function (v) { return chip(v, f[k] === v, 'data-act="f" data-k="' + k + '" data-v="' + esc(v) + '"', k === 'brand' && v !== '전체'); }).join('') + '</div>';
     }
     return '<main class="wrap"><div class="page-title"><h1 class="hd">' + esc(R.t) + (/상품$/.test(R.t) ? '' : ' 상품') + '</h1>' +
-      '<p style="margin:0;font-size:15px">' + shown.length + '개 상품 · 누르면 판매처가 새 탭으로 열려요</p></div>' +
+      '<p style="margin:0;font-size:15px">' + shown.length + '개 상품</p></div>' +
       '<div class="filters">' + (fashion ? row('성별', 'gender', GENDERS) : '') + row('카테고리', 'cat', ['전체'].concat(X.menu.map(function (c) { return c.name; }))) + (f.cat === '전체' ? '' : row('세부', 'sub', ['전체'].concat(subsOf(f.cat)))) + (fashion ? '' : row('피부 타입', 'skin', ['전체'].concat(SKINS.map(function (m) { return m.name; })))) + row('브랜드', 'brand', brands) + row('정렬', 'sort', ['인기순', '최신순']) + '</div>' +
       (shown.length ? '<div class="grid">' + shown.map(function (p) { return card(p, true); }).join('') + '</div>' : '<p class="empty" role="status">' + emptyText('조건에 맞는 상품이 없어요.') + '</p>') +
       '</main>';
@@ -831,7 +899,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
 
   var sb = null;
   var M = blank('off');   /* state: off | loading | out | in | error */
-  function blank(state) { return { state: state, user: null, likes: [], recent: [], brands: [], leaving: false }; }
+  function blank(state) { return { state: state, user: null, likes: [], recent: [], brands: [], addrs: [], orders: [], addrOk: true, orderOk: true, leaving: false }; }
   function recall(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function keep(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   var memberOn = LOGIN_OPEN || recall('yunnim-login-test') === '1';
@@ -883,9 +951,16 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     Promise.all([
       sb.from('likes').select('product_id').order('created_at', { ascending: false }),
       sb.from('recent_views').select('product_id').order('seen_at', { ascending: false }),
-      sb.from('brand_follows').select('brand').order('created_at')
+      sb.from('brand_follows').select('brand').order('created_at'),
+      sb.from('addresses').select('id,name,phone,zip,road,detail,is_main').order('created_at'),
+      sb.from('orders').select('no,items,total,status,courier,invoice,created_at').order('created_at', { ascending: false }).limit(50)
     ]).then(function (r) {
       if (!M.user || M.user.id !== id) return;
+      /* 배송지와 주문을 못 불러와도 찜과 마이페이지는 쓸 수 있게 해요 */
+      var shop = r.splice(3);
+      shop.forEach(function (x) { if (x.error) console.error('배송지나 주문을 불러오지 못했어요:', x.error); });
+      M.addrOk = !shop[0].error; M.addrs = shop[0].data || [];
+      M.orderOk = !shop[1].error; M.orders = shop[1].data || [];
       r.forEach(function (x) { if (x.error) throw x.error; });
       M.likes = r[0].data.map(function (x) { return x.product_id; });
       M.recent = r[1].data.map(function (x) { return x.product_id; });
@@ -957,7 +1032,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
       ? '<p class="note"><b>지금 앱에서는 구글 로그인이 막혀 있어요.</b> 크롬이나 사파리에서 열어 주세요.</p>' +
         (/KAKAOTALK/i.test(navigator.userAgent) ? '<a class="btn" href="kakaotalk://web/openExternal?url=' + encodeURIComponent(url) + '">다른 브라우저로 열기</a>' : '<p class="note">주소: ' + esc(url) + '</p>')
       : '<button type="button" class="btn" data-act="login">Google로 계속하기</button>';
-    return '<main class="wrap login"><div><h1 class="hd">로그인</h1><p class="note">마음에 드는 상품을 저장해 두고, 어느 기기에서든 다시 볼 수 있어요.</p>' + (TRIAL ? '<p class="note"><b>시범 운영 중이에요.</b> 일부 계정은 아직 로그인이 안 될 수 있어요.</p>' : '') + '</div>' + body +
+    return '<main class="wrap login"><div><h1 class="hd">로그인</h1><p class="note">' + (recall('yunnim-back') === '#checkout' ? '<b>주문하려면 로그인해 주세요.</b>' : '마음에 드는 상품을 저장해 두고, 주문과 배송도 한곳에서 볼 수 있어요.') + '</p>' + (TRIAL ? '<p class="note"><b>시범 운영 중이에요.</b> 일부 계정은 아직 로그인이 안 될 수 있어요.</p>' : '') + '</div>' + body +
       '<p class="fine">처음이라면 자동으로 가입돼요. 계속하면 <a href="#terms">이용약관</a>과 <a href="#privacy">개인정보처리방침</a>에 동의하게 돼요. 만 14세 이상만 가입할 수 있어요.</p>' +
       '<a class="more" href="#home">로그인 없이 둘러보기</a></main>';
   }
@@ -983,24 +1058,315 @@ html:not([lang=ko]) .menubtn span{font-size:0}
       return '<section class="mysec" aria-labelledby="' + id + '"><div class="sec-head"><div class="stack-tight"><h2 class="hd" id="' + id + '" tabindex="-1">' + title + '</h2><span class="mysub">' + sub + '</span></div>' + side + '</div>' + body + '</section>';
     }
     return '<main class="wrap my"><div class="sec-head"><div class="stack-tight"><h1 class="hd">마이페이지</h1><span><b translate="no">' + esc(name) + '</b>님 · ' + esc(M.user.email || '') + '</span></div><button type="button" class="btn ghost small" data-act="logout">로그아웃</button></div>' +
+      sec('my-orders', '주문 내역', '배송이 어디까지 왔는지 볼 수 있어요', '', ordersHtml()) +
+      sec('my-addrs', '배송지 관리', '주문할 때 바로 고를 수 있어요', '', '<div class="box" id="addrbox">' + addrBox(false) + '</div>') +
       sec('my-likes', '찜한 상품', likes.length + '개 · 하트를 누르면 목록에서 빠져요', '',
         likes.length ? lineOf(likes) : '<p class="mynone">' + (wait || '아직 찜한 상품이 없어요. <a href="#home">상품 둘러보기</a>') + '</p>') +
-      sec('my-recent', '최근 본 상품', '구매처로 이동했던 상품이에요', recent.length ? '<button type="button" class="btn ghost small" data-act="norecent">기록 지우기</button>' : '',
+      sec('my-recent', '최근 본 상품', '최근에 본 상품이에요', recent.length ? '<button type="button" class="btn ghost small" data-act="norecent">기록 지우기</button>' : '',
         recent.length ? lineOf(recent) : '<p class="mynone">' + (wait || '최근 본 상품이 없어요.') + '</p>') +
       sec('my-brands', '관심 브랜드', '브랜드를 고르면 새 상품을 여기서 모아 볼 수 있어요', '',
         (all.length ? '<div class="frow" role="group" aria-label="관심 브랜드 고르기">' + all.map(function (b) { return chip(b, M.brands.indexOf(b) > -1, 'data-act="brand" data-v="' + esc(b) + '"', true); }).join('') + '</div>' : '<p class="mynone">' + (wait || '아직 등록된 브랜드가 없어요.') + '</p>') + (mine.length ? lineOf(mine) : '')) +
-      '<section class="mysec leave" aria-label="회원 탈퇴"><p>' + (M.leaving ? '찜, 최근 본 상품, 관심 브랜드와 계정이 모두 지워지고 되돌릴 수 없어요.' : '탈퇴하면 저장한 내용이 모두 지워져요.') + '</p><div>' +
+      '<section class="mysec leave" aria-label="회원 탈퇴"><p>' + (M.leaving ? '찜, 최근 본 상품, 관심 브랜드, 배송지와 계정이 모두 지워지고 되돌릴 수 없어요.' : '탈퇴하면 저장한 내용이 모두 지워져요. 주문 기록은 법에 따라 보관해요.') + '</p><div>' +
       (M.leaving ? '<button type="button" class="btn ghost small" data-act="stay">취소</button>' : '') +
       '<button type="button" class="danger" data-act="leave">' + (M.leaving ? '탈퇴하고 모두 지우기' : '회원 탈퇴') + '</button></div></section></main>';
   }
 
-  /* 아직 채울 것: 개인정보 보호책임자, 서버 국가, 시행일 2곳, 제휴 내용. 다 채우고 검토한 뒤 TRIAL을 false로 바꿔요. */
+  /* ==== 장바구니, 상품 상세, 주문 ====
+     장바구니는 이 브라우저에만 저장하고, 가격은 늘 최신 상품 목록에서 읽어요. 배송지는 로그인한 회원만 Supabase에 저장해요. */
+  /* PAY_OPEN: 결제 회사를 연결하기 전에는 꼭 false로 둬요. false면 주문 버튼이 막혀 있어요. */
+  var PAY_OPEN = false;
+  var FEE = 3000, FREE = 30000; /* 배송비, 무료 배송 기준 */
+  var POST_LIB = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'; /* 카카오 우편번호 서비스 (무료, 키 없음) */
+  var I = { key: '', size: '', n: 1 };                              /* 상품 상세에서 고르는 중인 것 */
+  var A = { form: null, err: '', busy: false, pick: '', drop: '' }; /* 배송지 */
+
+  function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+  function sizesOf(p) { return String(p.sizes || '').split(',').map(function (v) { return v.trim(); }).filter(Boolean); }
+  function stockOf(p) { return typeof p.stock === 'number' ? Math.max(0, p.stock) : 99; }
+  function soldOut(p) { return stockOf(p) === 0; }
+  function canBuy(p) { return p.price > 0 && !soldOut(p); }
+  function findItem(id) { return visible().filter(function (p) { return String(p.id) === String(id); })[0]; }
+  function readCart() {
+    try { var c = JSON.parse(recall('yunnim-cart') || '[]'); return Array.isArray(c) ? c.filter(function (x) { return x && x.id && x.n > 0; }) : []; } catch (e) { return []; }
+  }
+  function writeCart(c) {
+    keep('yunnim-cart', c.length ? JSON.stringify(c) : '');
+    var b = document.getElementById('bagn');
+    if (b) b.textContent = bagText();
+  }
+  function bagText() { var n = readCart().length; return n ? String(n) : ''; }
+  function tidyCart() {
+    if (!S.products.length) return;
+    var c = readCart(), left = c.filter(function (x) { return findItem(x.id); });
+    if (left.length !== c.length) writeCart(left);
+  }
+  /* 저장한 것에 최신 상품 정보를 붙여요. at은 장바구니에서 몇 번째인지. */
+  function lines(list) {
+    return list.map(function (x, i) { var p = findItem(x.id); return p && { p: p, size: x.size || '', n: Math.min(Math.max(1, Math.floor(x.n)), stockOf(p) || 1), at: i, ok: canBuy(p) && (!sizesOf(p).length || sizesOf(p).indexOf(x.size) > -1) }; }).filter(Boolean);
+  }
+  function sumOf(list) {
+    var goods = list.reduce(function (a, x) { return a + (x.ok ? x.p.price * x.n : 0); }, 0), fee = !goods || goods >= FREE ? 0 : FEE;
+    return { goods: goods, fee: fee, total: goods + fee };
+  }
+  function sumHtml(m) {
+    return '<div class="kv"><span>상품 금액</span><span>' + won(m.goods) + '</span></div><div class="kv"><span>배송비</span><span>' + (m.fee ? won(m.fee) : '무료') + '</span></div><div class="kv big"><span>결제할 금액</span><span>' + won(m.total) + '</span></div>';
+  }
+  var NOPAY = '<p class="fine">지금은 결제를 준비하고 있어요. 장바구니에 담아 두면 결제를 열 때 바로 주문할 수 있어요.</p>';
+  function qtyHtml(n, at) {
+    return '<div class="qty"><button type="button" data-act="qty" data-d="-1" data-at="' + at + '" aria-label="하나 빼기">−</button><span aria-live="polite">' + n + '</span><button type="button" data-act="qty" data-d="1" data-at="' + at + '" aria-label="하나 더하기">+</button></div>';
+  }
+  function smallPic(p) {
+    var img = safeImg(p.img);
+    return '<span class="pic" aria-hidden="true" style="background:' + tint(p) + '">' + (img ? '<img src="' + img + '" alt="">' : '<span translate="no">' + esc(String(p.brand).charAt(0)) + '</span>') + '</span>';
+  }
+  function infoOf(x) { return '<span class="meta"><span translate="no">' + esc(x.p.brand) + '</span>' + (x.size ? ' · <span>사이즈 ' + esc(x.size) + '</span>' : '') + '</span>'; }
+
+  function viewItem(query) {
+    var id = new URLSearchParams(query).get('id') || '', p = findItem(id);
+    if (!p) return note(emptyText('판매가 끝났거나 없는 상품이에요.') + ' <a href="#home">상품 둘러보기</a>');
+    if (I.key !== id) I = { key: id, size: '', n: 1 };
+    var sizes = sizesOf(p), img = safeImg(p.img), sh = STORES.filter(function (t) { return t.name === storeOf(p); })[0];
+    var facts = String(p.info || '').split(/\n/).map(function (v) { return v.trim(); }).filter(Boolean).map(function (v) {
+      var i = v.indexOf(':');
+      return i > 0 ? '<div class="kv"><b>' + esc(v.slice(0, i).trim()) + '</b><span translate="no">' + esc(v.slice(i + 1).trim()) + '</span></div>' : '<p translate="no">' + esc(v) + '</p>';
+    }).join('');
+    return '<main class="wrap shopping"><div class="itemtop"><div class="bigpic" aria-hidden="true" style="background:' + tint(p) + '">' + (img ? '<img src="' + img + '" alt="">' : '<span translate="no">' + esc(p.brand) + '</span>') + '</div>' +
+      '<div class="box"><div class="stack-tight"><span class="meta"><a href="#' + sh.key + '">윤님 ' + sh.name + '</a> · <span>' + esc(p.cat) + '</span> · <span translate="no">' + esc(p.brand) + '</span></span><h1 class="iname" translate="no">' + esc(p.name) + '</h1><b class="iprice">' + esc(priceText(p)) + '</b></div>' +
+      (sizes.length ? '<div class="stack-tight"><b>사이즈</b><div class="frow" role="group" aria-label="사이즈">' + sizes.map(function (v) { return '<button type="button" class="size" translate="no" data-act="size" data-v="' + esc(v) + '" aria-pressed="' + (I.size === v) + '">' + esc(v) + '</button>'; }).join('') + '</div></div>' : '') +
+      (canBuy(p) ? '<div class="kv mid"><b>수량</b>' + qtyHtml(I.n, 'item') + '</div>' : '') +
+      '<div class="rule"><div class="kv"><b>배송비</b><span>3,000원 (30,000원 이상 무료)</span></div><div class="kv"><b>교환·반품</b><span>상품을 받은 날부터 7일 안에 신청할 수 있어요</span></div></div>' +
+      (canBuy(p) ? '<div class="kv big"><span>총 상품 금액</span><span id="itemsum">' + won(p.price * I.n) + '</span></div><div id="itemmsg" role="status"></div><div class="two-btn"><button type="button" class="btn ghost" data-act="add">장바구니에 담기</button><button type="button" class="btn" data-act="buy">바로 구매하기</button></div>' + (PAY_OPEN ? '' : NOPAY)
+        : '<p class="msg">' + (soldOut(p) ? '지금은 품절이에요.' : '아직 가격을 정하고 있어요.') + '</p>') + '</div></div>' +
+      (p.desc ? '<section class="box"><h2>상품 설명</h2><p class="desc" translate="no">' + esc(p.desc) + '</p></section>' : '') +
+      (facts ? '<section class="box"><h2>상품 정보</h2>' + facts + '</section>' : '') + '</main>';
+  }
+  function seenItem() {
+    var id = I.key;
+    if (id && M.state === 'in' && M.recent[0] !== id && findItem(id)) addRecent(id);
+  }
+  /* 고른 것을 확인해서 돌려줘요. 사이즈를 안 골랐으면 알려주고 null */
+  function chosen() {
+    var p = findItem(I.key);
+    if (!p || !canBuy(p)) return null;
+    if (sizesOf(p).length && !I.size) {
+      document.getElementById('itemmsg').innerHTML = '<p class="msg err">사이즈를 골라 주세요.</p>';
+      app.querySelector('[data-act="size"]').focus();
+      return null;
+    }
+    return { id: String(p.id), size: I.size, n: I.n };
+  }
+
+  function viewCart() {
+    var list = lines(readCart());
+    if (!list.length) return '<main class="wrap shopping"><h1 class="hd">장바구니</h1><div class="box"><p>' + (readCart().length && ctx.status === 'loading' ? emptyText('') : '장바구니가 비어 있어요.') + '</p><a class="btn ghost small start" href="#home">상품 둘러보기</a></div></main>';
+    var m = sumOf(list), ok = list.some(function (x) { return x.ok; });
+    return '<main class="wrap shopping"><h1 class="hd" tabindex="-1" id="carttop">장바구니</h1><div class="split"><div class="main">' + list.map(function (x) {
+      return '<article class="box cartrow">' + smallPic(x.p) + '<div class="ci"><div class="kv"><div class="stack-tight"><a class="pname" translate="no" href="' + esc(itemUrl(x.p)) + '">' + esc(x.p.name) + '</a>' + infoOf(x) + '</div><button type="button" class="btn ghost small" data-act="drop" data-at="' + x.at + '" aria-label="' + esc(x.p.name) + ' 빼기">빼기</button></div>' +
+        (x.ok ? '<div class="kv mid">' + qtyHtml(x.n, x.at) + '<b class="price">' + won(x.p.price * x.n) + '</b></div>' : '<p class="msg err">' + (soldOut(x.p) ? '지금은 품절이에요.' : '지금은 살 수 없는 상품이에요.') + '</p>') + '</div></article>';
+    }).join('') + '</div><section class="box side" aria-label="결제 금액"><h2>결제 금액</h2>' + sumHtml(m) + '<button type="button" class="btn" data-act="order"' + (ok ? '' : ' disabled') + '>주문하기</button>' + (PAY_OPEN ? '' : NOPAY) + '</section></div></main>';
+  }
+
+  /* 바로 구매하기로 온 상품이 있으면 그것만, 아니면 장바구니 전체 */
+  function buying() {
+    var one = null;
+    try { one = JSON.parse(recall('yunnim-buy') || 'null'); } catch (e) {}
+    return lines(one ? [one] : readCart()).filter(function (x) { return x.ok; });
+  }
+  function mainAddr() { return M.addrs.filter(function (a) { return a.id === A.pick; })[0] || M.addrs.filter(function (a) { return a.is_main; })[0] || M.addrs[0]; }
+  function viewCheckout() {
+    if (M.state === 'error') return note(LOAD_FAIL);
+    if (M.state === 'out') return note('주문하려면 로그인해 주세요. <button type="button" class="btn ghost small" data-act="order">로그인하기</button>');
+    if (M.state !== 'in') return note('불러오는 중이에요…');
+    var list = buying();
+    if (!list.length) return note(ctx.status === 'loading' ? emptyText('') : '주문할 상품이 없어요. <a href="#home">상품 둘러보기</a>');
+    return '<main class="wrap shopping"><h1 class="hd">주문·결제</h1><div class="split"><div class="main"><section class="box" aria-labelledby="co-a"><h2 id="co-a">배송지</h2><div id="addrbox">' + addrBox(true) + '</div></section>' +
+      '<section class="box"><h2>주문 상품</h2>' + list.map(function (x) { return '<div class="orow">' + smallPic(x.p) + '<div class="stack-tight ci"><b translate="no">' + esc(x.p.name) + '</b>' + infoOf(x) + '<span class="meta">' + x.n + '개</span></div><b class="price">' + won(x.p.price * x.n) + '</b></div>'; }).join('') + '</section></div>' +
+      '<section class="box side" aria-label="결제 금액"><h2>결제 금액</h2>' + sumHtml(sumOf(list)) + '<button type="button" class="btn" disabled>결제 준비 중</button><p class="fine">아직 결제를 연결하는 중이라 주문할 수 없어요. 배송지는 지금 저장해 둘 수 있어요.</p></section></div></main>';
+  }
+
+  function ordersHtml() {
+    if (!M.orderOk) return '<p class="mynone">주문 내역을 불러오지 못했어요. 새로고침해 주세요.</p>';
+    if (!M.orders.length) return '<p class="mynone">아직 주문한 상품이 없어요.</p>';
+    return '<div class="stack">' + M.orders.map(function (o) {
+      var it = Array.isArray(o.items) ? o.items : [], d = new Date(new Date(o.created_at).getTime() + 9 * 3600000).toISOString().slice(0, 10).replace(/-/g, '.');
+      return '<article class="box orow"><div class="stack-tight ci"><span class="tagbox">' + esc(o.status) + '</span><b><span translate="no">' + esc(it[0] ? it[0].name : o.no) + '</span>' + (it.length > 1 ? ' <span>외 ' + (it.length - 1) + '개</span>' : '') + '</b><span class="meta" translate="no">' + d + ' · ' + esc(o.no) + '</span>' +
+        (o.invoice ? '<span class="meta" translate="no">' + esc(o.courier + ' ' + o.invoice) + '</span>' : '') + '</div><b class="price">' + won(o.total) + '</b></article>';
+    }).join('') + '</div><p class="fine">취소나 교환·반품은 <a href="mailto:hyewonyun5@gmail.com">hyewonyun5@gmail.com</a> 또는 <a href="tel:010-3262-2651">010-3262-2651</a></p>';
+  }
+
+  /* ---- 배송지: 마이페이지와 주문 화면에서 같이 써요. 칸만 다시 그려서 입력하던 글이 지워지지 않아요. ---- */
+  function addrBox(pick) {
+    if (!M.addrOk) return '<p class="mynone">배송지를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>';
+    var cur = mainAddr();
+    var list = M.addrs.map(function (a) {
+      var text = '<span class="ci"><span class="frow"><b translate="no">' + esc(a.name) + '</b>' + (a.is_main ? '<span class="tagbox">기본 배송지</span>' : '') + '</span><span translate="no">' + esc(a.phone) + '</span><br><span translate="no">(' + esc(a.zip) + ') ' + esc(a.road + ' ' + a.detail) + '</span></span>';
+      if (pick) return '<label class="pick"><input type="radio" name="addr" value="' + esc(a.id) + '"' + (cur === a ? ' checked' : '') + '>' + text + '</label>';
+      return '<div class="arow">' + text + '<div class="frow">' + (a.is_main ? '' : '<button type="button" class="btn ghost small" data-act="amain" data-id="' + esc(a.id) + '">기본으로 정하기</button>') + '<button type="button" class="danger" data-act="adel" data-id="' + esc(a.id) + '">' + (A.drop === a.id ? '한 번 더 누르면 지워져요' : '지우기') + '</button></div></div>';
+    }).join('');
+    var f = A.form;
+    function inp(k, label, type, auto, more) { return '<label class="fld"><span>' + label + '</span><input id="a-' + k + '" data-k="' + k + '" type="' + type + '" autocomplete="' + auto + '" value="' + esc(f[k]) + '"' + (more || '') + '></label>'; }
+    return (M.addrs.length ? '<div class="stack"' + (pick ? ' role="radiogroup" aria-label="배송지 고르기"' : '') + '>' + list + '</div>' : f ? '' : '<p class="mynone">저장한 배송지가 없어요.</p>') +
+      (!f ? (M.addrs.length < 10 ? '<button type="button" class="btn ghost small start" data-act="anew">새 배송지 추가</button>' : '')
+        : '<form id="addrform" class="aform" novalidate aria-label="새 배송지 추가"><div class="pair">' + inp('name', '받는 분', 'text', 'name', ' maxlength="30"') + inp('phone', '휴대폰 번호', 'tel', 'tel', ' maxlength="14" placeholder="010-0000-0000"') + '</div>' +
+          '<div class="fld"><span id="a-lab">주소</span><div class="frow"><input id="a-zip" data-k="zip" class="zip" type="text" inputmode="numeric" maxlength="5" aria-label="우편번호" placeholder="우편번호" value="' + esc(f.zip) + '"' + (f.hand ? '' : ' readonly') + '><button type="button" class="btn ghost small" data-act="afind">주소 찾기</button></div><div id="postbox" hidden></div><input id="a-road" data-k="road" type="text" maxlength="200" aria-labelledby="a-lab" value="' + esc(f.road) + '"' + (f.hand ? '' : ' readonly') + '></div>' +
+          inp('detail', '자세한 주소', 'text', 'address-line2', ' maxlength="100" placeholder="동, 호수"') +
+          '<label class="chk"><input id="a-main" type="checkbox"' + (f.main ? ' checked' : '') + '><span>기본 배송지로 저장</span></label>' +
+          '<p class="fine">적은 정보는 배송에만 써요. <a href="#privacy">개인정보처리방침</a></p><p class="msg err" id="a-err" role="alert">' + A.err + '</p>' +
+          '<div class="frow"><button type="submit" class="btn small"' + (A.busy ? ' disabled' : '') + '>배송지 저장하기</button><button type="button" class="btn ghost small" data-act="ano">취소</button></div></form>');
+  }
+  function drawAddr(focus) {
+    var b = document.getElementById('addrbox');
+    if (!b) return;
+    b.innerHTML = addrBox(routeNow() === 'checkout');
+    var n = focus && b.querySelector(focus);
+    if (n) n.focus();
+  }
+  function addrErr(text, id) { A.err = text; var e = document.getElementById('a-err'); if (e) e.textContent = text; var n = id && document.getElementById(id); if (n) n.focus(); }
+  function addrDown(then) {
+    return sb.from('addresses').select('id,name,phone,zip,road,detail,is_main').order('created_at').then(function (r) {
+      if (r.error) throw r.error;
+      M.addrs = r.data; A.drop = ''; drawAddr(then);
+    });
+  }
+  function saveAddr() {
+    var f = A.form, phone = f.phone.replace(/[^0-9-]/g, '');
+    if (A.busy) return;
+    if (!f.name.trim()) return addrErr('받는 분 이름을 적어 주세요.', 'a-name');
+    if (!/^[0-9]{9,11}$/.test(phone.replace(/-/g, '')) || phone.length > 14) return addrErr('휴대폰 번호를 다시 확인해 주세요.', 'a-phone');
+    if (!/^[0-9]{5}$/.test(f.zip) || !f.road.trim()) return addrErr('"주소 찾기"를 눌러 주소를 골라 주세요.');
+    A.busy = true; A.err = '';
+    var row = { name: f.name.trim(), phone: phone, zip: f.zip, road: f.road.trim(), detail: f.detail.trim(), is_main: f.main || !M.addrs.length };
+    var btn = document.querySelector('#addrform [type="submit"]');
+    if (btn) btn.disabled = true;
+    sb.from('addresses').insert(row).select('id').single().then(function (r) {
+      if (r.error) throw r.error;
+      A.busy = false; A.form = null; A.pick = r.data.id;
+      toast('배송지를 저장했어요.');
+      return addrDown('[data-act="anew"]');
+    }).catch(function (e) {
+      console.error('배송지를 저장하지 못했어요:', e);
+      A.busy = false;
+      if (btn) btn.disabled = false;
+      if (A.form) addrErr(/TOO_MANY/.test(e && e.message) ? '배송지는 10개까지 저장할 수 있어요.' : '저장하지 못했어요. 잠시 후 다시 해 주세요.');
+    });
+  }
+  function findAddr() {
+    var box = document.getElementById('postbox');
+    if (!box || !A.form) return;
+    if (!box.hidden) { box.hidden = true; box.innerHTML = ''; return; }
+    function open() {
+      var K = (window.kakao && window.kakao.Postcode) || (window.daum && window.daum.Postcode), b = document.getElementById('postbox');
+      if (!b || !A.form) return;
+      if (!K) return byHand();
+      b.hidden = false; b.innerHTML = '';
+      new K({ width: '100%', height: '100%', oncomplete: function (d) {
+        if (!A.form) return;
+        A.form.zip = d.zonecode; A.form.road = (d.userSelectedType === 'J' ? d.jibunAddress || d.roadAddress : d.roadAddress || d.jibunAddress) + (d.buildingName ? ' (' + d.buildingName + ')' : ''); A.err = '';
+        drawAddr('#a-detail');
+      } }).embed(b, { autoClose: false });
+    }
+    /* 주소 찾기를 못 불러오면 직접 적을 수 있게 해요 */
+    function byHand() { if (!A.form) return; A.form.hand = true; A.err = '주소 찾기를 불러오지 못했어요. 주소를 직접 적어 주세요.'; drawAddr('#a-zip'); }
+    if (window.kakao && window.kakao.Postcode || window.daum && window.daum.Postcode) { open(); return; }
+    var s = document.createElement('script');
+    s.src = POST_LIB; s.onload = open; s.onerror = function () { s.remove(); byHand(); };
+    document.head.appendChild(s);
+  }
+  document.addEventListener('input', function (e) { var k = A.form && e.target.closest && e.target.closest('#addrform') && e.target.getAttribute('data-k'); if (k) A.form[k] = e.target.value; });
+  document.addEventListener('change', function (e) { if (A.form && e.target.id === 'a-main') A.form.main = e.target.checked; if (e.target.name === 'addr') A.pick = e.target.value; });
+  document.addEventListener('submit', function (e) { if (e.target.id === 'addrform') { e.preventDefault(); saveAddr(); } });
+
+  /* 눌러서 처리했으면 true */
+  function shopClick(act, el) {
+    var at = el.getAttribute('data-at'), id = el.getAttribute('data-id'), c;
+    if (act === 'size') {
+      I.size = el.getAttribute('data-v');
+      app.querySelectorAll('[data-act="size"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === el)); });
+      document.getElementById('itemmsg') && (document.getElementById('itemmsg').innerHTML = '');
+      return true;
+    }
+    if (act === 'qty') {
+      var d = Number(el.getAttribute('data-d'));
+      if (at === 'item') {
+        var p = findItem(I.key);
+        if (!p) return true;
+        if (I.n + d > stockOf(p)) toast(stockOf(p) === 99 ? '한 번에 99개까지 살 수 있어요.' : '재고가 ' + stockOf(p) + '개 남았어요.');
+        I.n = Math.min(Math.max(1, I.n + d), stockOf(p));
+        el.parentNode.querySelector('span').textContent = I.n;
+        document.getElementById('itemsum').textContent = won(p.price * I.n);
+        return true;
+      }
+      c = readCart(); var x = c[at], q = x && findItem(x.id);
+      if (!q) return true;
+      if (x.n + d > stockOf(q)) toast(stockOf(q) === 99 ? '한 번에 99개까지 살 수 있어요.' : '재고가 ' + stockOf(q) + '개 남았어요.');
+      x.n = Math.min(Math.max(1, x.n + d), stockOf(q));
+      writeCart(c); render();
+      var again = app.querySelector('[data-act="qty"][data-at="' + at + '"][data-d="' + d + '"]');
+      if (again) again.focus({ preventScroll: true });
+      return true;
+    }
+    if (act === 'add') {
+      var one = chosen();
+      if (!one) return true;
+      c = readCart();
+      var same = c.filter(function (y) { return y.id === one.id && (y.size || '') === one.size; })[0], most = stockOf(findItem(one.id)), full = false;
+      if (same) { full = same.n + one.n > most; same.n = Math.min(most, same.n + one.n); }
+      else if (c.length >= 50) { toast('장바구니에는 50가지까지 담을 수 있어요.'); return true; }
+      else c.push(one);
+      writeCart(c);
+      document.getElementById('itemmsg').innerHTML = '<p class="msg"><span>' + (full ? '살 수 있는 만큼 모두 담았어요.' : '장바구니에 담았어요.') + '</span> <a href="#cart">장바구니 보기</a></p>';
+      return true;
+    }
+    if (act === 'drop') {
+      c = readCart(); c.splice(Number(at), 1); writeCart(c); render();
+      var top = document.getElementById('carttop'); if (top) top.focus({ preventScroll: true });
+      return true;
+    }
+    if (act === 'buy' || act === 'order') {
+      if (act === 'buy') { var b = chosen(); if (!b) return true; keep('yunnim-buy', JSON.stringify(b)); }
+      else if (routeNow() === 'cart') keep('yunnim-buy', '');
+      if (M.state === 'in' || M.state === 'loading') { location.hash = 'checkout'; return true; }
+      keep('yunnim-back', '#checkout');
+      location.hash = 'login';
+      return true;
+    }
+    if (M.state !== 'in') return false;
+    if (act === 'anew') {
+      var meta = M.user.user_metadata || {};
+      A.form = { name: M.addrs.length ? '' : String(meta.full_name || meta.name || '').slice(0, 30), phone: '', zip: '', road: '', detail: '', main: !M.addrs.length, hand: false }; A.err = ''; A.drop = '';
+      drawAddr('#a-name');
+      return true;
+    }
+    if (act === 'ano') { A.form = null; A.err = ''; drawAddr('[data-act="anew"]'); return true; }
+    if (act === 'afind') { findAddr(); return true; }
+    if (act === 'amain') {
+      el.disabled = true;
+      sb.from('addresses').update({ is_main: true }).eq('id', id).then(function (r) { if (r.error) throw r.error; return addrDown('[data-act="adel"]'); })
+        .catch(function (e) { console.error(e); el.disabled = false; toast('저장하지 못했어요. 잠시 후 다시 해 주세요.'); });
+      return true;
+    }
+    if (act === 'adel') {
+      if (A.drop !== id) { A.drop = id; drawAddr('[data-act="adel"][data-id="' + id + '"]'); return true; }
+      el.disabled = true;
+      var was = M.addrs.filter(function (a) { return a.id === id; })[0], rest = M.addrs.filter(function (a) { return a.id !== id; });
+      sb.from('addresses').delete().eq('id', id).then(function (r) {
+        if (r.error) throw r.error;
+        /* 기본 배송지를 지우면 다음 것이 기본이 돼요 */
+        return was && was.is_main && rest.length ? sb.from('addresses').update({ is_main: true }).eq('id', rest[0].id) : null;
+      }).then(function () { toast('배송지를 지웠어요.'); return addrDown('[data-act="anew"]'); })
+        .catch(function (e) { console.error(e); A.drop = ''; drawAddr(); toast('지우지 못했어요. 잠시 후 다시 해 주세요.'); });
+      return true;
+    }
+    return false;
+  }
+
+  /* 아직 채울 것: 개인정보 보호책임자, 서버 국가, 시행일 2곳, 결제 회사와 반품 방법, 사업자등록번호. 다 채우고 검토한 뒤 TRIAL을 false로 바꿔요. */
   var DOCS = {
     terms: ['이용약관', [
-      ['서비스 내용', '윤님은 여러 쇼핑몰의 상품을 모아 보여주고, 상품을 누르면 해당 쇼핑몰의 판매 페이지로 연결해요.'],
-      ['판매와 결제', '윤님은 상품을 직접 판매하지 않아요. 주문, 결제, 배송, 교환과 환불은 각 쇼핑몰과 이용자 사이에서 이루어져요. 가격과 재고는 쇼핑몰에서 바뀔 수 있으니 구매 전에 판매 페이지에서 확인해 주세요.'],
-      ['제휴와 수수료', '윤님은 제휴 링크를 사용해요. 이용자가 윤님의 링크로 이동해 상품을 구매하면 해당 쇼핑몰에서 수수료를 받아요. 상품이 나오는 화면 위쪽에도 이 내용을 알려요.'],
-      ['회원 가입과 탈퇴', '만 14세 이상이면 구글 계정으로 가입할 수 있어요. 마이페이지에서 언제든 탈퇴할 수 있고, 탈퇴하면 저장한 내용이 지워져요.'],
+      ['서비스 내용', '윤님은 패션, 뷰티 상품을 직접 판매하는 온라인 쇼핑몰이에요.'],
+      ['주문과 결제', '지금은 결제를 준비하고 있어서 주문을 받지 않아요. 결제를 열면 주문 방법, 결제 수단과 결제 회사를 여기에 적어요.'],
+      ['배송, 교환과 환불', '배송비는 3,000원이고, 30,000원 이상 주문하면 무료예요. 상품을 받은 날부터 7일 안에 교환이나 환불을 신청할 수 있어요. 상품이 표시나 광고와 다르면 받은 날부터 3개월 안, 그 사실을 안 날부터 30일 안에 신청할 수 있어요. 신청 방법과 반품 배송비는 결제를 열기 전에 여기에 적어요.'],
+      ['회원 가입과 탈퇴', '만 14세 이상이면 구글 계정으로 가입할 수 있어요. 마이페이지에서 언제든 탈퇴할 수 있고, 탈퇴하면 저장한 내용이 지워져요. 주문 기록은 법에 따라 정해진 기간 동안 보관해요.'],
       ['금지하는 행동', '다른 사람의 계정을 쓰거나, 서비스를 방해하거나, 법을 어기는 목적으로 이용하면 안 돼요.'],
       ['서비스 변경과 중단', '서비스를 바꾸거나 멈춰야 하면 사이트에 미리 알려요. 갑작스러운 장애처럼 미리 알릴 수 없으면 나중에 알려요.'],
       ['약관 변경', '약관을 바꾸면 시행일 7일 전부터 사이트에 알려요. 이용자에게 불리한 변경은 30일 전부터 알려요.'],
@@ -1008,15 +1374,15 @@ html:not([lang=ko]) .menubtn span{font-size:0}
       ['시행일', '정식 시행일은 정해지면 여기에 적어요.']
     ]],
     privacy: ['개인정보처리방침', [
-      ['처리 목적', '회원 확인과 로그인 유지, 찜한 상품·최근 본 상품·관심 브랜드 저장, 문의 응대에만 개인정보를 써요.'],
-      ['처리하는 항목', '구글 로그인으로 받는 정보: 이름, 이메일 주소, 프로필 사진 주소, 구글 계정 식별값. 이용하면서 저장하는 정보: 찜한 상품, 최근 본 상품, 관심 브랜드. 자동으로 생기는 정보: 로그인 시각, 접속 IP 주소, 브라우저 정보.'],
-      ['보유 기간', '회원 탈퇴 때까지 보관하고, 탈퇴하면 바로 지워요. 최근 본 상품은 최신 20개만 남겨요. 회원 기능의 접속 기록은 Supabase에 1일 동안 남아요. 사이트 접속 기록은 Cloudflare에 최대 7일 동안 남아요. 법에서 보관하라고 정한 정보는 그 기간 동안 따로 보관해요.'],
+      ['처리 목적', '회원 확인과 로그인 유지, 찜한 상품·최근 본 상품·관심 브랜드·배송지 저장, 주문과 배송 처리, 문의 응대에만 개인정보를 써요.'],
+      ['처리하는 항목', '구글 로그인으로 받는 정보: 이름, 이메일 주소, 프로필 사진 주소, 구글 계정 식별값. 이용하면서 저장하는 정보: 찜한 상품, 최근 본 상품, 관심 브랜드, 배송지(받는 분 이름, 휴대폰 번호, 주소). 자동으로 생기는 정보: 로그인 시각, 접속 IP 주소, 브라우저 정보.'],
+      ['보유 기간', '회원 탈퇴 때까지 보관하고, 탈퇴하면 바로 지워요. 최근 본 상품은 최신 20개만 남겨요. 회원 기능의 접속 기록은 Supabase에 1일 동안 남아요. 사이트 접속 기록은 Cloudflare에 최대 7일 동안 남아요. 주문을 받기 시작하면 계약, 결제와 상품 공급 기록은 전자상거래법에 따라 5년, 소비자 불만과 분쟁 처리 기록은 3년 동안 따로 보관해요.'],
       ['제3자 제공', '이용자의 개인정보를 다른 곳에 팔거나 제공하지 않아요. 법에 따라 요구받은 경우는 예외예요.'],
       ['처리 위탁과 국외 이전', 'Supabase Pte. Ltd.에 회원 정보 저장과 로그인 처리를, Cloudflare, Inc.에 사이트 운영을 맡겨요. 회원 정보가 저장되는 서버의 국가는 확인 중이고, 확인하면 여기에 적어요. 이전 항목은 위 "처리하는 항목"과 같고, 서비스를 이용할 때 인터넷을 통해 전송돼요. 국외 이전을 원하지 않으면 로그인하지 않고 이용할 수 있어요. 연락처: Supabase privacy@supabase.com, Cloudflare dpo@cloudflare.com. 두 회사는 위 "보유 기간" 동안 정보를 보관해요.'],
       ['파기 방법', '보유 기간이 끝나거나 탈퇴하면 데이터베이스에서 복구할 수 없게 지워요.'],
       ['이용자의 권리', '마이페이지에서 내 정보를 보고, 고치고, 지울 수 있어요. 열람, 정정, 삭제, 처리 정지와 동의 철회는 아래 연락처로도 요청할 수 있어요.'],
       ['만 14세 미만', '만 14세 미만은 가입할 수 없어요. 가입한 사실을 알게 되면 계정과 정보를 지워요.'],
-      ['브라우저에 저장하는 정보', '로그인 유지와 빠른 화면 표시, 언어와 배경 설정을 기억하기 위해 브라우저 저장 공간(localStorage)을 써요. 브라우저 설정에서 지울 수 있고, 지우면 로그아웃돼요. 글꼴과 프로그램 파일을 불러올 때 Google Fonts와 jsDelivr에 접속해요.'],
+      ['브라우저에 저장하는 정보', '로그인 유지와 빠른 화면 표시, 장바구니, 언어와 배경 설정을 기억하기 위해 브라우저 저장 공간(localStorage)을 써요. 브라우저 설정에서 지울 수 있고, 지우면 로그아웃돼요. 글꼴과 프로그램 파일을 불러올 때 Google Fonts와 jsDelivr에, "주소 찾기"를 누르면 카카오 우편번호 서비스에 접속해요.'],
       ['안전하게 지키는 방법', '비밀번호를 받거나 저장하지 않아요. 정보는 암호화해서 주고받고, 회원은 본인 정보에만 접근할 수 있어요.'],
       ['개인정보 보호책임자', '담당자를 정하는 중이에요. 개인정보 문의는 hyewonyun5@gmail.com으로 보내 주세요.'],
       ['피해 구제', '개인정보 침해신고센터 118 (privacy.kisa.or.kr), 개인정보 분쟁조정위원회 1833-6972 (kopico.go.kr)'],
@@ -1024,7 +1390,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     ]]
   };
   /* 약관과 개인정보처리방침의 번역. 위 한국어 내용을 바꾸면 여기도 같이 바꿔 주세요. 기준은 한국어예요. */
-  var DOCS_L = {"en": {"note": "This translation is for reference. The Korean version is the one that applies.", "terms": ["Terms of use", [["About the service", "YUN NIM collects products from many online stores. When you tap a product, we take you to that store’s sales page."], ["Sales and payment", "YUN NIM does not sell products itself. Orders, payment, delivery, exchanges and refunds are between you and each store. Prices and stock can change, so please check the sales page before you buy."], ["Affiliate links and commission", "YUN NIM uses affiliate links. When you go to a store through our link and buy something, we receive a commission from that store. We also say this at the top of the screens that show products."], ["Joining and leaving", "Anyone aged 14 or older can join with a Google account. You can delete your account at any time on My page, and what you saved is erased when you do."], ["What is not allowed", "Do not use someone else’s account, disrupt the service, or use it for anything illegal."], ["Changes and interruptions", "If we need to change or stop the service, we will post a notice on the site beforehand. If we cannot, as with a sudden outage, we will post it afterwards."], ["Changes to these terms", "We post changes to these terms at least 7 days before they take effect, or 30 days before if a change is unfavorable to you."], ["Contact", "YUN NIM · CEO YUN HYE WON · hyewonyun5@gmail.com"], ["Effective date", "The official effective date will be posted here once it is set."]]], "privacy": ["Privacy policy", [["Why we use your data", "We use personal data only to identify members and keep them logged in, to save your saved items, recently viewed items and favorite brands, and to answer inquiries."], ["What we process", "From Google login: name, email address, profile photo address and Google account identifier. Saved as you use the site: saved items, recently viewed items, favorite brands. Created automatically: login time, IP address and browser information."], ["How long we keep it", "We keep it until you delete your account, then erase it right away. Only the latest 20 recently viewed items are kept. Access logs for member features stay at Supabase for 1 day. Site access logs stay at Cloudflare for up to 7 days. Information the law requires us to keep is stored separately for the required period."], ["Sharing with third parties", "We do not sell or give your personal data to anyone, except when required by law."], ["Processors and transfer abroad", "Supabase Pte. Ltd. stores member data and handles login, and Cloudflare, Inc. runs the site. We are confirming the country of the server that stores member data and will post it here. The items transferred are the same as in “What we process” above, sent over the internet when you use the service. If you do not want your data transferred abroad, you can use the site without logging in. Contact: Supabase privacy@supabase.com, Cloudflare dpo@cloudflare.com. Both companies keep the data for the period in “How long we keep it” above."], ["How we delete it", "When the retention period ends or you delete your account, we erase the data from the database so that it cannot be recovered."], ["Your rights", "You can view, correct and delete your information on My page. You can also use the contact below to ask for access, correction, deletion or a stop to processing, or to withdraw consent."], ["Under 14", "Children under 14 cannot join. If we learn that one has joined, we delete the account and data."], ["Stored in your browser", "We use browser storage (localStorage) to keep you logged in, show pages quickly, and remember your language and background settings. You can clear it in your browser settings, which logs you out. Loading fonts and program files connects to Google Fonts and jsDelivr."], ["How we protect it", "We do not receive or store passwords. Data is encrypted in transit, and members can access only their own information."], ["Privacy officer", "We are still appointing one. Please send privacy inquiries to hyewonyun5@gmail.com."], ["Getting help", "In Korea: Personal Information Infringement Report Center 118 (privacy.kisa.or.kr), Personal Information Dispute Mediation Committee 1833-6972 (kopico.go.kr)"], ["Changes and effective date", "We will post any changes on the site. The official effective date will be posted here once it is set."]]]}, "zh": {"note": "本译文仅供参考，以韩文版本为准。", "terms": ["使用条款", [["服务内容", "YUN NIM 汇集多家商城的商品，点击商品后会跳转到该商城的销售页面。"], ["销售与付款", "YUN NIM 不直接销售商品。订购、付款、配送、换货与退款均由各商城与用户之间进行。价格和库存可能变动，购买前请在销售页面确认。"], ["联盟链接与佣金", "YUN NIM 使用联盟链接。用户通过 YUN NIM 的链接前往并购买商品时，我们会从该商城获得佣金。显示商品的页面上方也会说明这一点。"], ["注册与注销", "年满 14 周岁即可使用 Google 账号注册。可随时在“我的页面”注销，注销后保存的内容将被删除。"], ["禁止行为", "不得使用他人账号、妨碍服务，或将服务用于违法目的。"], ["服务的变更与中断", "如需变更或暂停服务，我们会提前在网站上通知。如遇突发故障等无法提前通知的情况，将在事后通知。"], ["条款变更", "条款变更时，我们会在生效日前至少 7 天在网站上通知；对用户不利的变更至少提前 30 天通知。"], ["联系方式", "YUN NIM · 代表 YUN HYE WON · hyewonyun5@gmail.com"], ["生效日期", "正式生效日期确定后将在此注明。"]]], "privacy": ["隐私政策", [["处理目的", "个人信息仅用于会员确认与保持登录，保存收藏商品、最近浏览和关注的品牌，以及回复咨询。"], ["处理的项目", "通过 Google 登录获取：姓名、电子邮箱、头像地址、Google 账号识别值。使用过程中保存：收藏商品、最近浏览、关注的品牌。自动生成：登录时间、访问 IP 地址、浏览器信息。"], ["保存期限", "保存至会员注销为止，注销后立即删除。最近浏览仅保留最新 20 件。会员功能的访问记录在 Supabase 保留 1 天，网站访问记录在 Cloudflare 最多保留 7 天。法律要求保存的信息将按规定期限另行保存。"], ["向第三方提供", "我们不会出售或向他人提供用户的个人信息，法律要求的情况除外。"], ["委托处理与境外传输", "会员信息的存储与登录处理委托 Supabase Pte. Ltd.，网站运营委托 Cloudflare, Inc.。存储会员信息的服务器所在国家正在确认中，确认后将在此注明。传输项目与上方“处理的项目”相同，在使用服务时通过互联网传输。如不希望信息传输至境外，可不登录使用。联系方式：Supabase privacy@supabase.com，Cloudflare dpo@cloudflare.com。两家公司在上方“保存期限”内保存信息。"], ["销毁方法", "保存期限结束或注销后，将从数据库中删除，且无法恢复。"], ["用户的权利", "可在“我的页面”查看、更正和删除自己的信息。也可通过下方联系方式申请查阅、更正、删除、停止处理或撤回同意。"], ["未满 14 周岁", "未满 14 周岁者不能注册。如发现已注册，将删除其账号和信息。"], ["保存在浏览器中的信息", "为保持登录、快速显示页面以及记住语言和背景设置，我们使用浏览器存储空间（localStorage）。可在浏览器设置中清除，清除后将退出登录。加载字体和程序文件时会连接 Google Fonts 和 jsDelivr。"], ["安全措施", "我们不接收也不保存密码。信息经加密传输，会员只能访问本人的信息。"], ["个人信息保护负责人", "正在确定负责人。个人信息相关咨询请发送至 hyewonyun5@gmail.com。"], ["权益救济", "韩国：个人信息侵害举报中心 118 (privacy.kisa.or.kr)，个人信息纠纷调解委员会 1833-6972 (kopico.go.kr)"], ["变更与生效日期", "内容变更时将在网站上通知。正式生效日期确定后将在此注明。"]]]}, "ja": {"note": "この翻訳は参考用です。韓国語版が優先されます。", "terms": ["利用規約", [["サービスの内容", "YUN NIMはいろいろなショップの商品を集めて紹介し、商品を押すとそのショップの販売ページへご案内します。"], ["販売とお支払い", "YUN NIMは商品を直接販売していません。注文、お支払い、配送、交換・返金は、各ショップとお客様の間で行われます。価格や在庫は変わることがあるため、購入前に販売ページでご確認ください。"], ["アフィリエイトと手数料", "YUN NIMはアフィリエイトリンクを使用しています。YUN NIMのリンクから移動して商品を購入すると、そのショップから手数料を受け取ります。商品が表示される画面の上部でもお知らせしています。"], ["会員登録と退会", "満14歳以上であればGoogleアカウントで登録できます。マイページからいつでも退会でき、退会すると保存した内容は削除されます。"], ["禁止事項", "他人のアカウントの使用、サービスの妨害、法律に反する目的での利用は禁止します。"], ["サービスの変更と中断", "サービスを変更または停止する場合は、事前にサイトでお知らせします。突然の障害など事前にお知らせできない場合は、後からお知らせします。"], ["規約の変更", "規約を変更する場合は、施行日の7日前までにサイトでお知らせします。お客様に不利な変更は30日前までにお知らせします。"], ["お問い合わせ", "YUN NIM · 代表 YUN HYE WON · hyewonyun5@gmail.com"], ["施行日", "正式な施行日は、決まり次第ここに記載します。"]]], "privacy": ["プライバシーポリシー", [["利用目的", "個人情報は、会員の確認とログインの維持、お気に入り・最近見た商品・お気に入りブランドの保存、お問い合わせへの対応にのみ利用します。"], ["取り扱う項目", "Googleログインで受け取る情報：氏名、メールアドレス、プロフィール写真のアドレス、Googleアカウントの識別値。利用中に保存する情報：お気に入り、最近見た商品、お気に入りブランド。自動的に生成される情報：ログイン時刻、接続IPアドレス、ブラウザ情報。"], ["保有期間", "退会まで保管し、退会するとすぐに削除します。最近見た商品は最新20件のみ残します。会員機能の接続記録はSupabaseに1日間、サイトの接続記録はCloudflareに最大7日間残ります。法律で保管が定められた情報は、その期間だけ別に保管します。"], ["第三者への提供", "お客様の個人情報を販売したり他者に提供したりしません。法律に基づいて求められた場合は例外です。"], ["委託と国外移転", "会員情報の保存とログイン処理をSupabase Pte. Ltd.に、サイトの運営をCloudflare, Inc.に委託しています。会員情報を保存するサーバーの国は確認中で、確認でき次第ここに記載します。移転する項目は上の「取り扱う項目」と同じで、サービスの利用時にインターネットを通じて送信されます。国外移転を希望しない場合は、ログインせずに利用できます。連絡先：Supabase privacy@supabase.com、Cloudflare dpo@cloudflare.com。両社は上の「保有期間」の間、情報を保管します。"], ["破棄の方法", "保有期間が終わるか退会すると、データベースから復元できないように削除します。"], ["お客様の権利", "マイページで自分の情報を確認、修正、削除できます。閲覧、訂正、削除、処理の停止、同意の撤回は、下の連絡先でも受け付けます。"], ["満14歳未満", "満14歳未満の方は登録できません。登録が判明した場合は、アカウントと情報を削除します。"], ["ブラウザに保存する情報", "ログインの維持、画面の素早い表示、言語と背景の設定の記憶のために、ブラウザの保存領域（localStorage）を使います。ブラウザの設定で削除でき、削除するとログアウトされます。フォントやプログラムファイルの読み込み時にGoogle FontsとjsDelivrに接続します。"], ["安全管理", "パスワードを受け取ったり保存したりしません。情報は暗号化して送受信し、会員は本人の情報にのみアクセスできます。"], ["個人情報保護責任者", "担当者を決めているところです。個人情報に関するお問い合わせは hyewonyun5@gmail.com までお送りください。"], ["被害の救済", "韓国：個人情報侵害申告センター 118 (privacy.kisa.or.kr)、個人情報紛争調停委員会 1833-6972 (kopico.go.kr)"], ["変更と施行日", "内容を変更する場合はサイトでお知らせします。正式な施行日は、決まり次第ここに記載します。"]]]}};
+  var DOCS_L = {"en": {"note": "This translation is for reference. The Korean version is the one that applies.", "terms": ["Terms of use", [["About the service", "YUN NIM is an online store that sells fashion and beauty products directly."], ["Orders and payment", "We are still setting up payment, so we are not taking orders yet. When payment opens, we will post how to order, the payment methods and the payment company here."], ["Delivery, exchanges and refunds", "Shipping is ₩3,000, or free for orders of ₩30,000 or more. You can request an exchange or refund within 7 days of receiving the product. If the product differs from its description or advertising, you can request one within 3 months of receiving it and within 30 days of learning of the difference. We will post how to apply and the return shipping cost here before payment opens."], ["Joining and leaving", "Anyone aged 14 or older can join with a Google account. You can delete your account at any time on My page, and what you saved is erased when you do. Order records are kept for the period the law requires."], ["What is not allowed", "Do not use someone else’s account, disrupt the service, or use it for anything illegal."], ["Changes and interruptions", "If we need to change or stop the service, we will post a notice on the site beforehand. If we cannot, as with a sudden outage, we will post it afterwards."], ["Changes to these terms", "We post changes to these terms at least 7 days before they take effect, or 30 days before if a change is unfavorable to you."], ["Contact", "YUN NIM · CEO YUN HYE WON · hyewonyun5@gmail.com"], ["Effective date", "The official effective date will be posted here once it is set."]]], "privacy": ["Privacy policy", [["Why we use your data", "We use personal data only to identify members and keep them logged in, to save your saved items, recently viewed items, favorite brands and delivery addresses, to process orders and deliveries, and to answer inquiries."], ["What we process", "From Google login: name, email address, profile photo address and Google account identifier. Saved as you use the site: saved items, recently viewed items, favorite brands, delivery addresses (recipient name, mobile number, address). Created automatically: login time, IP address and browser information."], ["How long we keep it", "We keep it until you delete your account, then erase it right away. Only the latest 20 recently viewed items are kept. Access logs for member features stay at Supabase for 1 day. Site access logs stay at Cloudflare for up to 7 days. Once we start taking orders, records of contracts, payment and supply are stored separately for 5 years, and records of complaints and disputes for 3 years, under the Korean E-Commerce Act."], ["Sharing with third parties", "We do not sell or give your personal data to anyone, except when required by law."], ["Processors and transfer abroad", "Supabase Pte. Ltd. stores member data and handles login, and Cloudflare, Inc. runs the site. We are confirming the country of the server that stores member data and will post it here. The items transferred are the same as in “What we process” above, sent over the internet when you use the service. If you do not want your data transferred abroad, you can use the site without logging in. Contact: Supabase privacy@supabase.com, Cloudflare dpo@cloudflare.com. Both companies keep the data for the period in “How long we keep it” above."], ["How we delete it", "When the retention period ends or you delete your account, we erase the data from the database so that it cannot be recovered."], ["Your rights", "You can view, correct and delete your information on My page. You can also use the contact below to ask for access, correction, deletion or a stop to processing, or to withdraw consent."], ["Under 14", "Children under 14 cannot join. If we learn that one has joined, we delete the account and data."], ["Stored in your browser", "We use browser storage (localStorage) to keep you logged in, show pages quickly, and remember your cart, language and background settings. You can clear it in your browser settings, which logs you out. Loading fonts and program files connects to Google Fonts and jsDelivr, and “Find address” connects to the Kakao postcode service."], ["How we protect it", "We do not receive or store passwords. Data is encrypted in transit, and members can access only their own information."], ["Privacy officer", "We are still appointing one. Please send privacy inquiries to hyewonyun5@gmail.com."], ["Getting help", "In Korea: Personal Information Infringement Report Center 118 (privacy.kisa.or.kr), Personal Information Dispute Mediation Committee 1833-6972 (kopico.go.kr)"], ["Changes and effective date", "We will post any changes on the site. The official effective date will be posted here once it is set."]]]}, "zh": {"note": "本译文仅供参考，以韩文版本为准。", "terms": ["使用条款", [["服务内容", "YUN NIM 是直接销售时尚与美妆商品的网上商店。"], ["订购与付款", "目前正在准备付款功能，暂不接受订单。开放付款后，将在此说明订购方法、付款方式和支付公司。"], ["配送、换货与退款", "运费为 ₩3,000，订单满 ₩30,000 免运费。收到商品之日起 7 天内可申请换货或退款。商品与标示或广告不符时，可在收到之日起 3 个月内、且知悉该事实之日起 30 天内申请。申请方法和退货运费将在开放付款前在此说明。"], ["注册与注销", "年满 14 周岁即可使用 Google 账号注册。可随时在“我的页面”注销，注销后保存的内容将被删除。订单记录将按法律规定的期限保存。"], ["禁止行为", "不得使用他人账号、妨碍服务，或将服务用于违法目的。"], ["服务的变更与中断", "如需变更或暂停服务，我们会提前在网站上通知。如遇突发故障等无法提前通知的情况，将在事后通知。"], ["条款变更", "条款变更时，我们会在生效日前至少 7 天在网站上通知；对用户不利的变更至少提前 30 天通知。"], ["联系方式", "YUN NIM · 代表 YUN HYE WON · hyewonyun5@gmail.com"], ["生效日期", "正式生效日期确定后将在此注明。"]]], "privacy": ["隐私政策", [["处理目的", "个人信息仅用于会员确认与保持登录，保存收藏商品、最近浏览、关注的品牌和收货地址，处理订单与配送，以及回复咨询。"], ["处理的项目", "通过 Google 登录获取：姓名、电子邮箱、头像地址、Google 账号识别值。使用过程中保存：收藏商品、最近浏览、关注的品牌、收货地址（收件人姓名、手机号码、地址）。自动生成：登录时间、访问 IP 地址、浏览器信息。"], ["保存期限", "保存至会员注销为止，注销后立即删除。最近浏览仅保留最新 20 件。会员功能的访问记录在 Supabase 保留 1 天，网站访问记录在 Cloudflare 最多保留 7 天。开始接受订单后，合同、付款和商品供应记录将依据韩国《电子商务法》另行保存 5 年，消费者投诉与纠纷处理记录保存 3 年。"], ["向第三方提供", "我们不会出售或向他人提供用户的个人信息，法律要求的情况除外。"], ["委托处理与境外传输", "会员信息的存储与登录处理委托 Supabase Pte. Ltd.，网站运营委托 Cloudflare, Inc.。存储会员信息的服务器所在国家正在确认中，确认后将在此注明。传输项目与上方“处理的项目”相同，在使用服务时通过互联网传输。如不希望信息传输至境外，可不登录使用。联系方式：Supabase privacy@supabase.com，Cloudflare dpo@cloudflare.com。两家公司在上方“保存期限”内保存信息。"], ["销毁方法", "保存期限结束或注销后，将从数据库中删除，且无法恢复。"], ["用户的权利", "可在“我的页面”查看、更正和删除自己的信息。也可通过下方联系方式申请查阅、更正、删除、停止处理或撤回同意。"], ["未满 14 周岁", "未满 14 周岁者不能注册。如发现已注册，将删除其账号和信息。"], ["保存在浏览器中的信息", "为保持登录、快速显示页面以及记住购物车、语言和背景设置，我们使用浏览器存储空间（localStorage）。可在浏览器设置中清除，清除后将退出登录。加载字体和程序文件时会连接 Google Fonts 和 jsDelivr，点击“查找地址”时会连接 Kakao 邮政编码服务。"], ["安全措施", "我们不接收也不保存密码。信息经加密传输，会员只能访问本人的信息。"], ["个人信息保护负责人", "正在确定负责人。个人信息相关咨询请发送至 hyewonyun5@gmail.com。"], ["权益救济", "韩国：个人信息侵害举报中心 118 (privacy.kisa.or.kr)，个人信息纠纷调解委员会 1833-6972 (kopico.go.kr)"], ["变更与生效日期", "内容变更时将在网站上通知。正式生效日期确定后将在此注明。"]]]}, "ja": {"note": "この翻訳は参考用です。韓国語版が優先されます。", "terms": ["利用規約", [["サービスの内容", "YUN NIMは、ファッションとビューティー商品を直接販売するオンラインショップです。"], ["注文とお支払い", "現在お支払い機能を準備中のため、注文を受け付けていません。開始時に、注文方法、お支払い方法と決済会社をここに記載します。"], ["配送、交換・返金", "送料は₩3,000で、₩30,000以上のご注文は無料です。商品を受け取った日から7日以内に交換や返金を申請できます。商品が表示や広告と異なる場合は、受け取った日から3か月以内、その事実を知った日から30日以内に申請できます。申請方法と返品送料は、お支払い開始前にここに記載します。"], ["会員登録と退会", "満14歳以上であればGoogleアカウントで登録できます。マイページからいつでも退会でき、退会すると保存した内容は削除されます。注文記録は法律で定められた期間保管します。"], ["禁止事項", "他人のアカウントの使用、サービスの妨害、法律に反する目的での利用は禁止します。"], ["サービスの変更と中断", "サービスを変更または停止する場合は、事前にサイトでお知らせします。突然の障害など事前にお知らせできない場合は、後からお知らせします。"], ["規約の変更", "規約を変更する場合は、施行日の7日前までにサイトでお知らせします。お客様に不利な変更は30日前までにお知らせします。"], ["お問い合わせ", "YUN NIM · 代表 YUN HYE WON · hyewonyun5@gmail.com"], ["施行日", "正式な施行日は、決まり次第ここに記載します。"]]], "privacy": ["プライバシーポリシー", [["利用目的", "個人情報は、会員の確認とログインの維持、お気に入り・最近見た商品・お気に入りブランド・お届け先の保存、注文と配送の処理、お問い合わせへの対応にのみ利用します。"], ["取り扱う項目", "Googleログインで受け取る情報：氏名、メールアドレス、プロフィール写真のアドレス、Googleアカウントの識別値。利用中に保存する情報：お気に入り、最近見た商品、お気に入りブランド、お届け先（受取人名、携帯電話番号、住所）。自動的に生成される情報：ログイン時刻、接続IPアドレス、ブラウザ情報。"], ["保有期間", "退会まで保管し、退会するとすぐに削除します。最近見た商品は最新20件のみ残します。会員機能の接続記録はSupabaseに1日間、サイトの接続記録はCloudflareに最大7日間残ります。注文の受付を始めると、契約・お支払い・商品供給の記録は韓国の電子商取引法に基づき5年間、苦情や紛争処理の記録は3年間、別に保管します。"], ["第三者への提供", "お客様の個人情報を販売したり他者に提供したりしません。法律に基づいて求められた場合は例外です。"], ["委託と国外移転", "会員情報の保存とログイン処理をSupabase Pte. Ltd.に、サイトの運営をCloudflare, Inc.に委託しています。会員情報を保存するサーバーの国は確認中で、確認でき次第ここに記載します。移転する項目は上の「取り扱う項目」と同じで、サービスの利用時にインターネットを通じて送信されます。国外移転を希望しない場合は、ログインせずに利用できます。連絡先：Supabase privacy@supabase.com、Cloudflare dpo@cloudflare.com。両社は上の「保有期間」の間、情報を保管します。"], ["破棄の方法", "保有期間が終わるか退会すると、データベースから復元できないように削除します。"], ["お客様の権利", "マイページで自分の情報を確認、修正、削除できます。閲覧、訂正、削除、処理の停止、同意の撤回は、下の連絡先でも受け付けます。"], ["満14歳未満", "満14歳未満の方は登録できません。登録が判明した場合は、アカウントと情報を削除します。"], ["ブラウザに保存する情報", "ログインの維持、画面の素早い表示、カート、言語と背景の設定の記憶のために、ブラウザの保存領域（localStorage）を使います。ブラウザの設定で削除でき、削除するとログアウトされます。フォントやプログラムファイルの読み込み時にGoogle FontsとjsDelivrに、「住所を検索」を押すとKakao郵便番号サービスに接続します。"], ["安全管理", "パスワードを受け取ったり保存したりしません。情報は暗号化して送受信し、会員は本人の情報にのみアクセスできます。"], ["個人情報保護責任者", "担当者を決めているところです。個人情報に関するお問い合わせは hyewonyun5@gmail.com までお送りください。"], ["被害の救済", "韓国：個人情報侵害申告センター 118 (privacy.kisa.or.kr)、個人情報紛争調停委員会 1833-6972 (kopico.go.kr)"], ["変更と施行日", "内容を変更する場合はサイトでお知らせします。正式な施行日は、決まり次第ここに記載します。"]]]}};
   function viewDoc(key) {
     var T = DOCS_L[lang], d = T ? T[key] : DOCS[key];
     return '<main class="wrap doc"><h1 class="hd">' + d[0] + '</h1>' + (T ? '<p class="note">' + T.note + ' <button type="button" class="more" translate="no" data-act="korean">한국어로 보기</button></p>' : '') + (TRIAL ? '<p class="note"><b>시범 운영 중이에요.</b> 일부 내용은 아직 정하는 중이고, 확정되면 이 화면에 알려요.</p>' : '') +
@@ -1078,12 +1444,6 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     }
     return false;
   }
-  /* 구매처로 이동한 상품을 최근 본 상품에 남겨요 (휠 클릭으로 새 탭을 열어도) */
-  function seen(e) { var a = e.target.closest && e.target.closest('a.card[data-id], a.adlink[data-id]'); if (a && (e.type === 'click' || e.button === 1)) addRecent(a.getAttribute('data-id')); }
-  document.addEventListener('click', seen);
-  document.addEventListener('auxclick', seen);
-
-
   /* ==== 뒤에 깔리는 흐릿한 풍경 ==== */
   // 매장마다 풍경이 다르고(VIEWS), 계절마다 날리는 것과 땅 색이 달라요(THEMES)
   // 계절: 3~5월 봄, 6~8월 여름, 9~11월 가을, 12~2월 겨울
@@ -1184,8 +1544,6 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "뷰티": ["Beauty", "美妆", "ビューティー"],
     "로그인": ["Log in", "登录", "ログイン"],
     "메뉴": ["Menu", "菜单", "メニュー"],
-    "광고": ["Ad", "广告", "広告"],
-    "윤님의 상품 링크로 구매하면 윤님이 쇼핑몰에서 수수료를 받아요.": ["When you buy through our links, YUN NIM earns a commission from the store.", "通过 YUN NIM 的商品链接购买时，YUN NIM 会从商城获得佣金。", "YUN NIMの商品リンクから購入すると、YUN NIMがショップから手数料を受け取ります。"],
     "신상품": ["New", "新品", "新着"],
     "전체": ["All", "全部", "すべて"],
     "스킨케어": ["Skincare", "护肤", "スキンケア"],
@@ -1220,7 +1578,6 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "새로 올라온 상품": ["New arrivals", "最新上架", "新着アイテム"],
     "인기 상품": ["Popular", "热门商品", "人気アイテム"],
     "더보기 →": ["See more →", "查看更多 →", "もっと見る →"],
-    "구매처로 이동 →": ["Go to store →", "前往购买 →", "ショップへ →"],
     "피부 타입별 모아보기": ["Shop by skin type", "按肤质选购", "肌タイプで選ぶ"],
     "내 피부 타입을 고르면 맞춰 나온 제품만 모아 보여줘요": ["Pick your skin type to see products made for it", "选择你的肤质，只显示相应的产品", "肌タイプを選ぶと、合わせて作られた商品だけを表示します"],
     "건성": ["Dry", "干性", "乾燥肌"],
@@ -1233,11 +1590,6 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "자극에 예민한 편": ["Reacts easily", "容易受刺激", "刺激を受けやすい"],
     "이용 방법": ["How it works", "使用方法", "ご利用方法"],
     "마음에 드는 제품 고르기": ["Pick what you like", "挑选喜欢的产品", "気に入った商品を選ぶ"],
-    "종류와 피부 타입으로 골라서 여러 쇼핑몰의 화장품을 한눈에 볼 수 있어요.": ["Filter by type and skin type to see beauty products from many stores at a glance.", "按种类和肤质筛选，一览多家商城的美妆产品。", "種類や肌タイプで絞り込んで、いろいろなショップのコスメを一度に見られます。"],
-    "누르면 판매 페이지로": ["Tap to visit the store", "点击前往销售页面", "押すと販売ページへ"],
-    "상품을 누르면 해당 브랜드 쇼핑몰의 판매 페이지가 새 탭으로 열려요.": ["Tap a product and the brand's store page opens in a new tab.", "点击商品后，会在新标签页打开该品牌商城的销售页面。", "商品を押すと、ブランドショップの販売ページが新しいタブで開きます。"],
-    "결제는 해당 쇼핑몰에서": ["Pay at the store", "在对应商城付款", "お支払いは各ショップで"],
-    "결제, 배송, 교환·환불은 각 쇼핑몰에서 진행돼요. 윤님의 상품 링크로 구매하면 윤님이 쇼핑몰에서 수수료를 받아요.": ["Payment, delivery, exchanges and refunds are handled by each store. When you buy through our links, YUN NIM earns a commission from the store.", "付款、配送、换货与退款由各商城处理。通过 YUN NIM 的商品链接购买时，YUN NIM 会从商城获得佣金。", "お支払い、配送、交換・返金は各ショップで行われます。YUN NIMの商品リンクから購入すると、YUN NIMがショップから手数料を受け取ります。"],
     "대표이사 윤혜원 (YUN HYE WON)": ["CEO YUN HYE WON", "代表 YUN HYE WON", "代表 YUN HYE WON"],
     "전화": ["Phone", "电话", "電話"],
     "이메일": ["Email", "邮箱", "メール"],
@@ -1250,7 +1602,6 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "검색 결과": ["Search results", "搜索结果", "検索結果"],
     "상품 검색": ["Search products", "搜索商品", "商品検索"],
     "화장품, 브랜드 검색": ["Search beauty or brand", "搜索美妆、品牌", "コスメ・ブランドを検索"],
-    "광고 안내": ["Ad notice", "广告说明", "広告のご案内"],
     "기획전": ["Features", "专题", "特集"],
     "다음 기획전": ["Next feature", "下一个专题", "次の特集"],
     "이전 기획전": ["Previous feature", "上一个专题", "前の特集"],
@@ -1348,7 +1699,6 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "컴퓨터": ["Computers", "电脑", "パソコン"],
     "충전": ["Charging", "充电", "充電"],
     "윤님 패션, 문을 열었어요": ["YUN NIM Fashion is open", "YUN NIM 时尚开业了", "YUN NIM ファッション、オープン"],
-    "여러 쇼핑몰의 옷을 한곳에서 고르고, 마음에 들면 바로 구매처로 가세요.": ["Pick clothes from many stores in one place, then go straight to the seller.", "在一处挑选多家商城的服装，喜欢就直接前往购买。", "いろいろなショップの服をまとめて選んで、気に入ったらそのままショップへ。"],
     "패션 매장 들어가기": ["Enter Fashion", "进入时尚店", "ファッションへ"],
     "윤님 뷰티도 열었어요": ["YUN NIM Beauty is open too", "YUN NIM 美妆也开业了", "YUN NIM ビューティーもオープン"],
     "스킨케어부터 향수까지, 내 피부 타입에 맞는 제품을 골라 보세요.": ["From skincare to fragrance, find what suits your skin type.", "从护肤到香水，挑选适合自己肤质的产品。", "スキンケアから香水まで、肌タイプに合う商品を選んでみてください。"],
@@ -1370,7 +1720,6 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "추천 상품 고르기": ["Choose a pick", "选择推荐商品", "おすすめ商品を選ぶ"],
     "불러오는 중": ["Loading", "加载中", "読み込み中"],
     "상품 준비 중": ["Products coming soon", "商品准备中", "商品準備中"],
-    "가격은 구매처에서 확인": ["See price at store", "价格请在商城查看", "価格はショップで確認"],
     "상품을 불러오는 중이에요…": ["Loading products…", "正在加载商品…", "商品を読み込んでいます…"],
     "상품을 불러오지 못했어요. 잠시 후 새로고침해 주세요.": ["Could not load products. Please refresh in a moment.", "无法加载商品，请稍后刷新。", "商品を読み込めませんでした。しばらくしてから再読み込みしてください。"],
     "아직 등록된 상품이 없어요.": ["No products yet.", "还没有商品。", "まだ商品がありません。"],
@@ -1386,10 +1735,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "오래 쓴 듯 자연스럽게": ["Naturally worn-in", "自然做旧", "使い込んだように自然に"],
     "자유롭고 눈에 띄게": ["Free and bold", "自由醒目", "自由に目立つ"],
     "마음에 드는 옷 고르기": ["Pick clothes you like", "挑选喜欢的服装", "気に入った服を選ぶ"],
-    "종류와 브랜드로 골라서 여러 쇼핑몰의 옷을 한눈에 볼 수 있어요.": ["Filter by type and brand to see clothes from many stores at a glance.", "按种类和品牌筛选，一览多家商城的服装。", "種類やブランドで絞り込んで、いろいろなショップの服を一度に見られます。"],
     "마음에 드는 상품 고르기": ["Pick a product you like", "挑选喜欢的商品", "気に入った商品を選ぶ"],
-    "매장별로 나눠서 여러 쇼핑몰의 상품을 한눈에 볼 수 있어요.": ["See products from many stores at a glance, sorted by store.", "按店铺分类，一览多家商城的商品。", "ショップ別に分けて、いろいろなショップの商品を一度に見られます。"],
-    "누르면 판매처가 새 탭으로 열려요": ["Tap to open the store in a new tab", "点击后在新标签页打开商城", "押すとショップが新しいタブで開きます"],
     "눈 멈추기": ["Pause the snow", "暂停下雪", "雪を止める"],
     "눈 내리기": ["Let it snow", "开始下雪", "雪を降らせる"],
     "꽃잎 멈추기": ["Pause the petals", "暂停花瓣", "花びらを止める"],
@@ -1398,7 +1744,6 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "물방울 띄우기": ["Float bubbles", "升起水泡", "水の泡を浮かべる"],
     "낙엽 멈추기": ["Pause the leaves", "暂停落叶", "落ち葉を止める"],
     "낙엽 날리기": ["Let leaves fall", "飘落树叶", "落ち葉を舞わせる"],
-    "마음에 드는 상품을 저장해 두고, 어느 기기에서든 다시 볼 수 있어요.": ["Save what you like and see it again on any device.", "收藏喜欢的商品，在任何设备上都能再次查看。", "気に入った商品を保存して、どの端末からでも見られます。"],
     "시범 운영 중이에요.": ["This is a trial run.", "目前为试运营。", "試験運営中です。"],
     "일부 계정은 아직 로그인이 안 될 수 있어요.": ["Some accounts may not be able to log in yet.", "部分账号可能暂时无法登录。", "一部のアカウントはまだログインできない場合があります。"],
     "지금 앱에서는 구글 로그인이 막혀 있어요.": ["Google login is blocked inside this app.", "此应用内无法使用 Google 登录。", "このアプリ内ではGoogleログインが使えません。"],
@@ -1422,7 +1767,6 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "아직 찜한 상품이 없어요.": ["No saved items yet.", "还没有收藏的商品。", "まだお気に入りがありません。"],
     "상품 둘러보기": ["Browse products", "浏览商品", "商品を見る"],
     "최근 본 상품": ["Recently viewed", "最近浏览", "最近見た商品"],
-    "구매처로 이동했던 상품이에요": ["Products you opened at the store", "曾前往商城查看的商品", "ショップへ移動した商品です"],
     "기록 지우기": ["Clear history", "清除记录", "履歴を消す"],
     "최근 본 상품이 없어요.": ["Nothing viewed recently.", "没有最近浏览的商品。", "最近見た商品がありません。"],
     "관심 브랜드": ["Favorite brands", "关注的品牌", "お気に入りブランド"],
@@ -1430,8 +1774,6 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "관심 브랜드 고르기": ["Choose favorite brands", "选择关注的品牌", "お気に入りブランドを選ぶ"],
     "아직 등록된 브랜드가 없어요.": ["No brands yet.", "还没有品牌。", "まだブランドがありません。"],
     "회원 탈퇴": ["Delete account", "注销账号", "退会"],
-    "찜, 최근 본 상품, 관심 브랜드와 계정이 모두 지워지고 되돌릴 수 없어요.": ["Your saved items, history, brands and account will all be deleted. This cannot be undone.", "收藏、最近浏览、关注的品牌和账号将全部删除，且无法恢复。", "お気に入り、最近見た商品、ブランド、アカウントがすべて削除され、元に戻せません。"],
-    "탈퇴하면 저장한 내용이 모두 지워져요.": ["Deleting your account erases everything you saved.", "注销后，已保存的内容将全部删除。", "退会すると保存した内容がすべて消えます。"],
     "취소": ["Cancel", "取消", "キャンセル"],
     "탈퇴하고 모두 지우기": ["Delete everything", "注销并全部删除", "退会してすべて消す"],
     "로그인을 취소했어요.": ["Login canceled.", "已取消登录。", "ログインをキャンセルしました。"],
@@ -1443,7 +1785,116 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     "로그아웃했어요.": ["Logged out.", "已退出登录。", "ログアウトしました。"],
     "탈퇴했어요. 저장한 내용을 모두 지웠어요.": ["Your account and saved data were deleted.", "已注销，保存的内容已全部删除。", "退会しました。保存した内容をすべて削除しました。"],
     "탈퇴하지 못했어요. 잠시 후 다시 해 주세요.": ["Could not delete your account. Please try again in a moment.", "注销失败，请稍后重试。", "退会できませんでした。しばらくしてからお試しください。"],
-    "일부 내용은 아직 정하는 중이고, 확정되면 이 화면에 알려요.": ["Some details are still being decided and will be posted here once final.", "部分内容仍在确定中，确定后将在此页面公布。", "一部の内容はまだ検討中で、決まり次第この画面でお知らせします。"]
+    "일부 내용은 아직 정하는 중이고, 확정되면 이 화면에 알려요.": ["Some details are still being decided and will be posted here once final.", "部分内容仍在确定中，确定后将在此页面公布。", "一部の内容はまだ検討中で、決まり次第この画面でお知らせします。"],
+    "장바구니": ["Cart", "购物车", "カート"],
+    "추천 상품": ["Recommended", "推荐商品", "おすすめ商品"],
+    "윤님이 직접 골라서 보내 드려요.": ["Picked and shipped by YUN NIM.", "由 YUN NIM 亲自挑选并发货。", "YUN NIMが選んで直接お届けします。"],
+    "마음에 드는 옷을 고르고, 한 번에 주문하세요.": ["Pick the clothes you like and order them all at once.", "挑选喜欢的衣服，一次下单。", "気に入った服を選んで、まとめて注文しましょう。"],
+    "매장별로 나눠서 상품을 한눈에 볼 수 있어요.": ["See products at a glance, sorted by shop.", "按店铺分类，一览所有商品。", "ショップごとに商品を一目で見られます。"],
+    "종류와 브랜드로 골라서 옷을 한눈에 볼 수 있어요.": ["Filter clothes by type and brand at a glance.", "按种类和品牌筛选，一览服装。", "種類やブランドで絞り込んで服を見られます。"],
+    "종류와 피부 타입으로 골라서 화장품을 한눈에 볼 수 있어요.": ["Filter beauty products by type and skin type.", "按种类和肤质筛选美妆产品。", "種類や肌タイプでコスメを絞り込めます。"],
+    "장바구니에 담고 결제하기": ["Add to cart and pay", "加入购物车并付款", "カートに入れてお支払い"],
+    "배송지를 저장해 두면 다음부터 바로 주문할 수 있어요.": ["Save your address once and order faster next time.", "保存收货地址后，下次可直接下单。", "お届け先を保存すれば、次からすぐ注文できます。"],
+    "집에서 받아 보기": ["Get it at home", "在家收货", "おうちで受け取る"],
+    "주문한 상품이 어디까지 왔는지 마이페이지에서 볼 수 있어요.": ["Track your order from My page.", "可在我的页面查看配送进度。", "配送状況はマイページで確認できます。"],
+    "가격 준비 중": ["Price coming soon", "价格准备中", "価格準備中"],
+    "마음에 드는 상품을 저장해 두고, 주문과 배송도 한곳에서 볼 수 있어요.": ["Save items you like and see orders and deliveries in one place.", "收藏喜欢的商品，并在一处查看订单与配送。", "気に入った商品を保存し、注文と配送もまとめて確認できます。"],
+    "최근에 본 상품이에요": ["Products you viewed recently", "最近看过的商品", "最近見た商品です"],
+    "사이즈": ["Size", "尺码", "サイズ"],
+    "수량": ["Quantity", "数量", "数量"],
+    "하나 빼기": ["Remove one", "减少一件", "1つ減らす"],
+    "하나 더하기": ["Add one", "增加一件", "1つ増やす"],
+    "배송비": ["Shipping", "运费", "送料"],
+    "3,000원 (30,000원 이상 무료)": ["₩3,000 (free over ₩30,000)", "₩3,000（满 ₩30,000 免运费）", "₩3,000（₩30,000以上で無料）"],
+    "교환·반품": ["Exchanges and returns", "换货与退货", "交換・返品"],
+    "상품을 받은 날부터 7일 안에 신청할 수 있어요": ["Request within 7 days of delivery", "收到商品之日起 7 天内可申请", "商品到着日から7日以内に申請できます"],
+    "총 상품 금액": ["Item total", "商品总额", "商品合計"],
+    "장바구니에 담기": ["Add to cart", "加入购物车", "カートに入れる"],
+    "바로 구매하기": ["Buy now", "立即购买", "今すぐ購入"],
+    "장바구니에 담았어요.": ["Added to cart.", "已加入购物车。", "カートに入れました。"],
+    "장바구니 보기": ["View cart", "查看购物车", "カートを見る"],
+    "사이즈를 골라 주세요.": ["Please choose a size.", "请选择尺码。", "サイズを選んでください。"],
+    "상품 설명": ["Description", "商品说明", "商品説明"],
+    "상품 정보": ["Product details", "商品信息", "商品情報"],
+    "제조사": ["Manufacturer", "制造商", "製造者"],
+    "제조국": ["Made in", "产地", "製造国"],
+    "장바구니가 비어 있어요.": ["Your cart is empty.", "购物车是空的。", "カートは空です。"],
+    "빼기": ["Remove", "移除", "削除"],
+    "결제 금액": ["Payment", "付款金额", "お支払い金額"],
+    "상품 금액": ["Items", "商品金额", "商品金額"],
+    "결제할 금액": ["Total", "应付金额", "合計"],
+    "무료": ["Free", "免费", "無料"],
+    "주문하기": ["Check out", "去结算", "注文する"],
+    "주문·결제": ["Checkout", "下单付款", "注文・お支払い"],
+    "배송지": ["Delivery address", "收货地址", "お届け先"],
+    "배송지 고르기": ["Choose an address", "选择收货地址", "お届け先を選ぶ"],
+    "기본 배송지": ["Default", "默认地址", "いつものお届け先"],
+    "새 배송지 추가": ["Add a new address", "添加新地址", "お届け先を追加"],
+    "받는 분": ["Recipient", "收件人", "受取人"],
+    "휴대폰 번호": ["Mobile number", "手机号码", "携帯電話番号"],
+    "주소": ["Address", "地址", "住所"],
+    "우편번호": ["Postal code", "邮政编码", "郵便番号"],
+    "주소 찾기": ["Find address", "查找地址", "住所を検索"],
+    "자세한 주소": ["Apartment, floor, etc.", "详细地址", "建物名・部屋番号"],
+    "동, 호수": ["Building, unit", "楼号、房号", "棟、号室"],
+    "기본 배송지로 저장": ["Save as default", "设为默认地址", "いつものお届け先にする"],
+    "저장": ["Save", "保存", "保存"],
+    "배송지 저장하기": ["Save address", "保存地址", "お届け先を保存"],
+    "주문 상품": ["Items in this order", "订单商品", "注文商品"],
+    "결제 수단": ["Payment method", "付款方式", "お支払い方法"],
+    "주문 내역": ["Orders", "订单记录", "注文履歴"],
+    "아직 주문한 상품이 없어요.": ["No orders yet.", "还没有订单。", "まだ注文がありません。"],
+    "결제 완료": ["Paid", "已付款", "お支払い完了"],
+    "배송 중": ["On the way", "配送中", "配送中"],
+    "배송 완료": ["Delivered", "已送达", "配達完了"],
+    "취소 완료": ["Canceled", "已取消", "キャンセル済み"],
+    "교환·반품 신청": ["Return requested", "已申请退换货", "交換・返品申請中"],
+    "배송지 관리": ["Addresses", "地址管理", "お届け先の管理"],
+    "주문할 때 바로 고를 수 있어요": ["Pick one quickly at checkout", "下单时可直接选择", "注文時にすぐ選べます"],
+    "기본으로 정하기": ["Make default", "设为默认", "いつもの住所にする"],
+    "지우기": ["Delete", "删除", "削除"],
+    "저장한 배송지가 없어요.": ["No saved addresses.", "没有已保存的地址。", "保存したお届け先がありません。"],
+    "에 동의하게 돼요.": [".", "。", "に同意したことになります。"],
+    "주문하려면 로그인해 주세요.": ["Please log in to order.", "请登录后下单。", "注文するにはログインしてください。"],
+    "비밀번호": ["Password", "密码", "パスワード"],
+    "이름": ["Name", "姓名", "お名前"],
+    "반품 완료": ["Returned", "已退货", "返品済み"],
+    "품절": ["Sold out", "售罄", "品切れ"],
+    "지금은 품절이에요.": ["Sold out for now.", "目前已售罄。", "ただいま品切れです。"],
+    "아직 가격을 정하고 있어요.": ["The price is not set yet.", "价格尚未确定。", "価格を検討中です。"],
+    "지금은 살 수 없는 상품이에요.": ["Not available right now.", "目前无法购买。", "現在購入できない商品です。"],
+    "판매가 끝났거나 없는 상품이에요.": ["This product is no longer available.", "该商品已下架或不存在。", "販売が終了したか、存在しない商品です。"],
+    "지금은 결제를 준비하고 있어요. 장바구니에 담아 두면 결제를 열 때 바로 주문할 수 있어요.": ["We are still setting up payment. Add items to your cart now and order as soon as it opens.", "目前正在准备付款功能。先加入购物车，开放后即可下单。", "現在お支払い機能を準備中です。カートに入れておくと、開始後すぐに注文できます。"],
+    "결제 준비 중": ["Payment coming soon", "付款准备中", "お支払い準備中"],
+    "아직 결제를 연결하는 중이라 주문할 수 없어요. 배송지는 지금 저장해 둘 수 있어요.": ["Payment is not connected yet, so you cannot order. You can save your address now.", "付款功能尚未开通，暂时无法下单。您可以先保存收货地址。", "お支払い機能の準備中のため注文できません。お届け先は今すぐ保存できます。"],
+    "주문할 상품이 없어요.": ["There is nothing to order.", "没有可下单的商品。", "注文する商品がありません。"],
+    "살 수 있는 만큼 모두 담았어요.": ["Added as many as are available.", "已按可购买的最大数量加入。", "購入できる数をすべて入れました。"],
+    "한 번에 99개까지 살 수 있어요.": ["You can buy up to 99 at a time.", "一次最多可购买 99 件。", "一度に99点まで購入できます。"],
+    "장바구니에는 50가지까지 담을 수 있어요.": ["Your cart holds up to 50 items.", "购物车最多可放 50 种商品。", "カートには50種類まで入れられます。"],
+    "배송이 어디까지 왔는지 볼 수 있어요": ["Follow your deliveries here", "可查看配送进度", "配送状況を確認できます"],
+    "주문 내역을 불러오지 못했어요. 새로고침해 주세요.": ["Could not load your orders. Please refresh.", "无法加载订单，请刷新。", "注文履歴を読み込めませんでした。再読み込みしてください。"],
+    "배송지를 불러오지 못했어요. 잠시 후 새로고침해 주세요.": ["Could not load your addresses. Please refresh in a moment.", "无法加载收货地址，请稍后刷新。", "お届け先を読み込めませんでした。しばらくして再読み込みしてください。"],
+    "취소나 교환·반품은": ["To cancel, exchange or return:", "取消或退换货请联系", "キャンセルや交換・返品は"],
+    "또는": ["or", "或", "または"],
+    "한 번 더 누르면 지워져요": ["Press again to delete", "再按一次即可删除", "もう一度押すと削除されます"],
+    "적은 정보는 배송에만 써요.": ["We use this only for delivery.", "这些信息仅用于配送。", "入力した情報は配送にのみ使います。"],
+    "받는 분 이름을 적어 주세요.": ["Enter the recipient's name.", "请输入收件人姓名。", "受取人名を入力してください。"],
+    "휴대폰 번호를 다시 확인해 주세요.": ["Please check the mobile number.", "请检查手机号码。", "携帯電話番号をご確認ください。"],
+    "\"주소 찾기\"를 눌러 주소를 골라 주세요.": ["Press \"Find address\" and choose your address.", "请点击“查找地址”选择地址。", "「住所を検索」を押して住所を選んでください。"],
+    "주소 찾기를 불러오지 못했어요. 주소를 직접 적어 주세요.": ["Could not load the address finder. Please type your address.", "无法加载地址查找，请直接输入地址。", "住所検索を読み込めませんでした。住所を直接入力してください。"],
+    "배송지를 저장했어요.": ["Address saved.", "已保存收货地址。", "お届け先を保存しました。"],
+    "배송지를 지웠어요.": ["Address deleted.", "已删除收货地址。", "お届け先を削除しました。"],
+    "배송지는 10개까지 저장할 수 있어요.": ["You can save up to 10 addresses.", "最多可保存 10 个地址。", "お届け先は10件まで保存できます。"],
+    "지우지 못했어요. 잠시 후 다시 해 주세요.": ["Could not delete. Please try again in a moment.", "删除失败，请稍后重试。", "削除できませんでした。しばらくしてからお試しください。"],
+    "탈퇴하면 저장한 내용이 모두 지워져요. 주문 기록은 법에 따라 보관해요.": ["Deleting your account erases everything you saved. Order records are kept as the law requires.", "注销后，已保存的内容将全部删除。订单记录依法保存。", "退会すると保存した内容がすべて消えます。注文記録は法律に従って保管します。"],
+    "찜, 최근 본 상품, 관심 브랜드, 배송지와 계정이 모두 지워지고 되돌릴 수 없어요.": ["Your saved items, history, brands, addresses and account will all be deleted. This cannot be undone.", "收藏、最近浏览、关注的品牌、收货地址和账号将全部删除，且无法恢复。", "お気に入り、閲覧履歴、ブランド、お届け先、アカウントがすべて消え、元に戻せません。"],
+    "소재": ["Material", "材质", "素材"],
+    "성분": ["Ingredients", "成分", "成分"],
+    "용량": ["Volume", "容量", "容量"],
+    "세탁 방법": ["Care", "洗涤方法", "お手入れ"],
+    "크기": ["Dimensions", "尺寸", "寸法"],
+    "색상": ["Color", "颜色", "カラー"],
+    "주의사항": ["Cautions", "注意事项", "注意事項"]
   };
   var L3 = { en: 0, zh: 1, ja: 2 };
   function pickL(list) { return list[L3[lang]]; }
@@ -1454,7 +1905,11 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     [/^(\d+)개$/, ['$1 items', '$1 件', '$1件']],
     [/^'(.*)' 검색 결과 (\d+)개$/, ["$2 results for '$1'", "'$1' 的搜索结果 $2 个", "'$1' の検索結果 $2件"]],
     [/^'(.*)'에 맞는 상품이 없어요\. 다른 말로 찾아보세요\.$/, ["Nothing matches '$1'. Try another word.", "没有与 '$1' 相符的商品。请换个词试试。", "'$1' に合う商品がありません。別の言葉で探してみてください。"]],
-    [/^(.*), (.*) 판매 페이지로 이동 \(새 탭\)$/, ['Go to the store page for $1, $2 (new tab)', '前往 $1，$2 的销售页面（新标签页）', '$1、$2 の販売ページへ（新しいタブ）']],
+    [/^(.*), (.*) 상품 보기$/, ['View $1, $2', '查看 $1，$2', '$1、$2 を見る']],
+    [/^사이즈 (.+)$/, ['Size $1', '尺码 $1', 'サイズ $1']],
+    [/^(.+) 빼기$/, ['Remove $1', '移除 $1', '$1 を削除']],
+    [/^외 (\d+)개$/, ['and $1 more', '等另外 $1 件', 'ほか$1点']],
+    [/^재고가 (\d+)개 남았어요\.$/, ['Only $1 left.', '仅剩 $1 件。', '残り$1点です。']],
     [/^(.*) 찜하기$/, ['Save $1', '收藏 $1', '$1 をお気に入りに追加']],
     [/^(.*) 보기$/, ['View $1', '查看 $1', '$1 を見る']],
     [/^주소: (.*)$/, ['Address: $1', '网址：$1', 'アドレス：$1']]
@@ -1528,6 +1983,9 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     if (k && route === SHOPS[k].fresh) body = viewBrowse(k);
     else if (route === 'login') body = viewLogin();
     else if (route === 'my' && memberOn) body = viewMy();
+    else if (route === 'item') body = viewItem(parts[1] || '');
+    else if (route === 'cart') body = viewCart();
+    else if (route === 'checkout' && memberOn) body = viewCheckout();
     else if (DOCS[route]) body = viewDoc(route);
     else if (ROUTES[route]) body = viewList(route, parts[1] || '');
     else if (k) body = viewShop(k);
@@ -1538,6 +1996,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     scene(k);
     app.innerHTML = header(route) + adBar(route) + '<div id="found" role="status">' + (route === 'home' || route === k ? foundHtml() : '') + '</div>' + body + footer(route);
     q = typing && document.getElementById('q');
+    if (route === 'item') seenItem();
     if (q) { q.focus({ preventScroll: true }); try { q.setSelectionRange(at, at); } catch (e) {} }
   }
 
@@ -1598,7 +2057,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     var el = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!el) return;
     var act = el.getAttribute('data-act');
-    if (memberClick(act, el)) return;
+    if (memberClick(act, el) || shopClick(act, el)) return;
     if (act === 'hero') { showHero(Number(el.getAttribute('data-i')) || 0); startHero(); return; }
     if (act === 'ban') { moveBanner(Number(el.getAttribute('data-d'))); startBanner(); return; }
     if (act === 'goto') {
@@ -1656,6 +2115,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     closeMenu(false);
     ctx.tab = '전체';
     M.leaving = false;
+    A.form = null; A.drop = ''; A.err = ''; I = { key: '', size: '', n: 1 };
     ctx.q = ''; ctx.ban = 0; ctx.ad = 0;
     /* 찜하려다 로그인을 그만두고 다른 곳으로 가면 잊어요 */
     if (['login', 'terms', 'privacy'].indexOf(routeNow()) < 0) { keep('yunnim-want', ''); keep('yunnim-back', ''); }
@@ -1683,6 +2143,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     var same = now === last && ctx.status === 'ready';
     S.products = d.products;
     ctx.status = 'ready';
+    tidyCart();
     try { localStorage.setItem(CACHE, now); } catch (e) { try { localStorage.removeItem(CACHE); } catch (x) {} }
     if (!same) render();
   }).catch(function (e) {
