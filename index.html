@@ -191,12 +191,22 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .slide h2{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.25;font-weight:900;word-break:keep-all}
 .slide p{margin:0;font-size:18px;line-height:1.7;max-width:400px;word-break:keep-all}
 .slide svg{flex:0 1 520px;min-width:0;width:100%;height:auto}
-.slide .ph{flex:0 1 520px;min-width:0;width:100%;aspect-ratio:400 / 232;object-fit:cover;border-radius:4px;display:block}
 .slide .go2{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:0;background:var(--ink);color:var(--bg2);border-radius:4px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
 .bctl{display:flex;align-items:center;gap:8px}
 .bctl b{margin-right:auto;font-size:15px}
 .bctl button{width:44px;height:44px;padding:0;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .bctl button:hover{background:var(--ink);color:var(--bg2)}
+/* 운영자가 올린 사진 배너: 사진만 화면 폭 가득 */
+.banner.photo{background:transparent;color:var(--fg);position:relative}
+.banner.photo .wrap{max-width:none;padding:0;gap:0}
+.photo .full{display:block;width:100%;padding:0;border:0;background:#EDEDED;cursor:pointer;aspect-ratio:8 / 3;max-height:760px;overflow:hidden}
+.photo .full img{display:block;width:100%;height:100%;object-fit:cover}
+.photo .full:focus-visible{outline:3px solid var(--fg);outline-offset:-3px}
+.photo .bctl{position:absolute;right:24px;bottom:20px}
+.photo .bctl b{margin:0;padding:0 14px;height:44px;line-height:44px;border-radius:4px}
+.photo .bctl b,.photo .bctl button{background:#fff;color:#000;border-color:#000}
+.photo .bctl button:hover{background:#000;color:#fff}
+@media (max-width:640px){.photo .bctl{position:static;padding:8px 16px;background:var(--bg)}.photo .bctl b{margin-right:auto;padding:0}}
 .doors{padding-top:48px;display:flex;flex-direction:column;gap:24px;scroll-margin-top:8px}
 .doors h2{margin:0;font-size:28px;line-height:1.3;font-weight:700}
 .drow{display:flex;flex-wrap:wrap;gap:16px}
@@ -242,7 +252,7 @@ a.store:hover{background:var(--soft)}
 /* 화살표는 마우스를 올렸을 때 나타나요. 휴대폰은 마우스가 없어서 항상 보여요. */
 @media (hover:hover){.store .arrow{opacity:0;transform:translateX(-12px)}}
 a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX(-6px)}
-@media (prefers-reduced-motion:no-preference){.store .arrow{transition:opacity .15s,transform .15s}.slide.in{animation:hin2 .5s ease}#adslot.mv>*{animation:adup .4s ease}@keyframes hin2{from{opacity:0;transform:translateX(16px)}}@keyframes adup{from{opacity:0;transform:translateY(100%)}}}
+@media (prefers-reduced-motion:no-preference){.store .arrow{transition:opacity .15s,transform .15s}.slide.in,.full.in img{animation:hin2 .5s ease}#adslot.mv>*{animation:adup .4s ease}@keyframes hin2{from{opacity:0;transform:translateX(16px)}}@keyframes adup{from{opacity:0;transform:translateY(100%)}}}
 .doc .more{border:0;background:transparent;text-decoration:underline;cursor:pointer}
 .moodbtn span span{padding:0}
 /* 화면이 좁으면 매장 이름은 홈과 메뉴 안에서만 보여요 */
@@ -782,20 +792,17 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   var BAN_MS = 6000, banTimer = 0;
   function banners() {
     var X = SHOPS[shopAt(routeNow())];
-    if (X) return X.banners;
-    return HOME_BANNERS.filter(function (b) { return !b.shop || openStores().some(function (t) { return t.name === b.shop; }); });
+    var all = X ? X.banners : HOME_BANNERS.filter(function (b) { return !b.shop || openStores().some(function (t) { return t.name === b.shop; }); });
+    /* 올린 사진이 있는 화면은 사진 배너만 돌려요. 높이가 다른 그림 배너와 섞으면 넘어갈 때마다 아래 내용이 움직여요. */
+    var mine = all.filter(hasPhoto);
+    return mine.length ? mine : all;
   }
-  /* ---- 배너 사진: 운영자가 올린 사진이 있으면 그림 대신 보여줘요. 한 번 받은 사진은 브라우저에 두고 다시 써요. 표는 운영자 저장소의 banners.sql이 만들어요. ---- */
+  /* ---- 배너 사진: 운영자가 올린 사진이 있으면 글과 그림 대신 사진만 가득 보여줘요. 누르면 원래 배너와 같은 곳으로 가요. 한 번 받은 사진은 브라우저에 두고 다시 써요. 표는 운영자 저장소의 banners.sql이 만들어요. ---- */
   [['home', HOME_BANNERS]].concat(Object.keys(SHOPS).map(function (k) { return [k, SHOPS[k].banners]; })).forEach(function (x) { x[1].forEach(function (b, i) { b.slot = x[0] + '-' + (i + 1); }); });
-  var PH = { ver: {}, img: {}, wait: {} };
+  var PH = { ver: {}, img: {}, wait: {}, bad: {} }; /* bad: 못 불러온 사진. 원래 배너가 대신 나와요. */
   try { PH.ver = JSON.parse(recall('yunnim-banners') || '{}') || {}; } catch (e) {}
-  function banArt(b) {
-    return PH.img[b.slot] ? '<img class="ph" alt="" src="' + PH.img[b.slot] + '">' : '<svg class="art" aria-hidden="true" viewBox="40 30 400 232">' + b.art + '</svg>';
-  }
-  function paintPhoto(slot) {
-    var b = banners()[ctx.ban], old = document.querySelector('#slide .ph, #slide .art');
-    if (b && b.slot === slot && old) old.outerHTML = banArt(b);
-  }
+  function hasPhoto(b) { return !!PH.ver[b.slot] && !PH.bad[b.slot]; }
+  function drawBanner() { var box = document.getElementById('banner'); if (box) box.outerHTML = bannerHtml(); }
   function askPhotos(q) { return fetch(SB_URL + '/rest/v1/banners?' + q, { headers: { apikey: SB_KEY } }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
   function photoBox() { return window.caches ? caches.open('yunnim-banners').catch(function () { return null; }) : Promise.resolve(null); }
   function getPhotos() {
@@ -812,9 +819,12 @@ html:not([lang=ko]) .menubtn span{font-size:0}
           });
         });
       }).then(function (img) {
-        if (PH.ver[slot] !== v || !/^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/.test(img)) return;
-        PH.img[slot] = img; paintPhoto(slot);
-      }).catch(function (e) { console.error('배너 사진을 불러오지 못했어요:', e); }).then(function () { delete PH.wait[id]; });
+        if (PH.ver[slot] !== v) return;
+        if (!/^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/.test(img)) throw new Error('사진이 없어요');
+        PH.img[slot] = img;
+        var cur = banners()[ctx.ban];
+        if (cur && cur.slot === slot) drawBanner();
+      }).catch(function (e) { console.error('배너 사진을 불러오지 못했어요:', e); if (PH.ver[slot] === v) { PH.bad[slot] = 1; drawBanner(); } }).then(function () { delete PH.wait[id]; });
     });
   }
   function startPhotos() {
@@ -822,23 +832,29 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     askPhotos('select=slot,ver').then(function (d) {
       var now = {};
       d.forEach(function (x) { now[x.slot] = x.ver; });
-      Object.keys(PH.ver).concat(Object.keys(now)).forEach(function (k) { if (PH.ver[k] !== now[k]) { delete PH.img[k]; if (!now[k]) { PH.ver[k] = 0; paintPhoto(k); } } });
+      var changed = Object.keys(PH.ver).concat(Object.keys(now)).filter(function (k) { return PH.ver[k] !== now[k]; });
+      changed.forEach(function (k) { delete PH.img[k]; delete PH.bad[k]; });
       PH.ver = now; keep('yunnim-banners', JSON.stringify(now));
+      if (changed.length) { ctx.ban = 0; drawBanner(); }
       getPhotos();
     }).catch(function (e) { console.error('배너 사진 목록을 불러오지 못했어요:', e); });
   }
   function slide(b, moved) {
+    if (hasPhoto(b)) {
+      var pic = PH.img[b.slot] ? '<img alt="" src="' + PH.img[b.slot] + '">' : '', cls = 'full' + (moved ? ' in' : '');
+      return b.href ? '<a class="' + cls + '" href="' + b.href + '" aria-label="' + b.btn + '">' + pic + '</a>' : '<button type="button" class="' + cls + '" data-act="goto" data-to="' + b.to + '" aria-label="' + b.btn + '">' + pic + '</button>';
+    }
     return '<div class="slide' + (moved ? ' in' : '') + '"><div class="txt"><h2 class="hd">' + b.title + '</h2><p>' + b.text + '</p>' +
       (b.href ? '<a class="go2" href="' + b.href + '">' + b.btn + '</a>' : '<button type="button" class="go2" data-act="goto" data-to="' + b.to + '">' + b.btn + '</button>') +
-      '</div>' + banArt(b) + '</div>';
+      '</div><svg class="art" aria-hidden="true" viewBox="40 30 400 232">' + b.art + '</svg></div>';
   }
   function bannerHtml() {
     var list = banners();
     if (ctx.ban >= list.length) ctx.ban = 0;
     function arrow(d, label, path) { return '<button type="button" data-act="ban" data-d="' + d + '" aria-label="' + label + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg></button>'; }
-    return '<section class="banner" id="banner" aria-label="기획전" style="--bg2:' + list[ctx.ban].bg + ';--ink:' + list[ctx.ban].ink + '"><div class="wrap"><div id="slide">' + slide(list[ctx.ban]) + '</div>' +
-      '<div class="bctl"><b id="bcount">' + (ctx.ban + 1) + ' / ' + list.length + '</b>' + arrow(-1, '이전 기획전', 'M11 3L5 9L11 15') +
-      '<button type="button" data-act="play" aria-label="' + playLabel() + '">' + playInner() + '</button>' + arrow(1, '다음 기획전', 'M7 3L13 9L7 15') + '</div></div></section>';
+    return '<section class="banner' + (hasPhoto(list[ctx.ban]) ? ' photo' : '') + '" id="banner" aria-label="기획전" style="--bg2:' + list[ctx.ban].bg + ';--ink:' + list[ctx.ban].ink + '"><div class="wrap"><div id="slide">' + slide(list[ctx.ban]) + '</div>' +
+      (list.length < 2 ? '<div hidden><b id="bcount"></b></div></div></section>' : '<div class="bctl"><b id="bcount">' + (ctx.ban + 1) + ' / ' + list.length + '</b>' + arrow(-1, '이전 기획전', 'M11 3L5 9L11 15') +
+      '<button type="button" data-act="play" aria-label="' + playLabel() + '">' + playInner() + '</button>' + arrow(1, '다음 기획전', 'M7 3L13 9L7 15') + '</div></div></section>');
   }
   function moveBanner(d) {
     var box = document.getElementById('banner'), list = banners();
@@ -853,7 +869,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     clearInterval(banTimer);
     banTimer = setInterval(function () {
       var box = document.getElementById('banner');
-      if (!playing || !box || document.hidden || ctx.menu.open || held(box)) return;
+      if (!playing || !box || banners().length < 2 || document.hidden || ctx.menu.open || held(box)) return;
       moveBanner(1);
     }, BAN_MS);
   }
