@@ -9,7 +9,7 @@
 <style id="app-style">
 /* Layout: header with stacked YUN/NIM logo, hero (text + spotlight card), product rows by category, how-to band, black footer.
    Look: white ground, black type, 1px black borders on every product card. Single light theme by design. */
-:root{--bg:#FFFFFF;--fg:#000000;--line:#000000;--soft:#F2F2F2;--inv:#E6EAF0;--err:#8A2B2B;--accent:var(--fg);--foot:#000000;--q1:#FFFFFF;--q2:#FFFFFF;--rail:var(--soft);--font:'Noto Sans KR',system-ui,sans-serif;--display:'여기어때 잘난체','Jalnan Gothic','Noto Sans KR',system-ui,sans-serif;color-scheme:light}
+:root{--bg:#FFFFFF;--fg:#000000;--line:#000000;--soft:#F2F2F2;--inv:#E6EAF0;--err:#8A2B2B;--accent:var(--fg);--foot:#000000;--rail:var(--soft);--font:'Noto Sans KR',system-ui,sans-serif;--display:'여기어때 잘난체','Jalnan Gothic','Noto Sans KR',system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5}
 a{color:inherit}
@@ -98,26 +98,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .mhead h2{margin:0;font-size:24px;font-weight:700}
 .mx{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #mbody{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
-.mgs{display:flex;gap:4px;padding:0 clamp(8px,1.4vw,20px);border-bottom:1px solid var(--line)}
-.mg{min-height:48px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:transparent;color:#595959;font-size:15px;font-weight:500;cursor:pointer}
-.mg[aria-pressed="true"]{color:var(--fg);border-color:var(--fg);font-weight:700}
-.mcols{flex:1 1 0;min-height:0;display:flex}
-.mrail{flex:0 0 clamp(92px,11vw,148px);background:var(--rail);overflow-y:auto;display:flex;flex-direction:column}
-.mr{flex:none;min-height:52px;padding:0 8px 0 clamp(12px,2vw,28px);border:0;background:transparent;color:#595959;text-align:left;font-size:15px;font-weight:500;cursor:pointer}
-.mr[aria-pressed="true"]{background:var(--bg);color:var(--fg);font-weight:700}
-.mg:hover,.mr:hover{color:var(--fg)}
-.mg:focus-visible,.mr:focus-visible{outline-offset:-3px}
-.mlist{flex:1 1 0;min-width:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:40px;padding:24px clamp(14px,2vw,28px) 48px}
-.mlist section{display:flex;flex-direction:column;gap:16px}
-.mlist h3{margin:0;font-size:18px;font-weight:700}
-.mtwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.mline{flex:none;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:4px;font-size:14px;font-weight:700;text-decoration:none}
-.mline:hover{background:var(--fg);color:var(--bg)}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(64px,7vw,92px),1fr));gap:16px 8px}
-.msub{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none}
-.mic{width:100%;max-width:84px;aspect-ratio:1/1;border-radius:4px;background:var(--rail);display:flex;align-items:center;justify-content:center}
-.mic svg{width:62%;height:62%}
-.msub:hover .mic{background:var(--fg);color:var(--bg)}
 @media (prefers-reduced-motion:no-preference){.mpanel{animation:mslide .2s ease-out}.mdim{animation:mfade .2s ease-out}@keyframes mslide{from{transform:translateX(100%)}}@keyframes mfade{from{opacity:0}}}
 .cwrap{position:relative;display:flex;min-width:0}
 .cwrap>.card{flex:1 1 0}
@@ -168,11 +148,25 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .rel ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .rel button{min-height:44px;max-width:100%;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);font:inherit;font-size:15px;text-align:left;cursor:pointer}
 .rel button:hover{background:var(--accent);color:var(--bg)}
-.subnav{background:var(--accent)}
-.subnav .wrap{display:flex;gap:0 28px;overflow-x:auto}
-.subnav a{flex:none;display:inline-flex;align-items:center;min-height:48px;color:var(--bg);font-size:15px;font-weight:700;text-decoration:none}
-.subnav a:hover{text-decoration:underline}
-.subnav a:focus-visible{outline-color:var(--bg);outline-offset:-4px}
+.subnav{background:var(--accent);position:relative}
+.subnav .wrap{display:flex;overflow-x:auto;padding-inline:max(2px,calc((100% - 1200px) / 2 + 2px));max-width:none}
+.subnav .wrap>*{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border:0;background:transparent;color:var(--bg);font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.subnav .wrap>:hover{text-decoration:underline;text-underline-offset:4px}
+.subnav .wrap>:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+.subnav button svg{flex:none}
+.subnav button[aria-expanded="true"]{background:var(--bg);color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+.subnav button[aria-expanded="true"] svg{transform:rotate(180deg)}
+.pop{position:absolute;top:100%;box-sizing:border-box;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px;overflow:hidden}
+.pop a{display:flex;align-items:center;line-height:1.3;color:var(--fg);text-decoration:none;overflow-wrap:anywhere}
+.pop a:hover{text-decoration:underline;text-underline-offset:4px}
+.pop a:focus-visible{outline-offset:-3px}
+.pop .pall{min-height:44px;padding:0 20px;background:var(--rail);font-size:15px;font-weight:700}
+.pcols{display:grid;gap:12px 16px;padding:12px 20px 16px}
+.pcols>div{min-width:0}
+.pcols .ph{min-height:36px;font-size:15px;font-weight:700}
+.pcols .pk{min-height:32px;font-size:14px}
+@media (pointer:coarse){.pcols .ph,.pcols .pk{min-height:44px}}
+@media (prefers-reduced-motion:no-preference){.pop{animation:popin .14s ease-out}@keyframes popin{from{opacity:0}}}
 .ad .wrap{display:flex;align-items:center;gap:0 14px;font-size:14px;line-height:1.4}
 .ad b.tag{flex:none}
 #adslot{flex:1 1 0;min-width:0;min-height:44px;overflow:hidden;display:flex;align-items:center}
@@ -228,13 +222,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}
 .soon.flat i{margin-left:auto;flex:none}
 .soon i{font-style:normal;font-weight:700;color:#595959}
 @media (max-width:640px){.dsoon{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.soon{padding:12px;min-height:150px}.soon b{font-size:17px}.dopen .door{min-height:0;flex-wrap:nowrap}.dopen .door .dt{flex:1 1 0}.dopen .door .dn{font-size:26px}.dopen .door svg{flex:0 0 38%}.slide{min-height:0}}
-.quick{padding-block:40px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:20px 8px}
-.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:700;text-decoration:none}
-.quick span{width:100%;max-width:84px;aspect-ratio:1/1;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center}
-.quick a:nth-child(odd) span{background:var(--q1)}
-.quick a:nth-child(even) span{background:var(--q2)}
-.quick svg{width:52%;height:52%}
-.quick a:hover span{background:var(--accent) !important;color:var(--bg)}
 .moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:16px}
 .moodbtn{padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg);text-align:left;cursor:pointer;display:flex;flex-direction:column}
 .moodbtn svg{display:block;width:100%;height:130px}
@@ -331,10 +318,10 @@ nav.main a.bag{gap:6px}
 #bagn:empty{display:none}
 #bagn{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--fg);color:var(--bg);font-size:12px;line-height:20px;text-align:center}
 /* ---- 매장마다 다른 색 ---- */
-.s-fashion{--fg:#14274E;--accent:#14274E;--rail:#E4ECF8;--line:#14274E;--soft:#E4ECF8;--foot:#0C1833;--q2:#E4ECF8}
-.s-living{--fg:#3B200D;--accent:#7A4521;--rail:#EFDDC3;--line:#3B200D;--soft:#F3E4CF;--foot:#2B1708;--q1:#EFDDC3;--q2:#F3E4CF}
-.s-digital{--fg:#0A1E5E;--accent:#1446E0;--rail:#DFEBFF;--line:#0A1E5E;--soft:#DCE8FF;--foot:#06123D;--q1:#DFEBFF;--q2:#DCE8FF}
-.s-beauty{--accent:#C92F68;--soft:#FFF6D6;--rail:#FDE7EE;--q1:#FDE7EE;--q2:#FFF6D6}
+.s-fashion{--fg:#14274E;--accent:#14274E;--rail:#E4ECF8;--line:#14274E;--soft:#E4ECF8;--foot:#0C1833}
+.s-living{--fg:#3B200D;--accent:#7A4521;--rail:#EFDDC3;--line:#3B200D;--soft:#F3E4CF;--foot:#2B1708}
+.s-digital{--fg:#0A1E5E;--accent:#1446E0;--rail:#DFEBFF;--line:#0A1E5E;--soft:#DCE8FF;--foot:#06123D}
+.s-beauty{--accent:#C92F68;--soft:#FFF6D6;--rail:#FDE7EE}
 /* ---- 뒤에 깔리는 풍경 ---- */
 #app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 #app>.wrap{width:100%}
@@ -378,7 +365,7 @@ nav.main a.bag{position:relative;min-width:30px;justify-content:center}
 .lang:focus-within{outline:3px solid var(--fg);outline-offset:2px}
 html:not([lang=ko]) .menubtn{min-width:40px;justify-content:center;gap:0}
 html:not([lang=ko]) .menubtn span{font-size:0}
-.subnav .wrap{gap:0 22px}
+.subnav .wrap>*{padding:0 11px}
 }
 </style>
 </head>
@@ -420,123 +407,123 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   };
   var GENDERS = ['전체', '남성', '여성'];
   var CATS = ['아우터', '상의', '하의', '이너웨어', '액세서리'];
-  /* 메뉴에 나오는 세부 카테고리와 아이콘. 이름은 Code.gs의 SUBS와 같아야 해요. g가 있으면 그 성별에서만 보여요. */
+  /* 위쪽 메뉴의 작은 창에 나오는 세부 카테고리(subs)와 그 안의 종류(kinds). 이름은 Code.gs의 SUBS, KINDS와 같아야 해요. */
   var MENU = [
     { name: '아우터', key: 'outer', subs: [
-      { name: '코트', g: '', d: 'M18 6L10 10L6 32L11 33L14 20L12 44H36L34 20L37 33L42 32L38 10L30 6M18 6L24 20L30 6M24 20V44M18 6H30M20 27h.01M20 33h.01' },
-      { name: '패딩', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8H30M24 8V41M14 18H34M14 25H34M14 32H34' },
-      { name: '자켓', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8L24 21L30 8M18 8H30M24 21V41M17 31H21M27 31H31' },
-      { name: '가디건', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8L24 25L30 8M24 25V41M27 30h.01M27 35h.01' },
-      { name: '집업', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8V5H30V8M24 5V41M17 30L20 35M31 30L28 35' },
-      { name: '조끼', g: '', d: 'M18 8L12 11C15 17 15 20 12 23V41H36V23C33 20 33 17 36 11L30 8L24 18ZM24 18V41M28 26h.01M28 32h.01' }
+      { name: '코트', kinds: ['롱코트', '숏코트', '더플코트', '트렌치코트'] },
+      { name: '패딩', kinds: ['롱패딩', '숏패딩', '경량 패딩'] },
+      { name: '자켓', kinds: ['블레이저', '데님 자켓', '가죽 자켓', '바람막이'] },
+      { name: '가디건', kinds: ['라운드 가디건', '브이넥 가디건', '카라 가디건'] },
+      { name: '집업', kinds: ['후드 집업', '니트 집업', '플리스 집업'] },
+      { name: '조끼', kinds: ['패딩 조끼', '니트 조끼'] }
     ] },
     { name: '상의', key: 'tops', subs: [
-      { name: '티셔츠', g: '', d: 'M18 8L7 13L4 23L11 25L14 22V41H34V22L37 25L44 23L41 13L30 8M18 8C20 13 28 13 30 8' },
-      { name: '셔츠', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8L21 15L24 11L27 15L30 8M18 8H30M24 11V41M28 20H32V25H28Z' },
-      { name: '니트', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8C20 13 28 13 30 8M14 37H34M19 19V33M24 19V33M29 19V33' },
-      { name: '맨투맨', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8C20 13 28 13 30 8M14 37H34M21.5 12L24 17L26.5 12' },
-      { name: '후드', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8C16 2 32 2 30 8C30 13 26 16 24 17C22 16 18 13 18 8M19 29H29L32 36H16Z' }
+      { name: '티셔츠', kinds: ['반팔 티셔츠', '긴팔 티셔츠', '카라 티셔츠', '민소매'] },
+      { name: '셔츠', kinds: ['옥스퍼드 셔츠', '체크 셔츠', '데님 셔츠', '블라우스'] },
+      { name: '니트', kinds: ['라운드 니트', '브이넥 니트', '터틀넥'] },
+      { name: '맨투맨', kinds: ['기본 맨투맨', '반집업 맨투맨', '기모 맨투맨'] },
+      { name: '후드', kinds: ['기본 후드', '오버핏 후드', '기모 후드'] }
     ] },
     { name: '하의', key: 'bottoms', subs: [
-      { name: '데님', g: '', d: 'M14 6H34L38 42H28L24 18L20 42H10ZM14 11H34M24 11V18M14 11C15 16 18 17 21 16M34 11C33 16 30 17 27 16' },
-      { name: '슬랙스', g: '', d: 'M14 6H34L38 42H28L24 18L20 42H10ZM14 11H34M18 15L15 38M30 15L33 38' },
-      { name: '치노', g: '', d: 'M14 6H34L41 42H27L24 18L21 42H7ZM14 11H34M18 11L16 17M30 11L32 17' },
-      { name: '트레이닝', g: '', d: 'M14 6H34L38 42H28L24 18L20 42H10ZM14 11H34M22 11V16M26 11V16M10.5 38H20.5M27.5 38H37.5' },
-      { name: '반바지', g: '', d: 'M13 10H35L39 34H27L24 22L21 34H9ZM13 15H35' },
-      { name: '스커트', g: '여성', d: 'M16 8H32L40 40H8ZM15 13H33M22 13L19 40M27 13L30 40' }
+      { name: '데님', kinds: ['일자 데님', '와이드 데님', '슬림 데님', '부츠컷 데님'] },
+      { name: '슬랙스', kinds: ['일자 슬랙스', '와이드 슬랙스', '테이퍼드 슬랙스'] },
+      { name: '치노', kinds: ['일자 치노', '와이드 치노'] },
+      { name: '트레이닝', kinds: ['조거 팬츠', '와이드 트레이닝', '트레이닝 세트'] },
+      { name: '반바지', kinds: ['데님 반바지', '면 반바지', '트레이닝 반바지'] },
+      { name: '스커트', kinds: ['미니스커트', '미디스커트', '롱스커트'] }
     ] },
     { name: '이너웨어', key: 'inner', subs: [
-      { name: '러닝', g: '남성', d: 'M17 7V15C17 19 14 20 13 21V41H35V21C34 20 31 19 31 15V7M17 7C17 20 31 20 31 7' },
-      { name: '드로즈', g: '남성', d: 'M10 12H38L40 34L28 35L24 28L20 35L8 34ZM10 17H38M24 17V28' },
-      { name: '캐미솔', g: '여성', d: 'M17 6V16M31 6V16M13 20L17 16C20 20 28 20 31 16L35 20L37 41H11Z' },
-      { name: '홈웨어', g: '', d: 'M18 8L9 12L4 35L10 37L14 22V41H34V22L38 37L44 35L39 12L30 8M18 8L24 16L30 8M18 8H30M24 16V41M27 22H32V28H27Z' }
+      { name: '러닝', kinds: ['민소매 러닝', '반팔 러닝'] },
+      { name: '드로즈', kinds: ['면 드로즈', '기능성 드로즈'] },
+      { name: '캐미솔', kinds: ['기본 캐미솔', '브라 캐미솔'] },
+      { name: '홈웨어', kinds: ['파자마 세트', '홈웨어 상의', '홈웨어 하의'] }
     ] },
     { name: '액세서리', key: 'acc', subs: [
-      { name: '모자', g: '', d: 'M9 30C9 18 16 12 24 12C32 12 37 18 37 28C42 29 45 31 45 34C36 30 22 29 9 30ZM23 12C20 17 19 22 19 29' },
-      { name: '머플러', g: '', d: 'M13 11C18 7 30 7 35 11C38 15 35 20 30 21C26 22 20 22 17 20C11 18 10 15 13 11M20 21L22 40H32L29 21M24 40V44M27 40V44M30 40V44' },
-      { name: '벨트', g: '', d: 'M4 19H26V29H4ZM22 15H35V33H22ZM35 20H44V28H35M28 24H35M9 24h.01M15 24h.01' },
-      { name: '가방', g: '', d: 'M10 17H38L41 41H7ZM17 23V13C17 5 31 5 31 13V23' },
-      { name: '양말', g: '', d: 'M17 6H30V24L40 32C44 36 40 43 35 41L19 33C17 31 17 29 17 27ZM17 12H30' }
+      { name: '모자', kinds: ['볼캡', '비니', '버킷햇'] },
+      { name: '머플러', kinds: ['울 머플러', '캐시미어 머플러', '스카프'] },
+      { name: '벨트', kinds: ['가죽 벨트', '캔버스 벨트'] },
+      { name: '가방', kinds: ['백팩', '숄더백', '크로스백', '토트백'] },
+      { name: '양말', kinds: ['발목 양말', '중목 양말', '니삭스'] }
     ] }
   ];
 
   /* 홈·리빙, 디지털 메뉴. 세부 이름은 Code.gs의 SUBS와 같아야 해요. */
   var LIVING_MENU = [
     { name: '가구', key: 'furniture', subs: [
-      { name: '소파', g: '', d: 'M10 24V14H38V24M6 22H12V30H36V22H42V38H6ZM10 38V42M38 38V42M24 14V30' },
-      { name: '의자', g: '', d: 'M14 6V42M34 26V42M14 26H34M14 8H20V26M14 16H20' },
-      { name: '테이블', g: '', d: 'M4 16H44V22H4ZM10 22L7 42M38 22L41 42M14 30H34' },
-      { name: '선반', g: '', d: 'M8 6V42M40 6V42M8 12H40M8 24H40M8 36H40M14 12V6H19V12M30 24V18H35V24M15 36V29H25V36' },
-      { name: '침대', g: '', d: 'M5 10V42M5 34H43V42M43 34V26C43 23 41 22 38 22H5M11 22V17H21V22' }
+      { name: '소파', kinds: ['1인 소파', '2인 소파', '3인 이상 소파', '소파베드'] },
+      { name: '의자', kinds: ['식탁 의자', '사무용 의자', '스툴'] },
+      { name: '테이블', kinds: ['식탁', '책상', '사이드 테이블', '거실 테이블'] },
+      { name: '선반', kinds: ['벽선반', '책장', '수납장'] },
+      { name: '침대', kinds: ['싱글 침대', '퀸 침대', '매트리스'] }
     ] },
     { name: '조명', key: 'lighting', subs: [
-      { name: '테이블 램프', g: '', d: 'M17 6H31L38 22H10ZM24 22V40M14 42H34' },
-      { name: '장스탠드', g: '', d: 'M17 5H31L36 17H12ZM24 17V42M15 43H33' },
-      { name: '펜던트 조명', g: '', d: 'M24 4V16M10 32C10 22 16 16 24 16S38 22 38 32ZM20 32C20 38 28 38 28 32' },
-      { name: '무드등', g: '', d: 'M24 8A14 14 0 1 0 24 36A14 14 0 1 0 24 8ZM15 36H33V42H15ZM19 17C21 14 23 13 25 13' }
+      { name: '테이블 램프', kinds: ['침실 램프', '책상 스탠드'] },
+      { name: '장스탠드', kinds: ['우드 장스탠드', '메탈 장스탠드'] },
+      { name: '펜던트 조명', kinds: ['식탁 조명', '거실 조명'] },
+      { name: '무드등', kinds: ['충전식 무드등', '수면등'] }
     ] },
     { name: '주방', key: 'kitchen', subs: [
-      { name: '컵', g: '', d: 'M10 14H32V34C32 38 30 40 26 40H16C12 40 10 38 10 34ZM32 19H36C42 19 42 31 36 31H32M17 5V9M25 5V9' },
-      { name: '그릇', g: '', d: 'M5 20H43C43 32 35 38 24 38S5 32 5 20ZM17 38V42H31V38' },
-      { name: '냄비', g: '', d: 'M9 18H39V36C39 39 37 41 34 41H14C11 41 9 39 9 36ZM9 23H4M39 23H44M9 18C12 12 36 12 39 18M24 13V9' },
-      { name: '커피용품', g: '', d: 'M12 8H36L28 22H20ZM15 24H33L36 42H12ZM33 28H39V36H35' }
+      { name: '컵', kinds: ['머그컵', '유리컵', '텀블러'] },
+      { name: '그릇', kinds: ['접시', '밥공기와 국그릇', '볼'] },
+      { name: '냄비', kinds: ['무쇠 냄비', '스테인리스 냄비', '프라이팬'] },
+      { name: '커피용품', kinds: ['드리퍼', '커피 그라인더', '커피 주전자'] }
     ] },
     { name: '소품', key: 'decor', subs: [
-      { name: '시계', g: '', d: 'M24 6A18 18 0 1 0 24 42A18 18 0 1 0 24 6ZM24 14V24L31 28' },
-      { name: '화분', g: '', d: 'M14 28H34L31 42H17ZM24 28V14M24 20C16 20 13 15 13 9C20 9 24 13 24 20ZM24 16C24 10 28 6 35 6C35 12 31 16 24 16' },
-      { name: '러그', g: '', d: 'M8 12H40V36H8ZM14 18H34V30H14ZM8 12V8M16 12V8M24 12V8M32 12V8M40 12V8M8 36V40M16 36V40M24 36V40M32 36V40M40 36V40' },
-      { name: '향초', g: '', d: 'M12 22H36V42H12ZM24 22V17M24 17C19 14 22 9 24 5C26 9 29 14 24 17M12 29H36' },
-      { name: '거울', g: '', d: 'M24 5C33 5 38 12 38 21S33 37 24 37S10 30 10 21S15 5 24 5ZM24 37V43M16 43H32M18 16L23 11' }
+      { name: '시계', kinds: ['벽시계', '탁상시계'] },
+      { name: '화분', kinds: ['토분', '도자기 화분', '화분 받침'] },
+      { name: '러그', kinds: ['거실 러그', '발매트'] },
+      { name: '향초', kinds: ['캔들', '디퓨저', '인센스'] },
+      { name: '거울', kinds: ['전신 거울', '탁상 거울', '벽거울'] }
     ] }
   ];
   var DIGITAL_MENU = [
     { name: '음향', key: 'audio', subs: [
-      { name: '헤드폰', g: '', d: 'M8 30V24C8 7 40 7 40 24V30M8 28H14V40H8ZM34 28H40V40H34Z' },
-      { name: '이어폰', g: '', d: 'M10 10C16 6 22 10 21 17C20 21 16 22 16 22V38H11V20C6 18 6 13 10 10ZM38 10C32 6 26 10 27 17C28 21 32 22 32 22V38H37V20C42 18 42 13 38 10Z' },
-      { name: '스피커', g: '', d: 'M13 5H35V43H13ZM24 22A7 7 0 1 0 24 36A7 7 0 1 0 24 22ZM24 11A3 3 0 1 0 24 17A3 3 0 1 0 24 11Z' },
-      { name: '마이크', g: '', d: 'M18 6H30V26H18ZM12 22C12 38 36 38 36 22M24 34V42M16 42H32M18 13H23M18 19H23' }
+      { name: '헤드폰', kinds: ['무선 헤드폰', '유선 헤드폰', '게이밍 헤드셋'] },
+      { name: '이어폰', kinds: ['무선 이어폰', '유선 이어폰'] },
+      { name: '스피커', kinds: ['블루투스 스피커', '북쉘프 스피커', '사운드바'] },
+      { name: '마이크', kinds: ['USB 마이크', '핀 마이크'] }
     ] },
     { name: '컴퓨터', key: 'computer', subs: [
-      { name: '모니터', g: '', d: 'M5 9H43V33H5ZM24 33V41M15 41H33' },
-      { name: '키보드', g: '', d: 'M4 15H44V35H4ZM10 21H12M17 21H19M24 21H26M31 21H33M38 21H39M10 29H12M18 29H31M37 29H39' },
-      { name: '마우스', g: '', d: 'M24 6C15 6 13 12 13 20V30C13 38 17 42 24 42S35 38 35 30V20C35 12 33 6 24 6ZM13 21H35M24 6V21' },
-      { name: '거치대', g: '', d: 'M8 10H40V30H8ZM8 30L4 34H44L40 30M16 34L12 42H36L32 34' },
-      { name: '웹캠', g: '', d: 'M24 6A13 13 0 1 0 24 32A13 13 0 1 0 24 6ZM24 13A6 6 0 1 0 24 25A6 6 0 1 0 24 13ZM18 31L14 42H34L30 31' }
+      { name: '모니터', kinds: ['사무용 모니터', '게이밍 모니터', '휴대용 모니터'] },
+      { name: '키보드', kinds: ['기계식 키보드', '저소음 키보드', '무선 키보드'] },
+      { name: '마우스', kinds: ['무선 마우스', '게이밍 마우스', '버티컬 마우스'] },
+      { name: '거치대', kinds: ['노트북 거치대', '모니터 받침대', '태블릿 거치대'] },
+      { name: '웹캠', kinds: ['풀HD 웹캠', '4K 웹캠'] }
     ] },
     { name: '충전', key: 'charging', subs: [
-      { name: '보조 배터리', g: '', d: 'M14 8H34V42H14ZM20 8V4H28V8M26 16L20 26H28L22 35' },
-      { name: '충전기', g: '', d: 'M12 16H36V40H12ZM18 16V7M30 16V7M25 21L20 29H28L23 36' },
-      { name: '케이블', g: '', d: 'M8 6H18V16H8ZM13 16V30C13 44 35 44 35 30V24M30 12H40V24H30ZM33 12V6M37 12V6' },
-      { name: '무선 충전기', g: '', d: 'M24 30C13 30 6 33 6 36S13 42 24 42S42 39 42 36S35 30 24 30ZM25 6L19 16H28L22 26M12 12C9 16 9 20 12 24M36 12C39 16 39 20 36 24' }
+      { name: '보조 배터리', kinds: ['5000mAh', '10000mAh', '20000mAh 이상'] },
+      { name: '충전기', kinds: ['1포트 충전기', '멀티 충전기', '차량용 충전기'] },
+      { name: '케이블', kinds: ['USB-C 케이블', '라이트닝 케이블', '멀티 케이블'] },
+      { name: '무선 충전기', kinds: ['충전 패드', '충전 거치대'] }
     ] }
   ];
 
   /* 뷰티 메뉴. 세부 이름은 Code.gs의 SUBS와 같아야 해요. */
   var BEAUTY_MENU = [
     { name: '스킨케어', key: 'skincare', subs: [
-      { name: '토너', g: '', d: 'M17 16H31V42H17ZM20 16V6H28V16M17 25H31M17 34H31' },
-      { name: '세럼', g: '', d: 'M17 20H31V42H17ZM20 20V14H28V20M22 14V6H26V14M17 28H31' },
-      { name: '크림', g: '', d: 'M9 12H39V20H9ZM11 20H37V36C37 39 35 41 32 41H16C13 41 11 39 11 36ZM17 29H31' },
-      { name: '클렌징', g: '', d: 'M16 12H32V36H16ZM19 36H29V42H19ZM21 20H27M38 12A3 3 0 1 0 38 18A3 3 0 1 0 38 12ZM9 22A2.5 2.5 0 1 0 9 27A2.5 2.5 0 1 0 9 22ZM40 26h.01' },
-      { name: '선크림', g: '', d: 'M14 14H34V42H14ZM18 14V6H30V14M24 23A4 4 0 1 0 24 31A4 4 0 1 0 24 23ZM24 19V20M24 34V35M18 27H17M31 27H30' },
-      { name: '마스크팩', g: '', d: 'M11 10C18 6 30 6 37 10V24C37 34 31 42 24 42C17 42 11 34 11 24ZM16 20C18 18 20 18 22 20C20 22 18 22 16 20ZM26 20C28 18 30 18 32 20C30 22 28 22 26 20ZM20 33C22 31 26 31 28 33C26 35 22 35 20 33' }
+      { name: '토너', kinds: ['보습 토너', '진정 토너', '토너 패드'] },
+      { name: '세럼', kinds: ['수분 세럼', '비타민 세럼', '탄력 세럼'] },
+      { name: '크림', kinds: ['수분 크림', '진정 크림', '아이크림'] },
+      { name: '클렌징', kinds: ['클렌징 폼', '클렌징 오일', '클렌징 워터'] },
+      { name: '선크림', kinds: ['로션형 선크림', '선스틱', '선쿠션'] },
+      { name: '마스크팩', kinds: ['시트 마스크', '워시오프 팩', '수면 팩'] }
     ] },
     { name: '메이크업', key: 'makeup', subs: [
-      { name: '립', g: '', d: 'M15 26H33V43H15ZM18 26V18H30V26M20 18V10L28 5V18' },
-      { name: '쿠션', g: '', d: 'M24 5A13 13 0 1 0 24 31A13 13 0 1 0 24 5ZM7 31H41V35C41 42 7 42 7 35ZM16 16C17 12 19 10 22 10' },
-      { name: '아이섀도', g: '', d: 'M7 10H41V38H7ZM24 10V38M7 24H41M12 17H19M29 17H36M12 31H19M29 31H36' },
-      { name: '마스카라', g: '', d: 'M8 42L24 26M6 40L10 44M22 24L26 28L42 12C42 8 40 6 36 6ZM28 18L32 22M33 13L37 17' },
-      { name: '블러셔', g: '', d: 'M20 20A12 12 0 1 0 20 44A12 12 0 1 0 20 20ZM20 26A6 6 0 1 0 20 38A6 6 0 1 0 20 26ZM30 22L40 12M37 5L45 13C41 17 35 11 37 5' }
+      { name: '립', kinds: ['립스틱', '틴트', '립밤'] },
+      { name: '쿠션', kinds: ['매트 쿠션', '글로우 쿠션'] },
+      { name: '아이섀도', kinds: ['싱글 섀도', '섀도 팔레트'] },
+      { name: '마스카라', kinds: ['롱래시 마스카라', '볼륨 마스카라'] },
+      { name: '블러셔', kinds: ['파우더 블러셔', '크림 블러셔'] }
     ] },
     { name: '바디케어', key: 'bodycare', subs: [
-      { name: '바디워시', g: '', d: 'M13 20H35V42H13ZM20 20V15H28V20M24 15V8H35V12M19 31H29' },
-      { name: '바디로션', g: '', d: 'M15 22C15 18 33 18 33 22V42H15ZM21 19V13H27V19M24 13V7H15M20 30H28M20 35H28' },
-      { name: '핸드크림', g: '', d: 'M12 6H36L32 34H16ZM18 34H30V42H18ZM19 16H29' }
+      { name: '바디워시', kinds: ['보습 바디워시', '바디 스크럽'] },
+      { name: '바디로션', kinds: ['보습 로션', '바디 오일'] },
+      { name: '핸드크림', kinds: ['고보습 핸드크림', '향 핸드크림'] }
     ] },
     { name: '향수', key: 'fragrance', subs: [
-      { name: '향수', g: '', d: 'M11 20H37V42H11ZM19 20V13H29V20M17 6H31V13H17ZM11 30H37' },
-      { name: '고체 향수', g: '', d: 'M24 22C13 22 7 26 7 30V35C7 39 13 42 24 42S41 39 41 35V30C41 26 35 22 24 22ZM7 30C7 34 13 37 24 37S41 34 41 30M20 15C17 12 23 10 20 6M28 15C25 12 31 10 28 6' },
-      { name: '미스트', g: '', d: 'M14 20H30V42H14ZM18 20V13H28V20M28 15H32M38 9h.01M38 15h.01M38 21h.01M43 6h.01M43 15h.01M43 24h.01M14 30H30' }
+      { name: '향수', kinds: ['플로럴 향수', '시트러스 향수', '우디 향수'] },
+      { name: '고체 향수', kinds: ['플로럴 고체 향수', '우디 고체 향수'] },
+      { name: '미스트', kinds: ['바디 미스트', '헤어 미스트'] }
     ] }
   ];
 
@@ -615,19 +602,19 @@ html:not([lang=ko]) .menubtn span{font-size:0}
      all: 전체 목록, fresh: 최신순 목록, nav: 위쪽 줄 메뉴, picks: 무드나 피부 타입처럼 골라 보는 칸 */
   var SHOPS = {
     fashion: { name: '패션', menu: MENU, all: 'all', fresh: 'browse', nav: ['men', 'women', 'outer', 'tops', 'bottoms', 'inner', 'acc'], navLabel: '패션 카테고리',
-      banners: FASHION_BANNERS, quick: ['코트', '패딩', '니트', '후드', '데님', '슬랙스', '가방', '모자'], tabs: ['전체', '남성', '여성'].concat(CATS), find: '옷, 브랜드 검색',
+      banners: FASHION_BANNERS, tabs: ['전체', '남성', '여성'].concat(CATS), find: '옷, 브랜드 검색',
       picks: MOODS, pickTitle: '무드별 모아보기', pickText: '좋아하는 분위기를 고르면 어울리는 옷만 모아 보여줘요', pickLabel: '무드 고르기', has: function (p, v) { return p.mood === v; },
       how: ['마음에 드는 옷 고르기', '종류와 브랜드로 골라서 옷을 한눈에 볼 수 있어요.'] },
     living: { name: '홈·리빙', menu: LIVING_MENU, all: 'living-all', fresh: 'living-new', nav: ['furniture', 'lighting', 'kitchen', 'decor'], navLabel: '홈·리빙 카테고리',
-      banners: LIVING_BANNERS, quick: ['소파', '의자', '테이블', '테이블 램프', '컵', '냄비', '화분', '러그'], tabs: ['전체', '가구', '조명', '주방', '소품'], find: '가구, 브랜드 검색', tag: '공간',
+      banners: LIVING_BANNERS, tabs: ['전체', '가구', '조명', '주방', '소품'], find: '가구, 브랜드 검색', tag: '공간',
       picks: ROOMS, pickTitle: '공간별 모아보기', pickText: '공간을 고르면 어울리는 상품만 모아 보여줘요', pickLabel: '공간 고르기', has: function (p, v) { return skinsOf(p).indexOf(v) > -1; },
       how: ['마음에 드는 상품 고르기', '종류와 공간으로 골라서 상품을 한눈에 볼 수 있어요.'] },
     digital: { name: '디지털', menu: DIGITAL_MENU, all: 'digital-all', fresh: 'digital-new', nav: ['audio', 'computer', 'charging'], navLabel: '디지털 카테고리',
-      banners: DIGITAL_BANNERS, quick: ['헤드폰', '이어폰', '스피커', '모니터', '키보드', '마우스', '보조 배터리', '충전기'], tabs: ['전체', '음향', '컴퓨터', '충전'], find: '전자기기, 브랜드 검색', tag: '쓰임새',
+      banners: DIGITAL_BANNERS, tabs: ['전체', '음향', '컴퓨터', '충전'], find: '전자기기, 브랜드 검색', tag: '쓰임새',
       picks: USES, pickTitle: '쓰임새별 모아보기', pickText: '언제 쓸지 고르면 어울리는 상품만 모아 보여줘요', pickLabel: '쓰임새 고르기', has: function (p, v) { return skinsOf(p).indexOf(v) > -1; },
       how: ['마음에 드는 상품 고르기', '종류와 쓰임새로 골라서 상품을 한눈에 볼 수 있어요.'] },
     beauty: { name: '뷰티', tag: '피부 타입', menu: BEAUTY_MENU, all: 'beauty-all', fresh: 'beauty-new', nav: ['skincare', 'makeup', 'bodycare', 'fragrance'], navLabel: '뷰티 카테고리',
-      banners: BEAUTY_BANNERS, quick: ['토너', '세럼', '크림', '선크림', '립', '쿠션', '향수', '핸드크림'], tabs: ['전체', '스킨케어', '메이크업', '바디케어', '향수'], find: '화장품, 브랜드 검색',
+      banners: BEAUTY_BANNERS, tabs: ['전체', '스킨케어', '메이크업', '바디케어', '향수'], find: '화장품, 브랜드 검색',
       picks: SKINS, pickTitle: '피부 타입별 모아보기', pickText: '내 피부 타입을 고르면 맞춰 나온 제품만 모아 보여줘요', pickLabel: '피부 타입 고르기', has: function (p, v) { return skinsOf(p).indexOf(v) > -1; },
       how: ['마음에 드는 제품 고르기', '종류와 피부 타입으로 골라서 화장품을 한눈에 볼 수 있어요.'] }
   };
@@ -641,7 +628,8 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   if (['en', 'zh', 'ja'].indexOf(lang) < 0) lang = 'ko';
 
   var app = document.getElementById('app');
-  var ctx = { status: 'loading', routeKey: '', f: { gender: '전체', cat: '전체', sub: '전체', brand: '전체', skin: '전체', sort: '인기순' }, hero: 0, ban: 0, ad: 0, q: '', tab: '전체', pick: { fashion: MOODS[0].name, beauty: SKINS[0].name, living: ROOMS[0].name, digital: USES[0].name }, menu: { open: false, cat: '전체', gender: '전체' } };
+  var NAV = { cat: '', timer: 0, by: '' };
+  var ctx = { status: 'loading', routeKey: '', f: { gender: '전체', cat: '전체', sub: '전체', kind: '전체', brand: '전체', skin: '전체', sort: '인기순' }, hero: 0, ban: 0, ad: 0, q: '', tab: '전체', pick: { fashion: MOODS[0].name, beauty: SKINS[0].name, living: ROOMS[0].name, digital: USES[0].name }, menu: { open: false } };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -701,8 +689,10 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     return '<div class="topbar"><header class="top"><div class="wrap"><div class="brandbox">' + logo + '<span>YUN</span><span>NIM</span></a>' +
       (X && first ? '<a class="shopname hd" href="#' + k + '" aria-label="윤님 ' + X.name + ' 매장 첫 화면">' + X.name + '</a>' : '') + '</div>' +
       (first ? '<form class="search" id="search" role="search"><input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="상품 검색" placeholder="' + (X ? X.find : '상품, 브랜드 검색') + '" value="' + esc(ctx.q) + '"><button type="submit" aria-label="검색"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 2.5A6 6 0 1 0 8.5 14.5A6 6 0 1 0 8.5 2.5ZM13 13L18 18"/></svg></button></form>' : '') +
-      '<nav class="main" aria-label="주요 메뉴">' + links + '<a class="bag" href="#cart" aria-label="장바구니"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M5 8H19L20 21H4ZM8.5 8V7A3.5 3.5 0 0 1 15.5 7V8"/></svg><span>장바구니</span><b id="bagn">' + bagText() + '</b></a>' + (memberOn ? (M.user ? '<a href="#my">마이페이지</a>' : '<a href="#login">로그인</a>') : '') + langBox() + '<button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg><span>메뉴</span></button></nav></div></header>' +
-      (X && first ? '<nav class="subnav" aria-label="' + X.navLabel + '"><div class="wrap"><a href="#' + X.fresh + '">신상품</a><a href="#' + X.all + '">전체</a>' + X.nav.map(function (r) { return '<a href="#' + r + '">' + ROUTES[r].t + '</a>'; }).join('') + '</div></nav>' : '') + '</div>';
+      '<nav class="main" aria-label="주요 메뉴">' + links + '<a class="bag" href="#cart" aria-label="장바구니"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M5 8H19L20 21H4ZM8.5 8V7A3.5 3.5 0 0 1 15.5 7V8"/></svg><span>장바구니</span><b id="bagn">' + bagText() + '</b></a>' + (memberOn ? (M.user ? '<a href="#my">마이페이지</a>' : '<a href="#login">로그인</a>') : '') + langBox() + (X ? '' : '<button type="button" class="menubtn" data-act="menu" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5H18M2 10H18M2 15H18"/></svg><span>메뉴</span></button>') + '</nav></div></header>' +
+      (X ? '<nav class="subnav" aria-label="' + X.navLabel + '"><div class="wrap"><a href="#' + X.fresh + '">신상품</a><a href="#' + X.all + '">전체</a>' + X.nav.map(function (r) {
+        return ROUTES[r].c ? '<button type="button" data-act="cat" data-cat="' + r + '" aria-expanded="false">' + ROUTES[r].t + '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4L6 8L10 4"/></svg></button>' : '<a href="#' + r + '">' + ROUTES[r].t + '</a>';
+      }).join('') + '</div><div id="catpop"></div></nav>' : '') + '</div>';
   }
 
   /* ---- 추천 줄: 안내 문장과 추천 상품이 5초마다 번갈아 나와요. 추천 상품은 운영자 모드에서 '홍보 줄에 표시'를 체크한 상품이에요. ---- */
@@ -896,7 +886,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     return text.split(/\s+/).some(function (x) { return jamo(x.slice(0, word.length + 1)).indexOf(w) === 0; });
   }
   function hayOf(p) {
-    return [p.name, p.brand, p.cat, p.sub, p.mood, p.skin, storeOf(p)].concat([p.cat, p.sub, p.mood, storeOf(p)].concat(skinsOf(p)).map(function (v) { return v ? tr(v) : ''; })).join(' ').toLowerCase();
+    return [p.name, p.brand, p.cat, p.sub, p.kind, p.mood, p.skin, storeOf(p)].concat([p.cat, p.sub, p.kind, p.mood, storeOf(p)].concat(skinsOf(p)).map(function (v) { return v ? tr(v) : ''; })).join(' ').toLowerCase();
   }
   /* 글자가 그대로 맞는 상품을 먼저 찾고, 하나도 없을 때만 아직 덜 쓴 글자로 봐요 */
   function findHits(list, key) {
@@ -920,7 +910,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     hits.forEach(function (p) {
       var w = p.name.split(/\s+/);
       w.forEach(function (x, i) { if (/\d/.test(x)) return; add(x, 0, true); if (w[i + 1] && !/\d/.test(w[i + 1])) add(x + ' ' + w[i + 1], 0, true); });
-      add(p.sub, 1); add(p.cat, 1); add(p.mood, 1); skinsOf(p).forEach(function (v) { add(v, 1); }); add(p.brand, 1, true);
+      add(p.kind, 1); add(p.sub, 1); add(p.cat, 1); add(p.mood, 1); skinsOf(p).forEach(function (v) { add(v, 1); }); add(p.brand, 1, true);
     });
     return Object.keys(found).map(function (k) { return found[k]; }).sort(function (x, y) { return x.r - y.r || y.n - x.n || x.i - y.i; }).slice(0, 10);
   }
@@ -1001,11 +991,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   function pickRow(X, k) { return row6(popFirst(inStore(X.name).filter(function (p) { return X.has(p, ctx.pick[k]); })), '아직 ' + ctx.pick[k] + ' 상품이 없어요.'); }
   function viewShop(k) {
     var X = SHOPS[k], all = inStore(X.name);
-    var html = '<h1 class="sr">윤님 ' + X.name + '</h1>' + bannerHtml() + '<nav class="wrap quick" aria-label="많이 찾는 종류">' + X.quick.map(function (n) {
-      var c = X.menu.filter(function (m) { return m.subs.some(function (b) { return b.name === n; }); })[0];
-      var b = c.subs.filter(function (x) { return x.name === n; })[0];
-      return '<a href="#' + c.key + '?sub=' + encodeURIComponent(n) + '"><span>' + icon(b.d, 44, 1.75) + '</span>' + n + '</a>';
-    }).join('') + '</nav>';
+    var html = '<h1 class="sr">윤님 ' + X.name + '</h1>' + bannerHtml();
     if (!all.length) html += '<section class="wrap sec"><p class="empty" role="status">' + emptyText('아직 등록된 상품이 없어요.') + '</p></section>';
     else {
       html += '<section class="wrap sec" aria-label="새로 올라온 상품"><div class="sec-head"><h2 class="hd">새로 올라온 상품</h2><a class="more" href="#' + X.fresh + '">더보기 →</a></div><div class="line">' + row6(newest(all), '') + '</div></section>' +
@@ -1032,15 +1018,20 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     var m = MENU.concat(LIVING_MENU, DIGITAL_MENU, BEAUTY_MENU).filter(function (c) { return c.name === cat; })[0];
     return m ? m.subs.map(function (b) { return b.name; }) : [];
   }
+  function kindsOf(sub) {
+    var list = [];
+    MENU.concat(LIVING_MENU, DIGITAL_MENU, BEAUTY_MENU).forEach(function (c) { c.subs.forEach(function (b) { if (b.name === sub) list = b.kinds; }); });
+    return list;
+  }
   function viewList(key, query) {
     var R = ROUTES[key], X = SHOPS[shopAt(key)], fashion = X.name === FASHION;
     if (ctx.routeKey !== key + '?' + query) {
       ctx.routeKey = key + '?' + query;
       var q = new URLSearchParams(query);
-      var sub = q.get('sub'), g = q.get('g');
+      var sub = subsOf(R.c).indexOf(q.get('sub')) > -1 ? q.get('sub') : '전체', kind = q.get('kind'), g = q.get('g');
       ctx.f = {
         gender: R.g || (GENDERS.indexOf(g) > 0 ? g : '전체'), cat: R.c || '전체', brand: '전체', skin: '전체',
-        sub: subsOf(R.c).indexOf(sub) > -1 ? sub : '전체', sort: q.get('sort') === 'new' ? '최신순' : '인기순'
+        sub: sub, kind: kindsOf(sub).indexOf(kind) > -1 ? kind : '전체', sort: q.get('sort') === 'new' ? '최신순' : '인기순'
       };
     }
     var f = ctx.f;
@@ -1048,7 +1039,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     inStore(X.name).forEach(function (p) { if (brands.indexOf(p.brand) < 0) brands.push(p.brand); });
     var shown = (f.sort === '최신순' ? newest : popFirst)(inStore(X.name).filter(function (p) {
       return (!fashion || f.gender === '전체' || gOf(p) === '공용' || gOf(p) === f.gender) &&
-        (f.cat === '전체' || p.cat === f.cat) && (f.sub === '전체' || p.sub === f.sub) && (f.brand === '전체' || p.brand === f.brand) && (f.skin === '전체' || skinsOf(p).indexOf(f.skin) > -1);
+        (f.cat === '전체' || p.cat === f.cat) && (f.sub === '전체' || p.sub === f.sub) && (f.kind === '전체' || p.kind === f.kind) && (f.brand === '전체' || p.brand === f.brand) && (f.skin === '전체' || skinsOf(p).indexOf(f.skin) > -1);
     }));
     function row(label, k, values) {
       return '<div class="frow" role="group" aria-label="' + esc(label) + ' 필터"><span class="lab">' + esc(label) + '</span>' +
@@ -1056,7 +1047,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     }
     return '<main class="wrap"><div class="page-title"><h1 class="hd">' + esc(R.t) + (/상품$/.test(R.t) ? '' : ' 상품') + '</h1>' +
       '<p style="margin:0;font-size:15px">' + shown.length + '개 상품</p></div>' +
-      '<div class="filters">' + (fashion ? row('성별', 'gender', GENDERS) : '') + row('카테고리', 'cat', ['전체'].concat(X.menu.map(function (c) { return c.name; }))) + (f.cat === '전체' ? '' : row('세부', 'sub', ['전체'].concat(subsOf(f.cat)))) + (fashion ? '' : row(X.tag, 'skin', ['전체'].concat(X.picks.map(function (m) { return m.name; })))) + row('브랜드', 'brand', brands) + row('정렬', 'sort', ['인기순', '최신순']) + '</div>' +
+      '<div class="filters">' + (fashion ? row('성별', 'gender', GENDERS) : '') + row('카테고리', 'cat', ['전체'].concat(X.menu.map(function (c) { return c.name; }))) + (f.cat === '전체' ? '' : row('세부', 'sub', ['전체'].concat(subsOf(f.cat)))) + (f.sub === '전체' ? '' : row('종류', 'kind', ['전체'].concat(kindsOf(f.sub)))) + (fashion ? '' : row(X.tag, 'skin', ['전체'].concat(X.picks.map(function (m) { return m.name; })))) + row('브랜드', 'brand', brands) + row('정렬', 'sort', ['인기순', '최신순']) + '</div>' +
       (shown.length ? '<div class="grid">' + shown.map(function (p) { return card(p, true); }).join('') + '</div>' : '<p class="empty" role="status">' + emptyText('조건에 맞는 상품이 없어요.') + '</p>') +
       '</main>';
   }
@@ -1866,6 +1857,210 @@ html:not([lang=ko]) .menubtn span{font-size:0}
      화면은 늘 한국어로 만들고, 다른 언어를 고르면 아래 표대로 바꿔 보여줘요. 새 문장을 넣으면 DICT에도 [영어, 중국어, 일본어]를 넣어 주세요.
      상품명과 브랜드처럼 translate="no"나 data-raw가 붙은 곳은 그대로 둬요. */
   var DICT = {
+    "롱코트": ["Long coat", "长款大衣", "ロングコート"],
+    "숏코트": ["Short coat", "短款大衣", "ショートコート"],
+    "더플코트": ["Duffle coat", "牛角扣大衣", "ダッフルコート"],
+    "트렌치코트": ["Trench coat", "风衣", "トレンチコート"],
+    "롱패딩": ["Long puffer", "长款羽绒服", "ロングダウン"],
+    "숏패딩": ["Short puffer", "短款羽绒服", "ショートダウン"],
+    "경량 패딩": ["Light puffer", "轻薄羽绒服", "軽量ダウン"],
+    "블레이저": ["Blazer", "西装外套", "ブレザー"],
+    "데님 자켓": ["Denim jacket", "牛仔夹克", "デニムジャケット"],
+    "가죽 자켓": ["Leather jacket", "皮夹克", "レザージャケット"],
+    "바람막이": ["Windbreaker", "防风外套", "ウインドブレーカー"],
+    "라운드 가디건": ["Crewneck cardigan", "圆领开衫", "クルーネックカーディガン"],
+    "브이넥 가디건": ["V-neck cardigan", "V领开衫", "Vネックカーディガン"],
+    "카라 가디건": ["Collared cardigan", "翻领开衫", "襟付きカーディガン"],
+    "후드 집업": ["Zip-up hoodie", "连帽拉链衫", "ジップパーカー"],
+    "니트 집업": ["Zip-up knit", "针织拉链衫", "ニットジップアップ"],
+    "플리스 집업": ["Zip-up fleece", "抓绒拉链衫", "フリースジップアップ"],
+    "패딩 조끼": ["Puffer vest", "羽绒马甲", "ダウンベスト"],
+    "니트 조끼": ["Knit vest", "针织马甲", "ニットベスト"],
+    "반팔 티셔츠": ["Short-sleeve T-shirt", "短袖T恤", "半袖Tシャツ"],
+    "긴팔 티셔츠": ["Long-sleeve T-shirt", "长袖T恤", "長袖Tシャツ"],
+    "카라 티셔츠": ["Polo shirt", "Polo衫", "ポロシャツ"],
+    "민소매": ["Sleeveless top", "无袖上衣", "ノースリーブ"],
+    "옥스퍼드 셔츠": ["Oxford shirt", "牛津纺衬衫", "オックスフォードシャツ"],
+    "체크 셔츠": ["Check shirt", "格子衬衫", "チェックシャツ"],
+    "데님 셔츠": ["Denim shirt", "牛仔衬衫", "デニムシャツ"],
+    "블라우스": ["Blouse", "女式衬衫", "ブラウス"],
+    "라운드 니트": ["Crewneck knit", "圆领针织衫", "クルーネックニット"],
+    "브이넥 니트": ["V-neck knit", "V领针织衫", "Vネックニット"],
+    "터틀넥": ["Turtleneck", "高领衫", "タートルネック"],
+    "기본 맨투맨": ["Basic sweatshirt", "基础卫衣", "ベーシックスウェット"],
+    "반집업 맨투맨": ["Half-zip sweatshirt", "半拉链卫衣", "ハーフジップスウェット"],
+    "기모 맨투맨": ["Fleece-lined sweatshirt", "加绒卫衣", "裏起毛スウェット"],
+    "기본 후드": ["Basic hoodie", "基础连帽衫", "ベーシックパーカー"],
+    "오버핏 후드": ["Oversized hoodie", "宽松连帽衫", "オーバーサイズパーカー"],
+    "기모 후드": ["Fleece-lined hoodie", "加绒连帽衫", "裏起毛パーカー"],
+    "일자 데님": ["Straight jeans", "直筒牛仔裤", "ストレートデニム"],
+    "와이드 데님": ["Wide jeans", "阔腿牛仔裤", "ワイドデニム"],
+    "슬림 데님": ["Slim jeans", "修身牛仔裤", "スリムデニム"],
+    "부츠컷 데님": ["Bootcut jeans", "微喇牛仔裤", "ブーツカットデニム"],
+    "일자 슬랙스": ["Straight slacks", "直筒西裤", "ストレートスラックス"],
+    "와이드 슬랙스": ["Wide slacks", "阔腿西裤", "ワイドスラックス"],
+    "테이퍼드 슬랙스": ["Tapered slacks", "锥形西裤", "テーパードスラックス"],
+    "일자 치노": ["Straight chinos", "直筒休闲裤", "ストレートチノ"],
+    "와이드 치노": ["Wide chinos", "阔腿休闲裤", "ワイドチノ"],
+    "조거 팬츠": ["Joggers", "束脚裤", "ジョガーパンツ"],
+    "와이드 트레이닝": ["Wide track pants", "阔腿运动裤", "ワイドトレーニングパンツ"],
+    "트레이닝 세트": ["Tracksuit", "运动套装", "トレーニングセット"],
+    "데님 반바지": ["Denim shorts", "牛仔短裤", "デニムショートパンツ"],
+    "면 반바지": ["Cotton shorts", "棉质短裤", "コットンショートパンツ"],
+    "트레이닝 반바지": ["Track shorts", "运动短裤", "トレーニングショートパンツ"],
+    "미니스커트": ["Mini skirt", "短裙", "ミニスカート"],
+    "미디스커트": ["Midi skirt", "中长裙", "ミディスカート"],
+    "롱스커트": ["Long skirt", "长裙", "ロングスカート"],
+    "민소매 러닝": ["Sleeveless undershirt", "无袖背心", "ノースリーブインナー"],
+    "반팔 러닝": ["Short-sleeve undershirt", "短袖打底衫", "半袖インナー"],
+    "면 드로즈": ["Cotton boxer briefs", "棉质平角内裤", "綿ボクサーパンツ"],
+    "기능성 드로즈": ["Performance boxer briefs", "功能性平角内裤", "機能性ボクサーパンツ"],
+    "기본 캐미솔": ["Basic camisole", "基础吊带", "ベーシックキャミソール"],
+    "브라 캐미솔": ["Bra camisole", "带胸垫吊带", "ブラキャミソール"],
+    "파자마 세트": ["Pajama set", "睡衣套装", "パジャマセット"],
+    "홈웨어 상의": ["Loungewear top", "家居服上衣", "ルームウェアトップス"],
+    "홈웨어 하의": ["Loungewear bottoms", "家居服裤子", "ルームウェアボトムス"],
+    "볼캡": ["Baseball cap", "棒球帽", "キャップ"],
+    "비니": ["Beanie", "针织帽", "ビーニー"],
+    "버킷햇": ["Bucket hat", "渔夫帽", "バケットハット"],
+    "울 머플러": ["Wool scarf", "羊毛围巾", "ウールマフラー"],
+    "캐시미어 머플러": ["Cashmere scarf", "羊绒围巾", "カシミヤマフラー"],
+    "스카프": ["Light scarf", "丝巾", "スカーフ"],
+    "가죽 벨트": ["Leather belt", "皮带", "レザーベルト"],
+    "캔버스 벨트": ["Canvas belt", "帆布腰带", "キャンバスベルト"],
+    "백팩": ["Backpack", "双肩包", "リュック"],
+    "숄더백": ["Shoulder bag", "单肩包", "ショルダーバッグ"],
+    "크로스백": ["Crossbody bag", "斜挎包", "クロスボディバッグ"],
+    "토트백": ["Tote bag", "托特包", "トートバッグ"],
+    "발목 양말": ["Ankle socks", "短袜", "アンクルソックス"],
+    "중목 양말": ["Crew socks", "中筒袜", "クルーソックス"],
+    "니삭스": ["Knee socks", "及膝袜", "ハイソックス"],
+    "1인 소파": ["1-seat sofa", "单人沙发", "1人掛けソファ"],
+    "2인 소파": ["2-seat sofa", "双人沙发", "2人掛けソファ"],
+    "3인 이상 소파": ["Sofa for 3 or more", "三人及以上沙发", "3人掛け以上のソファ"],
+    "소파베드": ["Sofa bed", "沙发床", "ソファベッド"],
+    "식탁 의자": ["Dining chair", "餐椅", "ダイニングチェア"],
+    "사무용 의자": ["Office chair", "办公椅", "オフィスチェア"],
+    "스툴": ["Stool", "凳子", "スツール"],
+    "식탁": ["Dining table", "餐桌", "ダイニングテーブル"],
+    "책상": ["Desk", "书桌", "デスク"],
+    "사이드 테이블": ["Side table", "边桌", "サイドテーブル"],
+    "거실 테이블": ["Coffee table", "茶几", "リビングテーブル"],
+    "벽선반": ["Wall shelf", "壁挂置物架", "ウォールシェルフ"],
+    "책장": ["Bookcase", "书柜", "本棚"],
+    "수납장": ["Cabinet", "收纳柜", "収納棚"],
+    "싱글 침대": ["Single bed", "单人床", "シングルベッド"],
+    "퀸 침대": ["Queen bed", "大号双人床", "クイーンベッド"],
+    "매트리스": ["Mattress", "床垫", "マットレス"],
+    "침실 램프": ["Bedside lamp", "卧室台灯", "寝室ランプ"],
+    "책상 스탠드": ["Desk lamp", "书桌台灯", "デスクライト"],
+    "우드 장스탠드": ["Wood floor lamp", "木质落地灯", "ウッドフロアランプ"],
+    "메탈 장스탠드": ["Metal floor lamp", "金属落地灯", "メタルフロアランプ"],
+    "식탁 조명": ["Dining light", "餐厅吊灯", "ダイニング照明"],
+    "거실 조명": ["Living room light", "客厅吊灯", "リビング照明"],
+    "충전식 무드등": ["Rechargeable night light", "充电式氛围灯", "充電式ムードライト"],
+    "수면등": ["Sleep light", "助眠灯", "常夜灯"],
+    "머그컵": ["Mug", "马克杯", "マグカップ"],
+    "유리컵": ["Glass", "玻璃杯", "グラス"],
+    "텀블러": ["Tumbler", "保温杯", "タンブラー"],
+    "접시": ["Plate", "盘子", "皿"],
+    "밥공기와 국그릇": ["Rice & soup bowls", "饭碗和汤碗", "飯碗・汁椀"],
+    "볼": ["Mixing bowl", "料理碗", "ボウル"],
+    "무쇠 냄비": ["Cast iron pot", "铸铁锅", "鋳物鍋"],
+    "스테인리스 냄비": ["Stainless steel pot", "不锈钢锅", "ステンレス鍋"],
+    "프라이팬": ["Frying pan", "平底锅", "フライパン"],
+    "드리퍼": ["Dripper", "滤杯", "ドリッパー"],
+    "커피 그라인더": ["Coffee grinder", "磨豆机", "コーヒーミル"],
+    "커피 주전자": ["Coffee kettle", "手冲壶", "コーヒーケトル"],
+    "벽시계": ["Wall clock", "挂钟", "掛け時計"],
+    "탁상시계": ["Table clock", "台钟", "置き時計"],
+    "토분": ["Terracotta pot", "陶土花盆", "テラコッタ鉢"],
+    "도자기 화분": ["Ceramic pot", "陶瓷花盆", "陶器鉢"],
+    "화분 받침": ["Pot saucer", "花盆托盘", "鉢受け皿"],
+    "거실 러그": ["Living room rug", "客厅地毯", "リビングラグ"],
+    "발매트": ["Floor mat", "脚垫", "フロアマット"],
+    "캔들": ["Scented candle", "蜡烛", "アロマキャンドル"],
+    "디퓨저": ["Diffuser", "香薰扩香", "ディフューザー"],
+    "인센스": ["Incense", "线香", "お香"],
+    "전신 거울": ["Full-length mirror", "全身镜", "全身鏡"],
+    "탁상 거울": ["Table mirror", "台式镜", "卓上ミラー"],
+    "벽거울": ["Wall mirror", "壁镜", "ウォールミラー"],
+    "무선 헤드폰": ["Wireless headphones", "无线头戴式耳机", "ワイヤレスヘッドホン"],
+    "유선 헤드폰": ["Wired headphones", "有线头戴式耳机", "有線ヘッドホン"],
+    "게이밍 헤드셋": ["Gaming headset", "游戏耳麦", "ゲーミングヘッドセット"],
+    "무선 이어폰": ["Wireless earphones", "无线耳机", "ワイヤレスイヤホン"],
+    "유선 이어폰": ["Wired earphones", "有线耳机", "有線イヤホン"],
+    "블루투스 스피커": ["Bluetooth speaker", "蓝牙音箱", "Bluetoothスピーカー"],
+    "북쉘프 스피커": ["Bookshelf speaker", "书架音箱", "ブックシェルフスピーカー"],
+    "사운드바": ["Soundbar", "回音壁", "サウンドバー"],
+    "USB 마이크": ["USB microphone", "USB麦克风", "USBマイク"],
+    "핀 마이크": ["Lavalier microphone", "领夹麦克风", "ピンマイク"],
+    "사무용 모니터": ["Office monitor", "办公显示器", "オフィスモニター"],
+    "게이밍 모니터": ["Gaming monitor", "电竞显示器", "ゲーミングモニター"],
+    "휴대용 모니터": ["Portable monitor", "便携显示器", "モバイルモニター"],
+    "기계식 키보드": ["Mechanical keyboard", "机械键盘", "メカニカルキーボード"],
+    "저소음 키보드": ["Quiet keyboard", "静音键盘", "静音キーボード"],
+    "무선 키보드": ["Wireless keyboard", "无线键盘", "ワイヤレスキーボード"],
+    "무선 마우스": ["Wireless mouse", "无线鼠标", "ワイヤレスマウス"],
+    "게이밍 마우스": ["Gaming mouse", "游戏鼠标", "ゲーミングマウス"],
+    "버티컬 마우스": ["Vertical mouse", "垂直鼠标", "エルゴノミクスマウス"],
+    "노트북 거치대": ["Laptop stand", "笔记本支架", "ノートPCスタンド"],
+    "모니터 받침대": ["Monitor riser", "显示器支架", "モニター台"],
+    "태블릿 거치대": ["Tablet stand", "平板支架", "タブレットスタンド"],
+    "풀HD 웹캠": ["Full HD webcam", "全高清摄像头", "フルHDウェブカメラ"],
+    "4K 웹캠": ["4K webcam", "4K摄像头", "4Kウェブカメラ"],
+    "20000mAh 이상": ["20000mAh and up", "20000mAh以上", "20000mAh以上"],
+    "1포트 충전기": ["1-port charger", "单口充电器", "1ポート充電器"],
+    "멀티 충전기": ["Multi-port charger", "多口充电器", "マルチポート充電器"],
+    "차량용 충전기": ["Car charger", "车载充电器", "車載充電器"],
+    "USB-C 케이블": ["USB-C cable", "USB-C数据线", "USB-Cケーブル"],
+    "라이트닝 케이블": ["Lightning cable", "Lightning数据线", "Lightningケーブル"],
+    "멀티 케이블": ["Multi cable", "多合一数据线", "マルチケーブル"],
+    "충전 패드": ["Charging pad", "充电板", "充電パッド"],
+    "충전 거치대": ["Charging stand", "充电支架", "充電スタンド"],
+    "보습 토너": ["Hydrating toner", "保湿化妆水", "保湿化粧水"],
+    "진정 토너": ["Soothing toner", "舒缓化妆水", "鎮静化粧水"],
+    "토너 패드": ["Toner pads", "爽肤棉片", "トナーパッド"],
+    "수분 세럼": ["Hydrating serum", "补水精华", "保湿美容液"],
+    "비타민 세럼": ["Vitamin serum", "维生素精华", "ビタミン美容液"],
+    "탄력 세럼": ["Firming serum", "紧致精华", "ハリ美容液"],
+    "수분 크림": ["Hydrating cream", "补水面霜", "保湿クリーム"],
+    "진정 크림": ["Soothing cream", "舒缓面霜", "鎮静クリーム"],
+    "아이크림": ["Eye cream", "眼霜", "アイクリーム"],
+    "클렌징 폼": ["Cleansing foam", "洁面乳", "洗顔フォーム"],
+    "클렌징 오일": ["Cleansing oil", "卸妆油", "クレンジングオイル"],
+    "클렌징 워터": ["Cleansing water", "卸妆水", "クレンジングウォーター"],
+    "로션형 선크림": ["Lotion sunscreen", "乳液防晒", "ローション日焼け止め"],
+    "선스틱": ["Sun stick", "防晒棒", "サンスティック"],
+    "선쿠션": ["Sun cushion", "防晒气垫", "サンクッション"],
+    "시트 마스크": ["Sheet mask", "片状面膜", "シートマスク"],
+    "워시오프 팩": ["Wash-off mask", "水洗面膜", "洗い流すパック"],
+    "수면 팩": ["Sleeping mask", "睡眠面膜", "スリーピングパック"],
+    "립스틱": ["Lipstick", "口红", "口紅"],
+    "틴트": ["Lip tint", "唇釉", "ティント"],
+    "립밤": ["Lip balm", "润唇膏", "リップクリーム"],
+    "매트 쿠션": ["Matte cushion", "哑光气垫", "マットクッション"],
+    "글로우 쿠션": ["Glow cushion", "水光气垫", "ツヤクッション"],
+    "싱글 섀도": ["Single eyeshadow", "单色眼影", "単色アイシャドウ"],
+    "섀도 팔레트": ["Eyeshadow palette", "眼影盘", "アイシャドウパレット"],
+    "롱래시 마스카라": ["Lengthening mascara", "纤长睫毛膏", "ロングマスカラ"],
+    "볼륨 마스카라": ["Volume mascara", "浓密睫毛膏", "ボリュームマスカラ"],
+    "파우더 블러셔": ["Powder blush", "粉状腮红", "パウダーチーク"],
+    "크림 블러셔": ["Cream blush", "膏状腮红", "クリームチーク"],
+    "보습 바디워시": ["Moisturizing body wash", "保湿沐浴露", "保湿ボディソープ"],
+    "바디 스크럽": ["Body scrub", "身体磨砂膏", "ボディスクラブ"],
+    "보습 로션": ["Moisturizing lotion", "保湿身体乳", "保湿ローション"],
+    "바디 오일": ["Body oil", "身体油", "ボディオイル"],
+    "고보습 핸드크림": ["Rich hand cream", "深层保湿护手霜", "高保湿ハンドクリーム"],
+    "향 핸드크림": ["Scented hand cream", "香氛护手霜", "香りのハンドクリーム"],
+    "플로럴 향수": ["Floral perfume", "花香香水", "フローラル香水"],
+    "시트러스 향수": ["Citrus perfume", "柑橘香水", "シトラス香水"],
+    "우디 향수": ["Woody perfume", "木质香水", "ウッディ香水"],
+    "플로럴 고체 향수": ["Floral solid perfume", "花香固体香膏", "フローラル練り香水"],
+    "우디 고체 향수": ["Woody solid perfume", "木质固体香膏", "ウッディ練り香水"],
+    "바디 미스트": ["Body mist", "身体喷雾", "ボディミスト"],
+    "헤어 미스트": ["Hair mist", "头发喷雾", "ヘアミスト"],
+    "종류": ["Style", "款式", "タイプ"],
     "윤님": ["YUN NIM", "YUN NIM", "YUN NIM"],
     "윤님 뷰티": ["YUN NIM Beauty", "YUN NIM 美妆", "YUN NIM ビューティー"],
     "뷰티": ["Beauty", "美妆", "ビューティー"],
@@ -2382,6 +2577,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     [/^윤님 (.+)$/, ['YUN NIM {}', 'YUN NIM {}', 'YUN NIM {}']],
     [/^아직 (.+) 상품이 없어요\.$/, ['No {} products yet.', '还没有{}商品。', 'まだ{}の商品がありません。']],
     [/^(.+) 신상품 보기$/, ['{}: new in', '{}新品', '{}の新着を見る']],
+    [/^(.+) 전체$/, ['All {}', '全部{}', '{}すべて']],
     [/^(.+) 전체 보기$/, ['{}: view all', '{}全部', '{}をすべて見る']],
     [/^(.+) 필터$/, ['Filter by {}', '按{}筛选', '{}で絞り込む']],
     [/^(.+) 상품$/, ['{}', '{}商品', '{}の商品']]
@@ -2456,35 +2652,52 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     document.body.className = k ? 's-' + k : '';
     scene(k);
     app.innerHTML = header(route) + adBar(route) + '<div id="found" role="status">' + (route === 'home' || route === k ? foundHtml() : '') + '</div>' + body + footer(route);
+    if (NAV.cat) showCat(NAV.cat);
     q = typing && document.getElementById('q');
     if (route === 'item') seenItem();
     if (q) { q.focus({ preventScroll: true }); try { q.setSelectionRange(at, at); } catch (e) {} }
   }
 
-  /* ---- 메뉴: 오른쪽 절반에 열리고 나머지는 어둡게 보여요 ---- */
-  var drawer = document.getElementById('drawer');
-  function menuHref(key, extra) {
-    var q = new URLSearchParams(extra);
-    if (ctx.menu.gender !== '전체' && shopAt(key) === 'fashion') q.set('g', ctx.menu.gender);
-    var s = q.toString();
-    return '#' + key + (s ? '?' + s : '');
-  }
-  function menuBody() {
-    var m = ctx.menu, X = SHOPS[shopAt(routeNow())], fashion = X.name === FASHION, list = X.menu;
-    function tab(k, v) { return '<button type="button" class="' + (k === 'gender' ? 'mg' : 'mr') + '" data-act="mset" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (m[k] === v) + '">' + v + '</button>'; }
-    return (fashion ? '<div class="mgs" role="group" aria-label="성별">' + GENDERS.map(function (v) { return tab('gender', v); }).join('') + '</div>' : '') +
-      '<div class="mcols"><nav class="mrail" aria-label="카테고리 목록">' + ['전체'].concat(list.map(function (c) { return c.name; })).map(function (v) { return tab('cat', v); }).join('') + '</nav><div class="mlist">' +
-      (m.cat === '전체' ? '<a class="mline" href="#' + X.fresh + '">전체 둘러보기 (최신순)</a>' : '') +
-      list.filter(function (c) { return m.cat === '전체' || c.name === m.cat; }).map(function (c) {
-        return '<section aria-label="' + c.name + '"><h3>' + c.name + '</h3><div class="mtwo">' +
-          '<a class="mline" href="' + esc(menuHref(c.key, { sort: 'new' })) + '" aria-label="' + c.name + ' 신상품 보기">신상품 보기</a>' +
-          '<a class="mline" href="' + esc(menuHref(c.key, {})) + '" aria-label="' + c.name + ' 전체 보기">전체 보기</a></div><div class="mgrid">' +
-          c.subs.filter(function (b) { return !fashion || m.gender === '전체' || !b.g || b.g === m.gender; }).map(function (b) {
-            return '<a class="msub" href="' + esc(menuHref(c.key, { sub: b.name })) + '"><span class="mic"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="' + b.d + '"/></svg></span>' + b.name + '</a>';
-          }).join('') + '</div></section>';
+  /* ---- 카테고리 줄: 마우스를 올리면(휴대폰은 누르면) 바로 아래 작은 창에 세부 카테고리와 종류가 나와요 ---- */
+  function catBtn(key) { return app.querySelector('[data-cat="' + key + '"]'); }
+  function showCat(key) {
+    clearTimeout(NAV.timer);
+    var X = SHOPS[shopAt(routeNow())], box = document.getElementById('catpop'), btn = catBtn(key);
+    var c = X && X.menu.filter(function (m) { return m.key === key; })[0];
+    NAV.cat = c && box && btn ? key : '';
+    if (!NAV.cat) return;
+    var full = box.parentNode.offsetWidth, n = full < 520 || c.subs.length === 4 ? 2 : 3;
+    var w = Math.min(n * 136 + (n - 1) * 16 + 42, full - 16), left = Math.max(8, Math.min(btn.offsetLeft - btn.parentNode.scrollLeft, full - w - 8));
+    function href(sub, kind) { return '#' + key + '?sub=' + encodeURIComponent(sub) + (kind ? '&amp;kind=' + encodeURIComponent(kind) : ''); }
+    app.querySelectorAll('[data-cat]').forEach(function (b) { b.setAttribute('aria-expanded', String(b === btn)); });
+    box.innerHTML = '<div class="pop" role="group" aria-label="' + c.name + '" style="left:' + left + 'px;width:' + w + 'px"><a class="pall" href="#' + key + '">' + c.name + ' 전체</a><div class="pcols" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' +
+      c.subs.map(function (b) {
+        return '<div><a class="ph" href="' + href(b.name) + '">' + b.name + '</a>' + b.kinds.map(function (v) { return '<a class="pk" href="' + href(b.name, v) + '">' + v + '</a>'; }).join('') + '</div>';
       }).join('') + '</div></div>';
   }
-  /* 매장 밖에서는 매장 목록, 매장 안에서는 그 매장의 카테고리가 나와요 */
+  function hideCat() {
+    clearTimeout(NAV.timer);
+    if (!NAV.cat) return;
+    NAV.cat = '';
+    var box = document.getElementById('catpop');
+    if (box) box.innerHTML = '';
+    app.querySelectorAll('[data-cat]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+  }
+  function catLater(fn, ms) { clearTimeout(NAV.timer); NAV.timer = setTimeout(fn, ms); }
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType !== 'mouse' || !e.target.closest) return;
+    var b = e.target.closest('[data-cat]'), key = b && b.getAttribute('data-cat');
+    if (b && key !== NAV.cat) catLater(function () { showCat(key); }, NAV.cat ? 120 : 60);
+    else if (b || e.target.closest('.pop')) clearTimeout(NAV.timer);
+    else catLater(hideCat, 220);
+  });
+  document.documentElement.addEventListener('mouseleave', function () { catLater(hideCat, 220); });
+  document.addEventListener('pointerdown', function (e) { NAV.by = e.pointerType; if (!e.target.closest || !e.target.closest('.subnav')) hideCat(); });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.pop a')) hideCat(); });
+
+  /* ---- 매장 메뉴: 오른쪽 절반에 열리고 나머지는 어둡게 보여요 ---- */
+  var drawer = document.getElementById('drawer');
+  /* 매장 밖에서만 나와요. 매장 안에서는 위쪽 카테고리 줄을 써요 */
   function storeMenu() {
     return '<nav class="stores" aria-label="매장 목록">' + STORES.map(function (t) {
       var inner = icon(t.icon, 30, 2) + '윤님 ' + t.name;
@@ -2492,12 +2705,10 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     }).join('') + '</nav>';
   }
   function openMenu() {
-    var k = shopAt(routeNow()), home = !k;
-    if (ctx.menu.shop !== k) { ctx.menu.shop = k; ctx.menu.cat = '전체'; ctx.menu.gender = '전체'; }
     ctx.menu.open = true;
-    drawer.innerHTML = '<div class="mwrap" role="dialog" aria-modal="true" aria-label="' + (home ? '매장 메뉴' : '카테고리 메뉴') + '"><div class="mdim" data-act="mclose"></div><div class="mpanel">' +
-      '<div class="mhead"><h2 class="hd">' + (home ? '매장' : '카테고리') + '</h2><button type="button" class="mx" data-act="mclose" aria-label="메뉴 닫기"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3L19 19M19 3L3 19"/></svg></button></div>' +
-      '<div id="mbody">' + (home ? storeMenu() : menuBody()) + '</div></div></div>';
+    drawer.innerHTML = '<div class="mwrap" role="dialog" aria-modal="true" aria-label="매장 메뉴"><div class="mdim" data-act="mclose"></div><div class="mpanel">' +
+      '<div class="mhead"><h2 class="hd">매장</h2><button type="button" class="mx" data-act="mclose" aria-label="메뉴 닫기"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3L19 19M19 3L3 19"/></svg></button></div>' +
+      '<div id="mbody">' + storeMenu() + '</div></div></div>';
     app.inert = true;
     document.documentElement.classList.add('menu-open');
     drawer.querySelector('.mx').focus();
@@ -2511,7 +2722,11 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     var b = refocus && app.querySelector('[data-act="menu"]');
     if (b) b.focus();
   }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    closeMenu(true);
+    if (NAV.cat) { var b = catBtn(NAV.cat); hideCat(); if (b) b.focus(); }
+  });
   drawer.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
 
   document.addEventListener('click', function (e) {
@@ -2549,17 +2764,17 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'mclose') { closeMenu(true); return; }
-    if (act === 'mset') {
-      var mk = el.getAttribute('data-k'), mv = el.getAttribute('data-v');
-      ctx.menu[mk] = mv;
-      document.getElementById('mbody').innerHTML = menuBody();
-      drawer.querySelector('[data-k="' + mk + '"][data-v="' + mv + '"]').focus();
+    if (act === 'cat') {
+      /* 마우스로는 올리기만 해도 열려 있으니 그대로 두고, 손가락이나 키보드로는 열고 닫아요 */
+      var ck = el.getAttribute('data-cat');
+      if (NAV.cat === ck && !(e.detail && NAV.by === 'mouse')) hideCat(); else showCat(ck);
       return;
     }
     if (act === 'f') {
       var k = el.getAttribute('data-k');
       ctx.f[k] = el.getAttribute('data-v');
       if (k === 'cat') ctx.f.sub = '전체';
+      if (k === 'cat' || k === 'sub') ctx.f.kind = '전체';
       render();
       return;
     }
@@ -2574,6 +2789,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   document.addEventListener('change', function (e) { if (e.target.id === 'lang') setLang(e.target.value); });
   window.addEventListener('hashchange', function () {
     closeMenu(false);
+    hideCat();
     hideAdded();
     ctx.tab = '전체';
     M.leaving = false;
