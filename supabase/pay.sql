@@ -27,5 +27,12 @@ revoke all on public.order_drafts from anon, authenticated;
 -- 2. 주문에 토스 결제 번호를 같이 저장해요. 환불할 때 필요해요.
 alter table public.orders add column if not exists pay_key text not null default '';
 
+-- 3. 결제 서버(service_role)가 쓰는 표의 권한. 새 프로젝트는 자동으로 안 붙어서 직접 줘요.
+grant usage on schema public to service_role;
+grant select on public.profiles, public.addresses to service_role;
+grant select, delete on public.cart_items to service_role;
+grant select, insert on public.orders to service_role;
+grant select, insert, delete on public.order_drafts to service_role;
+
 notify pgrst, 'reload schema';
 select '결제 설정이 끝났어요' as "결과";
