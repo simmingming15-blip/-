@@ -312,6 +312,22 @@ a.store:hover .arrow,a.store:focus-visible .arrow{opacity:1;transform:translateX
 .joining legend{padding:0;font-size:14px;font-weight:700}
 .joining .chk{align-items:flex-start;line-height:1.5;padding:6px 0}
 .joining .chk b{white-space:nowrap}
+
+.testpay{margin:0 0 20px;padding:12px 16px;border:1px solid var(--line);border-radius:4px;background:var(--rail)}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px}
+.agree{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.agree .chk{align-items:flex-start;line-height:1.5;padding:6px 0}
+.agree .chk b{white-space:nowrap}
+.linkbtn{align-self:flex-start;min-height:44px;border:0;padding:0;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.rules{margin:0;padding-left:20px;font-size:14px;line-height:1.8}
+.rules[hidden]{display:none}
+#paymsg:empty{display:none}
+.narrow{max-width:720px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;font-size:14px;line-height:1.5}
+.flow li{padding-top:10px;border-top:4px solid var(--line-soft,#C9CED6);word-break:keep-all}
+.flow li.on{border-color:var(--fg);font-weight:700}
+.kv .right{text-align:right;overflow-wrap:anywhere}
+.waitbox{align-items:flex-start}
 #postbox{height:440px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 #postbox[hidden]{display:none}
 nav.main a.bag{gap:6px}
@@ -709,7 +725,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     return '<a class="adlink" data-id="' + esc(p.id) + '" href="' + esc(itemUrl(p)) + '" aria-label="' + esc(p.name + ', ' + p.brand + ' 상품 보기') + '">' + (img ? '<img src="' + img + '" alt="">' : '') + '<span translate="no">' + esc(p.brand + ' ' + p.name) + '</span>' + (p.price > 0 ? '<b>' + esc(priceText(p)) + '</b>' : '') + '<i aria-hidden="true">→</i></a>';
   }
   function adBar(route) {
-    if (['login', 'join', 'my', 'item', 'cart', 'checkout'].indexOf(route) > -1 || DOCS[route]) return '';
+    if (['login', 'join', 'my', 'item', 'cart', 'checkout', 'paying', 'done', 'payfail'].indexOf(route) > -1 || DOCS[route]) return '';
     return '<aside class="ad" aria-label="추천 상품"><div class="wrap"><b class="tag">추천</b><div id="adslot">' + adSlot() + '</div></div></aside>';
   }
   /* 마우스를 올리거나 키보드로 고르고 있으면 넘기지 않아요 */
@@ -1066,11 +1082,20 @@ html:not([lang=ko]) .menubtn span{font-size:0}
   var SB_SRI = 'sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7';
 
   var sb = null;
+  var ORDER_COLS = 'no,items,goods,fee,total,status,courier,invoice,pay_method,ship_name,ship_addr,memo,created_at';
   var M = blank('off');   /* state: off | loading | out | in | error */
   function blank(state) { return { state: state, user: null, recent: [], brands: [], addrs: [], orders: [], addrOk: true, orderOk: true, prof: null, profOk: true, leaving: false }; }
   function recall(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function keep(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   var memberOn = LOGIN_OPEN || recall('yunnim-login-test') === '1';
+  var PAYBACK = null; /* 결제창에서 돌아온 결과 */
+  (function () {
+    var q = new URLSearchParams(location.search), kind = q.get('pay');
+    if (kind !== 'ok' && kind !== 'fail') return;
+    PAYBACK = { ok: kind === 'ok', key: q.get('paymentKey') || '', no: q.get('orderId') || '', amount: q.get('amount') || '', code: q.get('code') || '', msg: (q.get('message') || '').slice(0, 200), sent: false };
+    history.replaceState(null, '', location.pathname + (PAYBACK.ok ? '#paying' : '#payfail?code=' + encodeURIComponent(PAYBACK.code)));
+    memberOn = true;
+  })();
 
   var toastTimer = 0;
   function toast(text) {
@@ -1122,7 +1147,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
       sb.from('recent_views').select('product_id').order('seen_at', { ascending: false }),
       sb.from('brand_follows').select('brand').order('created_at'),
       sb.from('addresses').select('id,name,phone,zip,road,detail,is_main').order('created_at'),
-      sb.from('orders').select('no,items,total,status,courier,invoice,created_at').order('created_at', { ascending: false }).limit(50),
+      sb.from('orders').select(ORDER_COLS).order('created_at', { ascending: false }).limit(50),
       sb.from('profiles').select('name,gender,birth_year,stats_ok').maybeSingle()
     ]).then(function (r) {
       if (!M.user || M.user.id !== id) return;
@@ -1318,8 +1343,15 @@ html:not([lang=ko]) .menubtn span{font-size:0}
 
   /* ==== 장바구니, 상품 상세, 주문 ====
      장바구니는 이 브라우저에 저장하고, 로그인하면 Supabase(supabase/cart.sql)와 맞춰서 모든 기기에 똑같이 보여요. 가격은 늘 최신 상품 목록에서 읽어요. 배송지는 로그인한 회원만 Supabase에 저장해요. */
-  /* PAY_OPEN: 결제 회사를 연결하기 전에는 꼭 false로 둬요. false면 주문 버튼이 막혀 있어요. */
-  var PAY_OPEN = false;
+  /* 토스페이먼츠 "API 개별 연동 키"의 클라이언트 키예요. 공개돼도 괜찮은 키예요. 비워 두면 결제 버튼이 막혀요.
+     test_로 시작하면 테스트 결제라서 돈이 빠져나가지 않아요. 진짜로 팔 때는 live_ 키로 바꿔요.
+     결제 승인은 Supabase의 pay 함수(supabase/functions/pay)가 해요. 시크릿 키는 거기에만 있어요. */
+  var TOSS_CK = 'test_ck_c19Hb7RO3w50NPA2J1L6mtSOPgcjtfimDG';
+  var TOSS_LIB = 'https://js.tosspayments.com/v2/standard';
+  var PAY_OPEN = !!TOSS_CK;
+  var PAY_TEST = /^test_/.test(TOSS_CK);
+  var MEMOS = ['', '문 앞에 놓아 주세요', '직접 받을게요', '배송 전에 연락 주세요', '경비실에 맡겨 주세요'];
+  var PAY = { memo: '', method: 'CARD', agree: false, rule: false, busy: false, err: '' }; /* 주문 화면에서 고르는 중인 것 */
   var FEE = 3000, FREE = 30000; /* 배송비, 무료 배송 기준 */
   var POST_LIB = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'; /* 카카오 우편번호 서비스 (무료, 키 없음) */
   var I = { key: '', size: '', n: 1 };                              /* 상품 상세에서 고르는 중인 것 */
@@ -1485,9 +1517,143 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     if (M.state !== 'in') return note('불러오는 중이에요…');
     var list = buying();
     if (!list.length) return note(ctx.status === 'loading' ? emptyText('') : '주문할 상품이 없어요. <a href="#home">상품 둘러보기</a>');
-    return '<main class="wrap shopping"><h1 class="hd">주문·결제</h1><div class="split"><div class="main"><section class="box" aria-labelledby="co-a"><h2 id="co-a">배송지</h2><div id="addrbox">' + addrBox(true) + '</div></section>' +
-      '<section class="box"><h2>주문 상품</h2>' + list.map(function (x) { return '<div class="orow">' + smallPic(x.p) + '<div class="stack-tight ci"><b translate="no">' + esc(x.p.name) + '</b>' + infoOf(x) + '<span class="meta">' + x.n + '개</span></div><b class="price">' + won(x.p.price * x.n) + '</b></div>'; }).join('') + '</section></div>' +
-      '<section class="box side" aria-label="결제 금액"><h2>결제 금액</h2>' + sumHtml(sumOf(list)) + '<button type="button" class="btn" disabled>결제 준비 중</button><p class="fine">아직 결제를 연결하는 중이라 주문할 수 없어요. 배송지는 지금 저장해 둘 수 있어요.</p></section></div></main>';
+    var m = sumOf(list);
+    function way(v, label, tip) { return '<label class="pick"><input type="radio" name="pay-m" value="' + v + '"' + (PAY.method === v ? ' checked' : '') + '><span class="ci"><b>' + label + '</b><br><span class="meta">' + tip + '</span></span></label>'; }
+    return '<main class="wrap shopping"><h1 class="hd">주문·결제</h1>' + (PAY_OPEN && PAY_TEST ? '<p class="note testpay" role="note"><b>지금은 테스트 결제예요.</b> 결제해도 실제로 돈이 빠져나가지 않아요.</p>' : '') + '<div class="split"><div class="main">' +
+      '<section class="box"><h2>주문하는 분</h2><div class="stack-tight"><div class="kv"><span>이름</span><b translate="no">' + esc(myName()) + '</b></div><div class="kv"><span>이메일</span><span translate="no">' + esc(M.user.email || '') + '</span></div></div><p class="fine">주문 내역은 마이페이지에서 볼 수 있어요. 이름은 <a href="#join">내 정보 고치기</a>에서 바꿔요.</p></section>' +
+      '<section class="box" aria-labelledby="co-a"><h2 id="co-a">배송지</h2><div id="addrbox">' + addrBox(true) + '</div><label class="fld"><span>배송 메모</span><select id="pay-memo">' + MEMOS.map(function (v) { return '<option value="' + v + '"' + (PAY.memo === v ? ' selected' : '') + '>' + (v || '선택 안 함') + '</option>'; }).join('') + '</select></label></section>' +
+      '<section class="box"><h2>주문 상품</h2>' + list.map(function (x) { return '<div class="orow">' + smallPic(x.p) + '<div class="stack-tight ci"><b translate="no">' + esc(x.p.name) + '</b>' + infoOf(x) + '<span class="meta">' + x.n + '개</span></div><b class="price">' + won(x.p.price * x.n) + '</b></div>'; }).join('') + '</section>' +
+      '<section class="box"><h2>결제 수단</h2><div class="ways" role="radiogroup" aria-label="결제 수단">' + way('CARD', '카드·간편결제', '신용·체크카드, 토스페이, 카카오페이, 네이버페이') + way('TRANSFER', '계좌이체', '은행 계좌에서 바로 빠져나가요') + '</div><p class="fine">카드 번호와 계좌 비밀번호는 결제 회사 창에만 적어요. 윤님에는 저장되지 않아요.</p></section></div>' +
+      '<section class="box side" aria-label="결제 금액"><h2>결제 금액</h2>' + sumHtml(m) + (m.goods && m.goods < FREE ? '<p class="fine">' + won(FREE - m.goods) + ' 더 사면 배송비가 무료예요.</p>' : '') +
+      '<div class="agree"><label class="chk"><input type="checkbox" id="pay-agree"' + (PAY.agree ? ' checked' : '') + '><span><b>[필수]</b> 주문 상품, 금액, 배송지를 확인했고 결제에 동의해요.</span></label>' +
+      '<button type="button" class="linkbtn" data-act="payrule" aria-expanded="' + PAY.rule + '" aria-controls="payrule">취소·교환·반품 기준 보기</button><ul id="payrule" class="rules"' + (PAY.rule ? '' : ' hidden') + '><li>배송이 시작되기 전에는 연락하면 바로 취소해 드려요.</li><li>받은 날부터 7일 안에 교환이나 반품을 신청할 수 있어요.</li><li>단순 변심이면 왕복 배송비 6,000원을 내야 해요.</li><li>상품이 잘못 왔거나 망가졌으면 배송비는 윤님이 내요.</li></ul></div>' +
+      '<p class="msg err" id="paymsg" role="alert">' + esc(PAY.err) + '</p>' +
+      (PAY_OPEN ? '<button type="button" class="btn" data-act="pay"' + (PAY.busy ? ' disabled' : '') + '>' + (PAY.busy ? '결제창을 여는 중이에요…' : won(m.total) + ' 결제하기') + '</button><p class="fine">누르면 토스페이먼츠 결제창이 열려요.</p>'
+        : '<button type="button" class="btn" disabled>결제 준비 중</button><p class="fine">아직 결제를 연결하는 중이라 주문할 수 없어요. 배송지는 지금 저장해 둘 수 있어요.</p>') + '</section></div></main>';
+  }
+
+  /* ---- 결제: 서버(pay 함수)가 가격과 재고를 다시 계산해서 주문서를 만들고, 토스 결제창을 열어요.
+     결제가 끝나면 ?pay=ok로 돌아오고, 서버가 승인해야 주문이 생겨요. ---- */
+  var tossJob = null;
+  function tossLib() {
+    if (window.TossPayments) return Promise.resolve();
+    if (tossJob) return tossJob;
+    tossJob = new Promise(function (ok, bad) {
+      var s = document.createElement('script');
+      s.src = TOSS_LIB;
+      s.onload = function () { window.TossPayments ? ok() : bad(new Error('NO_TOSS')); };
+      s.onerror = function () { tossJob = null; bad(new Error('NO_TOSS')); };
+      document.head.appendChild(s);
+    });
+    return tossJob;
+  }
+  function payCall(body) {
+    return sb.functions.invoke('pay', { body: body }).then(function (r) {
+      if (r.error || !r.data) { var e = new Error('PAY_SERVER'); e.why = r.error; throw e; }
+      if (r.data.error) throw r.data;
+      return r.data;
+    });
+  }
+  var PAY_SAY = { PAY_SERVER: '결제 서버에 연결하지 못했어요. 잠시 후 다시 해 주세요.', NO_TOSS: '결제창을 불러오지 못했어요. 새로고침해 주세요.', USER_CANCEL: '결제를 취소했어요. 다시 결제할 수 있어요.' };
+  function sayPay(e) {
+    var code = e && (e.error || e.code || e.message);
+    if (PAY_SAY[code]) return PAY_SAY[code];
+    var t = e && e.message;
+    return t && /[가-힣]/.test(t) ? t : '결제를 시작하지 못했어요. 잠시 후 다시 해 주세요.';
+  }
+  function payMsg(t) { PAY.err = t; var n = document.getElementById('paymsg'); if (n) n.textContent = t; }
+  function payBtn() {
+    var b = app.querySelector('[data-act="pay"]'), m = sumOf(buying());
+    if (!b) return;
+    b.disabled = PAY.busy;
+    b.textContent = PAY.busy ? '결제창을 여는 중이에요…' : won(m.total) + ' 결제하기';
+  }
+  function startPay() {
+    if (PAY.busy || !PAY_OPEN || M.state !== 'in') return;
+    var list = buying(), a = mainAddr(), one = !!recall('yunnim-buy'), no = '';
+    if (!list.length) return payMsg('주문할 상품이 없어요.');
+    if (!a) { payMsg('배송지를 추가해 주세요.'); var n = app.querySelector('[data-act="anew"]'); if (n) n.focus(); return; }
+    if (!PAY.agree) { payMsg('주문 내용을 확인하고 동의에 체크해 주세요.'); document.getElementById('pay-agree').focus(); return; }
+    PAY.busy = true; payMsg(''); payBtn();
+    Promise.all([tossLib(), payCall({ act: 'start', items: list.map(function (x) { return { id: String(x.p.id), size: x.size, n: x.n }; }), addr: a.id, memo: PAY.memo, method: PAY.method, cart: !one })]).then(function (r) {
+      var d = r[1], req = { method: PAY.method, amount: { currency: 'KRW', value: d.total }, orderId: d.no, orderName: d.orderName, customerName: d.name,
+        successUrl: location.origin + location.pathname + '?pay=ok', failUrl: location.origin + location.pathname + '?pay=fail' };
+      no = d.no;
+      if (d.email) req.customerEmail = d.email;
+      if (PAY.method === 'CARD') req.card = { useEscrow: false, flowMode: 'DEFAULT', useCardPoint: false, useAppCardOnly: false };
+      else req.transfer = { cashReceipt: { type: '소득공제' }, useEscrow: false };
+      keep('yunnim-paying', JSON.stringify({ no: d.no, one: one }));
+      return window.TossPayments(TOSS_CK).payment({ customerKey: M.user.id }).requestPayment(req);
+    }).catch(function (e) {
+      if (no) { payCall({ act: 'drop', orderId: no }).catch(function () {}); keep('yunnim-paying', ''); }
+      PAY.busy = false; payBtn();
+      if (!e || e.code !== 'USER_CANCEL') console.error('결제를 시작하지 못했어요:', e);
+      if (e && e.error === 'SHORT' && e.short) payMsg('재고가 모자라요: ' + e.short.map(function (x) { return x.name + ' (' + x.left + '개 남음)'; }).join(', '));
+      else payMsg(sayPay(e));
+    });
+  }
+  /* 결제창에서 돌아오면 서버가 승인해요. 새로고침해도 한 번만 승인돼요. */
+  function finishPay() {
+    var B = PAYBACK;
+    if (!B || B.sent || M.state !== 'in') return;
+    B.sent = true;
+    var mine = {};
+    try { mine = JSON.parse(recall('yunnim-paying') || '{}') || {}; } catch (e) {}
+    payCall({ act: 'confirm', paymentKey: B.key, orderId: B.no, amount: Number(B.amount) }).then(function (d) {
+      keep('yunnim-paying', '');
+      PAY.agree = false; PAY.err = '';
+      if (mine.no === d.no && mine.one) keep('yunnim-buy', '');
+      else { putCart([]); keep('yunnim-cart-base', ''); syncCart(); }
+      return sb.from('orders').select(ORDER_COLS).order('created_at', { ascending: false }).limit(50).then(function (r) {
+        if (!r.error) { M.orders = r.data; M.orderOk = true; }
+        PAYBACK = null;
+        location.replace('#done?no=' + encodeURIComponent(d.no));
+      });
+    }).catch(function (e) {
+      console.error('결제를 승인하지 못했어요:', e);
+      PAYBACK = null;
+      keep('yunnim-paying', '');
+      var code = e && e.error || 'PAY_SERVER';
+      keep('yunnim-payerr', JSON.stringify({ code: code, msg: sayPay(e) }));
+      location.replace('#payfail?code=' + encodeURIComponent(code));
+    });
+  }
+  function viewPaying() {
+    if (M.state === 'out') return note('로그인이 풀렸어요. 다시 로그인한 다음 마이페이지에서 주문을 확인해 주세요. 결제가 끝나지 않았으면 돈은 빠져나가지 않아요. <a href="#login">로그인하기</a>');
+    if (M.state === 'error') return note(LOAD_FAIL);
+    if (!PAYBACK) return note('결제 확인이 끝났어요. <a href="#my">마이페이지에서 주문 보기</a>');
+    setTimeout(finishPay, 0);
+    return '<main class="wrap shopping"><div class="box waitbox" role="status"><h1 class="hd">결제를 확인하는 중이에요</h1><p>창을 닫지 말고 잠시만 기다려 주세요.</p></div></main>';
+  }
+  var STEPS = ['결제 완료', '배송 중', '배송 완료'];
+  function viewDone(query) {
+    if (M.state !== 'in') return M.state === 'out' ? note('로그인하면 볼 수 있어요. <a href="#login">로그인하기</a>') : note('불러오는 중이에요…');
+    var no = new URLSearchParams(query).get('no') || '', o = M.orders.filter(function (x) { return x.no === no; })[0];
+    if (!o) return note('주문을 찾지 못했어요. <a href="#my">마이페이지에서 주문 보기</a>');
+    var it = Array.isArray(o.items) ? o.items : [], at = STEPS.indexOf(o.status), d = new Date(new Date(o.created_at).getTime() + 9 * 3600000).toISOString();
+    return '<main class="wrap shopping narrow"><div class="stack-tight"><h1 class="hd">주문이 끝났어요</h1><p>상품을 준비해서 보내 드릴게요. 배송이 시작되면 마이페이지에서 볼 수 있어요.</p></div>' +
+      (at > -1 ? '<ol class="flow" aria-label="배송 단계">' + STEPS.map(function (v, i) { return '<li' + (i <= at ? ' class="on"' : '') + (i === at ? ' aria-current="step"' : '') + '>' + v + '</li>'; }).join('') + '</ol>' : '') +
+      '<section class="box"><div class="kv"><b>주문 날짜</b><span translate="no">' + d.slice(0, 10).replace(/-/g, '.') + ' ' + d.slice(11, 16) + '</span></div><div class="kv"><b>주문 번호</b><span translate="no">' + esc(o.no) + '</span></div>' +
+      '<div class="kv"><b>주문 상품</b><span class="right"><span translate="no">' + esc(it[0] ? it[0].name : '') + '</span>' + (it.length > 1 ? ' <span>외 ' + (it.length - 1) + '개</span>' : '') + '</span></div>' +
+      '<div class="kv"><b>배송지</b><span class="right" translate="no">' + esc(o.ship_name || '') + '<br>' + esc(o.ship_addr || '') + '</span></div>' + (o.memo ? '<div class="kv"><b>배송 메모</b><span>' + esc(o.memo) + '</span></div>' : '') +
+      '<div class="kv"><b>결제 수단</b><span>' + esc(o.pay_method || '') + '</span></div><div class="kv big"><span>결제 금액</span><span>' + won(o.total) + '</span></div></section>' +
+      '<div class="frow"><a class="btn" href="#my">주문 내역 보기</a><a class="btn ghost" href="#home">계속 둘러보기</a></div></main>';
+  }
+  var FAIL_SAY = {
+    cancel: ['결제를 취소했어요', '결제 창을 닫아서 주문하지 않았어요. 언제든 다시 결제할 수 있어요.'],
+    SHORT: ['재고가 모자라요', '결제하는 사이에 다른 분이 먼저 사서 수량이 모자라요. 장바구니에서 수량을 줄이거나 다른 상품을 골라 주세요.'],
+    fail: ['결제하지 못했어요', '카드 한도가 모자라거나 결제 회사가 결제를 거절했어요. 다른 카드나 결제 수단으로 다시 해 주세요.']
+  };
+  function viewPayFail(query) {
+    var code = new URLSearchParams(query).get('code') || '', saved = {};
+    try { saved = JSON.parse(recall('yunnim-payerr') || '{}') || {}; } catch (e) {}
+    var kind = /CANCEL/.test(code) ? 'cancel' : code === 'SHORT' ? 'SHORT' : 'fail', w = FAIL_SAY[kind];
+    var why = saved.code === code ? saved.msg : PAYBACK && !PAYBACK.ok && PAYBACK.code === code ? PAYBACK.msg : '';
+    if (PAYBACK && !PAYBACK.ok && PAYBACK.no && sb && M.state === 'in' && !PAYBACK.sent) { PAYBACK.sent = true; payCall({ act: 'drop', orderId: PAYBACK.no }).catch(function () {}); keep('yunnim-paying', ''); }
+    return '<main class="wrap shopping narrow"><div class="stack-tight" role="alert"><h1 class="hd">' + w[0] + '</h1><p>' + w[1] + '</p></div>' +
+      '<section class="box"><div class="kv"><b>돈이 빠져나갔나요?</b><span>아니요</span></div><div class="kv"><b>장바구니</b><span>그대로 있어요</span></div>' + (why && kind !== 'cancel' ? '<div class="kv"><b>알림</b><span class="right">' + esc(why) + '</span></div>' : '') + '</section>' +
+      '<div class="frow">' + (kind === 'SHORT' ? '<a class="btn" href="#cart">장바구니로 가기</a>' : '<a class="btn" href="#checkout">다시 결제하기</a><a class="btn ghost" href="#cart">장바구니로 가기</a>') + '</div>' +
+      '<p class="fine">계속 안 되면 <a href="mailto:hyewonyun5@gmail.com">hyewonyun5@gmail.com</a> 또는 <a href="tel:010-3262-2651">010-3262-2651</a>로 알려 주세요.</p></main>';
   }
 
   function ordersHtml() {
@@ -1591,7 +1757,13 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     document.head.appendChild(s);
   }
   document.addEventListener('input', function (e) { var k = A.form && e.target.closest && e.target.closest('#addrform, #joinform') && e.target.getAttribute('data-k'); if (k) A.form[k] = e.target.value; });
-  document.addEventListener('change', function (e) { if (A.form && e.target.id === 'a-main') A.form.main = e.target.checked; if (e.target.name === 'addr') A.pick = e.target.value; });
+  document.addEventListener('change', function (e) {
+    if (A.form && e.target.id === 'a-main') A.form.main = e.target.checked;
+    if (e.target.name === 'addr') A.pick = e.target.value;
+    if (e.target.name === 'pay-m') PAY.method = e.target.value;
+    if (e.target.id === 'pay-memo') PAY.memo = MEMOS.indexOf(e.target.value) > -1 ? e.target.value : '';
+    if (e.target.id === 'pay-agree') { PAY.agree = e.target.checked; if (PAY.agree && PAY.err) payMsg(''); }
+  });
   document.addEventListener('submit', function (e) { if (e.target.id === 'addrform') { e.preventDefault(); saveAddr(); } });
 
   /* 눌러서 처리했으면 true */
@@ -1662,6 +1834,8 @@ html:not([lang=ko]) .menubtn span{font-size:0}
       return true;
     }
     if (M.state !== 'in') return false;
+    if (act === 'pay') { startPay(); return true; }
+    if (act === 'payrule') { PAY.rule = !PAY.rule; el.setAttribute('aria-expanded', String(PAY.rule)); document.getElementById('payrule').hidden = !PAY.rule; return true; }
     if (act === 'anew') {
       A.form = { name: M.addrs.length ? '' : myName(), phone: '', zip: '', road: '', detail: '', main: !M.addrs.length, hand: false }; A.err = ''; A.drop = '';
       drawAddr('#a-name');
@@ -1858,6 +2032,84 @@ html:not([lang=ko]) .menubtn span{font-size:0}
      화면은 늘 한국어로 만들고, 다른 언어를 고르면 아래 표대로 바꿔 보여줘요. 새 문장을 넣으면 DICT에도 [영어, 중국어, 일본어]를 넣어 주세요.
      상품명과 브랜드처럼 translate="no"나 data-raw가 붙은 곳은 그대로 둬요. */
   var DICT = {
+    "주문하는 분": ["Ordered by", "订购人", "ご注文者"],
+    "주문 내역은 마이페이지에서 볼 수 있어요. 이름은": ["You can see your orders on My page. Change your name in", "可在我的页面查看订单。姓名请在", "注文履歴はマイページで確認できます。お名前は"],
+    "에서 바꿔요.": [".", "中修改。", "で変更できます。"],
+    "배송 메모": ["Delivery note", "配送备注", "配達メモ"],
+    "선택 안 함": ["None", "不选择", "選択しない"],
+    "문 앞에 놓아 주세요": ["Leave it at the door", "请放在门口", "玄関前に置いてください"],
+    "직접 받을게요": ["I'll receive it in person", "我会亲自签收", "直接受け取ります"],
+    "배송 전에 연락 주세요": ["Please call before delivery", "配送前请联系我", "配達前に連絡してください"],
+    "경비실에 맡겨 주세요": ["Leave it at the security office", "请放在门卫室", "管理人室に預けてください"],
+    "카드·간편결제": ["Card or mobile pay", "银行卡·简易支付", "カード・簡単決済"],
+    "신용·체크카드, 토스페이, 카카오페이, 네이버페이": ["Credit/debit card, Toss Pay, Kakao Pay, Naver Pay", "信用卡/借记卡、Toss Pay、Kakao Pay、Naver Pay", "クレジット・デビットカード、Toss Pay、Kakao Pay、Naver Pay"],
+    "계좌이체": ["Bank transfer", "账户转账", "口座振替"],
+    "은행 계좌에서 바로 빠져나가요": ["Paid straight from your bank account", "直接从银行账户扣款", "銀行口座からすぐに引き落とされます"],
+    "카드 번호와 계좌 비밀번호는 결제 회사 창에만 적어요. 윤님에는 저장되지 않아요.": ["Card numbers and account PINs go only into the payment company's window. YUN NIM never stores them.", "卡号和账户密码只在支付公司的窗口输入，YUN NIM 不会保存。", "カード番号や口座の暗証番号は決済会社の画面にだけ入力します。YUN NIMには保存されません。"],
+    "지금은 테스트 결제예요.": ["This is a test payment.", "现在是测试付款。", "現在はテスト決済です。"],
+    "결제해도 실제로 돈이 빠져나가지 않아요.": ["No real money will be charged.", "付款也不会真正扣钱。", "決済しても実際にお金は引き落とされません。"],
+    "주문 상품, 금액, 배송지를 확인했고 결제에 동의해요.": ["I've checked the items, amount and address, and I agree to pay.", "我已确认商品、金额和收货地址，同意付款。", "注文商品・金額・お届け先を確認し、決済に同意します。"],
+    "취소·교환·반품 기준 보기": ["Cancellation, exchange and return rules", "查看取消·换货·退货规定", "キャンセル・交換・返品の基準を見る"],
+    "배송이 시작되기 전에는 연락하면 바로 취소해 드려요.": ["Before shipping, contact us and we'll cancel right away.", "发货前联系我们即可立即取消。", "発送前ならご連絡いただければすぐにキャンセルします。"],
+    "받은 날부터 7일 안에 교환이나 반품을 신청할 수 있어요.": ["You can ask for an exchange or return within 7 days of delivery.", "收货后 7 天内可申请换货或退货。", "受け取った日から7日以内に交換・返品を申し込めます。"],
+    "단순 변심이면 왕복 배송비 6,000원을 내야 해요.": ["If you simply changed your mind, you pay ₩6,000 round-trip shipping.", "如因个人原因，需支付往返运费 6,000 韩元。", "お客様都合の場合は往復送料6,000ウォンがかかります。"],
+    "상품이 잘못 왔거나 망가졌으면 배송비는 윤님이 내요.": ["If the item is wrong or damaged, YUN NIM pays shipping.", "如商品发错或损坏，运费由 YUN NIM 承担。", "商品の間違いや破損の場合、送料はYUN NIMが負担します。"],
+    "누르면 토스페이먼츠 결제창이 열려요.": ["This opens the Toss Payments window.", "点击后会打开 Toss Payments 付款窗口。", "押すとToss Paymentsの決済画面が開きます。"],
+    "결제창을 여는 중이에요…": ["Opening payment window…", "正在打开付款窗口…", "決済画面を開いています…"],
+    "배송지를 추가해 주세요.": ["Please add a delivery address.", "请添加收货地址。", "お届け先を追加してください。"],
+    "주문 내용을 확인하고 동의에 체크해 주세요.": ["Please check your order and tick the agreement.", "请确认订单内容并勾选同意。", "注文内容を確認し、同意にチェックしてください。"],
+    "결제 서버에 연결하지 못했어요. 잠시 후 다시 해 주세요.": ["Couldn't reach the payment server. Please try again shortly.", "无法连接付款服务器，请稍后再试。", "決済サーバーに接続できませんでした。しばらくしてからもう一度お試しください。"],
+    "결제창을 불러오지 못했어요. 새로고침해 주세요.": ["Couldn't load the payment window. Please refresh.", "无法加载付款窗口，请刷新页面。", "決済画面を読み込めませんでした。再読み込みしてください。"],
+    "결제를 취소했어요. 다시 결제할 수 있어요.": ["Payment cancelled. You can try again.", "已取消付款，可以重新付款。", "決済をキャンセルしました。もう一度決済できます。"],
+    "결제를 시작하지 못했어요. 잠시 후 다시 해 주세요.": ["Couldn't start the payment. Please try again shortly.", "无法开始付款，请稍后再试。", "決済を開始できませんでした。しばらくしてからもう一度お試しください。"],
+    "결제를 확인하는 중이에요": ["Checking your payment", "正在确认付款", "決済を確認しています"],
+    "창을 닫지 말고 잠시만 기다려 주세요.": ["Please wait and don't close this window.", "请稍候，不要关闭窗口。", "画面を閉じずに少々お待ちください。"],
+    "결제 확인이 끝났어요.": ["Payment check finished.", "付款确认已完成。", "決済の確認が終わりました。"],
+    "마이페이지에서 주문 보기": ["See orders on My page", "在我的页面查看订单", "マイページで注文を見る"],
+    "로그인이 풀렸어요. 다시 로그인한 다음 마이페이지에서 주문을 확인해 주세요. 결제가 끝나지 않았으면 돈은 빠져나가지 않아요.": ["You were signed out. Sign in again and check your order on My page. If the payment didn't finish, you weren't charged.", "登录已失效。请重新登录后在我的页面确认订单。付款未完成则不会扣款。", "ログインが切れました。もう一度ログインしてマイページで注文を確認してください。決済が終わっていなければ引き落とされません。"],
+    "주문이 끝났어요": ["Your order is complete", "订单已完成", "ご注文が完了しました"],
+    "상품을 준비해서 보내 드릴게요. 배송이 시작되면 마이페이지에서 볼 수 있어요.": ["We'll get your items ready and send them. Once shipped, you can track them on My page.", "我们会准备好商品寄给您。发货后可在我的页面查看。", "商品を準備してお送りします。発送されたらマイページで確認できます。"],
+    "배송 단계": ["Delivery steps", "配送阶段", "配送ステップ"],
+    "주문 날짜": ["Order date", "订购日期", "注文日"],
+    "주문 번호": ["Order number", "订单号", "注文番号"],
+    "주문 내역 보기": ["See my orders", "查看订单记录", "注文履歴を見る"],
+    "계속 둘러보기": ["Keep browsing", "继续浏览", "買い物を続ける"],
+    "주문을 찾지 못했어요.": ["Couldn't find the order.", "找不到订单。", "注文が見つかりませんでした。"],
+    "결제를 취소했어요": ["Payment cancelled", "已取消付款", "決済をキャンセルしました"],
+    "결제 창을 닫아서 주문하지 않았어요. 언제든 다시 결제할 수 있어요.": ["You closed the payment window, so no order was placed. You can pay again any time.", "您关闭了付款窗口，所以没有下单。随时可以重新付款。", "決済画面を閉じたため注文されていません。いつでももう一度決済できます。"],
+    "재고가 모자라요": ["Not enough stock", "库存不足", "在庫が足りません"],
+    "결제하는 사이에 다른 분이 먼저 사서 수량이 모자라요. 장바구니에서 수량을 줄이거나 다른 상품을 골라 주세요.": ["Someone else bought it while you were paying. Lower the quantity in your cart or pick something else.", "在您付款期间有人先买走了，数量不足。请在购物车中减少数量或选择其他商品。", "決済中にほかの方が先に購入したため数量が足りません。カートで数量を減らすか、ほかの商品を選んでください。"],
+    "결제하지 못했어요": ["Payment didn't go through", "付款失败", "決済できませんでした"],
+    "카드 한도가 모자라거나 결제 회사가 결제를 거절했어요. 다른 카드나 결제 수단으로 다시 해 주세요.": ["Your card limit may be too low, or the payment was declined. Try another card or method.", "可能是卡片额度不足或支付公司拒绝了付款。请换一张卡或其他付款方式。", "カードの限度額不足か、決済会社に断られました。別のカードやお支払い方法でお試しください。"],
+    "돈이 빠져나갔나요?": ["Were you charged?", "扣款了吗？", "引き落とされましたか？"],
+    "아니요": ["No", "没有", "いいえ"],
+    "그대로 있어요": ["Still there", "保持不变", "そのままです"],
+    "알림": ["Details", "提示", "お知らせ"],
+    "다시 결제하기": ["Pay again", "重新付款", "もう一度決済する"],
+    "장바구니로 가기": ["Go to cart", "前往购物车", "カートへ"],
+    "계속 안 되면": ["If it keeps failing, contact", "如果一直不行，请联系", "うまくいかない場合は"],
+    "로 알려 주세요.": [".", "告诉我们。", "までご連絡ください。"],
+    "판매가 끝난 상품이 있어요. 장바구니를 확인해 주세요.": ["Some items are no longer sold. Please check your cart.", "有商品已停售，请检查购物车。", "販売終了の商品があります。カートを確認してください。"],
+    "수량을 다시 확인해 주세요.": ["Please check the quantity.", "请重新确认数量。", "数量をもう一度確認してください。"],
+    "같은 상품이 두 번 들어 있어요.": ["The same item is in there twice.", "同一商品出现了两次。", "同じ商品が2回入っています。"],
+    "재고가 모자란 상품이 있어요.": ["Some items are short on stock.", "有商品库存不足。", "在庫が足りない商品があります。"],
+    "회원 정보를 불러오지 못했어요.": ["Couldn't load your member details.", "无法加载会员信息。", "会員情報を読み込めませんでした。"],
+    "배송지를 골라 주세요.": ["Please choose a delivery address.", "请选择收货地址。", "お届け先を選んでください。"],
+    "회원가입을 먼저 끝내 주세요.": ["Please finish signing up first.", "请先完成注册。", "先に会員登録を済ませてください。"],
+    "주문서를 만들지 못했어요.": ["Couldn't create the order.", "无法生成订单。", "注文書を作れませんでした。"],
+    "상품 정보를 불러오지 못했어요.": ["Couldn't load product details.", "无法加载商品信息。", "商品情報を読み込めませんでした。"],
+    "결제 서버 설정이 아직 끝나지 않았어요.": ["The payment server isn't set up yet.", "付款服务器尚未设置完成。", "決済サーバーの設定がまだ終わっていません。"],
+    "결제 정보가 올바르지 않아요.": ["The payment details are not valid.", "付款信息不正确。", "決済情報が正しくありません。"],
+    "주문서가 없어요. 처음부터 다시 주문해 주세요.": ["The order was not found. Please order again from the start.", "没有找到订单，请重新下单。", "注文書がありません。最初から注文し直してください。"],
+    "결제 금액이 주문 금액과 달라요.": ["The paid amount doesn't match the order.", "付款金额与订单金额不符。", "決済金額が注文金額と違います。"],
+    "결제하는 사이에 재고가 모자라졌어요. 돈은 빠져나가지 않았어요.": ["Stock ran out while you were paying. You weren't charged.", "付款期间库存不足，未扣款。", "決済中に在庫が足りなくなりました。引き落としはされていません。"],
+    "재고를 확인하지 못했어요. 돈은 빠져나가지 않았어요.": ["Couldn't check the stock. You weren't charged.", "无法确认库存，未扣款。", "在庫を確認できませんでした。引き落としはされていません。"],
+    "주문을 저장하지 못해서 결제를 취소했어요.": ["We couldn't save the order, so the payment was cancelled.", "订单保存失败，已取消付款。", "注文を保存できなかったため決済を取り消しました。"],
+    "결제를 승인하지 못했어요.": ["The payment couldn't be approved.", "付款未能获批。", "決済を承認できませんでした。"],
+    "다시 로그인해 주세요.": ["Please sign in again.", "请重新登录。", "もう一度ログインしてください。"],
+    "잠시 후 다시 해 주세요.": ["Please try again shortly.", "请稍后再试。", "しばらくしてからもう一度お試しください。"],
+    "신용·체크카드": ["Credit/debit card", "信用卡/借记卡", "クレジット・デビットカード"],
+    "간편결제": ["Mobile pay", "简易支付", "簡単決済"],
     "롱코트": ["Long coat", "长款大衣", "ロングコート"],
     "숏코트": ["Short coat", "短款大衣", "ショートコート"],
     "더플코트": ["Duffle coat", "牛角扣大衣", "ダッフルコート"],
@@ -2563,6 +2815,9 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     [/^'(.*)' 검색 결과 (\d+)개$/, ["$2 results for '$1'", "'$1' 的搜索结果 $2 个", "'$1' の検索結果 $2件"]],
     [/^'(.*)'에 맞는 상품이 없어요\. 다른 말로 찾아보세요\.$/, ["Nothing matches '$1'. Try another word.", "没有与 '$1' 相符的商品。请换个词试试。", "'$1' に合う商品がありません。別の言葉で探してみてください。"]],
     [/^(.*), (.*) 상품 보기$/, ['View $1, $2', '查看 $1，$2', '$1、$2 を見る']],
+    [/^([\d,]+)원 결제하기$/, ['Pay ₩$1', '支付 ₩$1', '₩$1 を支払う']],
+    [/^([\d,]+)원 더 사면 배송비가 무료예요\.$/, ['Spend ₩$1 more for free shipping.', '再买 ₩$1 即可免运费。', 'あと₩$1で送料無料です。']],
+    [/^재고가 모자라요: (.*)$/, ['Not enough stock: $1', '库存不足：$1', '在庫が足りません：$1']],
     [/^사이즈 (.+)$/, ['Size $1', '尺码 $1', 'サイズ $1']],
     [/^(.+) 빼기$/, ['Remove $1', '移除 $1', '$1 を削除']],
     [/^외 (\d+)개$/, ['and $1 more', '等另外 $1 件', 'ほか$1点']],
@@ -2644,6 +2899,9 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     else if (route === 'item') body = viewItem(parts[1] || '');
     else if (route === 'cart') body = viewCart();
     else if (route === 'checkout' && memberOn) body = viewCheckout();
+    else if (route === 'paying' && memberOn) body = viewPaying();
+    else if (route === 'done' && memberOn) body = viewDone(parts[1] || '');
+    else if (route === 'payfail') body = viewPayFail(parts[1] || '');
     else if (DOCS[route]) body = viewDoc(route);
     else if (ROUTES[route]) body = viewList(route, parts[1] || '');
     else if (k) body = viewShop(k);
@@ -2795,6 +3053,7 @@ html:not([lang=ko]) .menubtn span{font-size:0}
     ctx.tab = '전체';
     M.leaving = false;
     A.form = null; A.drop = ''; A.err = ''; J = null; I = { key: '', size: '', n: 1 };
+    if (routeNow() !== 'checkout') { PAY.agree = false; PAY.err = ''; PAY.rule = false; }
     ctx.q = ''; ctx.ban = 0; ctx.ad = 0;
     /* 로그인을 그만두고 다른 곳으로 가면 돌아갈 곳을 잊어요 */
     if (['login', 'join', 'terms', 'privacy'].indexOf(routeNow()) < 0) { keep('yunnim-back', ''); }

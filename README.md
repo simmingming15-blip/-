@@ -38,6 +38,15 @@
 - 배송비는 `index.html`의 `FEE`(3,000원), 무료 기준은 `FREE`(30,000원)예요. 바꾸면 이용약관 문구도 같이 확인해요.
 - `PAY_OPEN`: 지금은 `false`라 결제 버튼이 "결제 준비 중"이에요. 버튼만 켠다고 결제가 되지 않아요. 결제 회사를 연결하고, 서버에서 금액을 확인해 주문을 저장하는 기능을 먼저 만들어야 해요.
 
+## 결제 (토스페이먼츠)
+
+- 주문 화면에서 결제하기를 누르면 Supabase의 `pay` 함수(`supabase/functions/pay/index.ts`)가 구글 시트에서 가격과 재고를 다시 읽고 주문서를 만들어요. 그다음 토스 결제창이 열려요.
+- 결제창에서 돌아오면 `pay` 함수가 금액을 확인하고, 재고를 먼저 빼고, 토스에 승인을 요청해요. 승인이 안 되면 재고를 되돌려요. 승인돼야 `orders`에 주문이 생겨요.
+- `index.html`의 `TOSS_CK`는 클라이언트 키예요. `test_`로 시작하면 테스트 결제라서 돈이 빠져나가지 않아요.
+- 시크릿 키는 코드에 넣지 않아요. Supabase > Edge Functions > Secrets에 `TOSS_SECRET_KEY`, `STOCK_KEY`로 넣어요. `STOCK_KEY`는 운영자 Apps Script에서 `makeStockKey`를 실행하면 나와요.
+- 표는 `supabase/pay.sql`이 만들어요.
+- 환불은 아직 토스페이먼츠 상점관리자에서 직접 해요. 운영자 모드에서 "취소 완료"로 바꿔도 돈은 돌아가지 않아요.
+
 ## 배포
 
 Cloudflare가 `main`에 올라온 코드를 자동으로 배포해요. 설정은 `wrangler.jsonc`, 공개하지 않을 파일은 `.assetsignore`에 있어요.
