@@ -6,3 +6,4 @@ design
 supabase
 README.md
 wrangler.jsonc
+worker.js
